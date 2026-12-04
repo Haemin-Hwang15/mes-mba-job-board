@@ -13,7 +13,7 @@ KEYWORDS = ('strategy','strategic','finance','financial','business operations','
 EXCLUDE = ('software engineer','data engineer','security engineer','graphic designer',
  'account executive','sales representative','vice president','vp ','head of ',
  'principal','staff engineer')
-PLATFORMS = ('greenhouse','lever','ashby')
+PLATFORMS = ('greenhouse','lever','ashby','smartrecruiters')
 
 def relevant(title):
  t=title.lower()
@@ -46,6 +46,27 @@ def collect(company,platform):
   rows=[(str(j.get('id') or j.get('jobUrl')),j.get('title',''),j.get('location') or '',
    j.get('department') or 'Business',j.get('publishedAt'),None,
    j.get('jobUrl') or j.get('applyUrl')) for j in raw if j.get('isListed',True)]
+ elif platform=='smartrecruiters':
+  # Public SmartRecruiters posting API: no login, pagination capped for politeness.
+  postings=[]
+  for offset in range(0,500,100):
+   page=get(f'https://api.smartrecruiters.com/v1/companies/{board}/postings?limit=100&offset={offset}')
+   batch=page.get('content',[])
+   if not isinstance(batch,list): raise ValueError('Unexpected SmartRecruiters response')
+   postings.extend(batch)
+   if len(batch)<100 or offset+len(batch)>=int(page.get('totalFound') or 0): break
+  rows=[]
+  for j in postings:
+   loc=j.get('location') or {}
+   if isinstance(loc,dict):
+    location=', '.join(str(loc[k]) for k in ('city','region','country') if loc.get(k))
+   else: location=str(loc)
+   jid=str(j.get('id') or '')
+   if not jid: continue
+   rows.append((jid,j.get('name') or '',location,
+    (j.get('department') or {}).get('label') if isinstance(j.get('department'),dict) else 'Business',
+    j.get('releasedDate') or j.get('postingDate') or j.get('createdOn'),
+    None,j.get('postingUrl') or f'https://jobs.smartrecruiters.com/{board}/{jid}'))
  else: raise ValueError('Unknown platform')
  jobs=[]
  for jid,title,location,category,posted,updated,url in rows:
