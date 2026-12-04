@@ -168,10 +168,14 @@ $('submitForm').addEventListener('submit',async e=>{
   confirmed:$('confirmed').checked,turnstileToken:token};
  $('publishButton').disabled=true;status('Publishing…');
  try{
-   await call('publish',values);
+   const published=await call('publish',values);
+   if(!published.success)throw Error('The server did not confirm that the posting was saved.');
    $('review').classList.add('hidden');$('urlForm').reset();mode();
-   status('Published! Your listing is on the job board with a Manual sticker.','success');
-   const link=document.createElement('a');link.href='./index.html';link.textContent=' View job board';$('status').append(link);
+   status('Saved to Supabase. Open the job board to verify the listing.','success');
+   const link=document.createElement('a');
+   link.href='./index.html?submitted='+encodeURIComponent(submittedUrl);
+   link.textContent=' View my submitted job';
+   $('status').append(link);
  }catch(err){status(err.message,'error');window.turnstile?.reset(widget);}
  finally{$('publishButton').disabled=!configured;}
 });
