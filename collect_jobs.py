@@ -4,6 +4,7 @@ from urllib.parse import urlparse, urljoin
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 BASE = Path(__file__).resolve().parent
 KEYWORDS = ('strategy','strategic','finance','financial','business operations','bizops',
@@ -193,6 +194,43 @@ def collect_discover(company):
    errors.append(f'{platform}:{type(exc).__name__}')
  raise ValueError('Discovered ATS endpoints failed: '+', '.join(errors))
 
+def collect_one(company, old_by_company, today, now_iso, cutoff, old_last_updated):
+ """A company is processed independently; main combines results without races."""
+ platforms=PLATFORMS + (('sitemap',) if company.get('careers_url') else ()) if company.get('platform')=='auto' else (company['platform'],)
+ errors=[]
+ for platform in platforms:
+  try:
+   total,selected=collect_sitemap(company) if platform=='sitemap' else collect_discover(company) if platform=='discover' else collect(company,platform)
+   if platform=='sitemap' and total==0: raise ValueError('No job URLs in public sitemap')
+   expired=0
+   valid=[]
+   for job in selected:
+    if closed_job(job,today):
+     expired+=1
+     continue
+    job['last_seen']=now_iso
+    valid.append(job)
+   return dict(company=company['name'],connected=True,platform=platform,total=total,
+               jobs=valid,expired=expired,stale=0,errors=[])
+  except Exception as exc:
+   errors.append(f'{platform}:{type(exc).__name__}')
+ preserved=old_by_company.get(company['name'],[])
+ retained=[];expired=0;stale=0
+ for job in preserved:
+  if closed_job(job,today):
+   expired+=1
+   continue
+  last_seen=job.get('last_seen') or old_last_updated
+  parsed=parse_timestamp(last_seen)
+  if not parsed or parsed<cutoff:
+   stale+=1
+   continue
+  copy=dict(job)
+  copy['last_seen']=parsed.isoformat()
+  retained.append(copy)
+ return dict(company=company['name'],connected=False,platform=None,total=0,
+             jobs=retained,expired=expired,stale=stale,errors=errors)
+
 def main():
  companies=json.loads((BASE/'sources.json').read_text(encoding='utf-8'))['companies']
  old_path=BASE/'jobs.json'
@@ -206,48 +244,26 @@ def main():
  old_last_updated=old.get('last_updated')
  jobs={}; failed=[]; successes=0; found_companies=[]
  skipped_expired=0; skipped_stale=0
- for company in companies:
-  platforms=PLATFORMS + (('sitemap',) if company.get('careers_url') else ()) if company.get('platform')=='auto' else (company['platform'],)
-  errors=[]; connected=False
-  for platform in platforms:
-   try:
-    total,selected=collect_sitemap(company) if platform=='sitemap' else collect_discover(company) if platform=='discover' else collect(company,platform)
-    if platform=='sitemap' and total==0: raise ValueError('No job URLs in public sitemap')
-    successes+=1; connected=True;found_companies.append(company['name'])
-    for job in selected:
-     if closed_job(job,today):
-      skipped_expired+=1
-      continue
-     job['last_seen']=now_iso
-     jobs[job['id']]=job
-    print(f'OK {company["name"]} [{platform}]: {len(selected)} relevant / {total} total',flush=True)
-    break
-   except (urllib.error.HTTPError,urllib.error.URLError,TimeoutError,KeyError,ValueError) as exc:
-    errors.append(f'{platform}:{type(exc).__name__}')
-   except Exception as exc:
-    errors.append(f'{platform}:{type(exc).__name__}')
-  if not connected:
-   failed.append(company['name'])
-   preserved=old_by_company.get(company['name'],[])
-   retained=0
-   for job in preserved:
-    if closed_job(job,today):
-     skipped_expired+=1
-     continue
-    last_seen=job.get('last_seen') or old_last_updated
-    parsed=parse_timestamp(last_seen)
-    if not parsed or parsed<cutoff:
-     skipped_stale+=1
-     continue
-    job['last_seen']=parsed.isoformat()
-    jobs[job['id']]=job
-    retained+=1
-   print(f'UNAVAILABLE {company["name"]} ({", ".join(errors)}); retained {retained}/{len(preserved)} previous jobs',flush=True)
+ # Independent employer APIs can be polled concurrently without altering results.
+ # Keep concurrency modest to reduce public-ATS rate-limit pressure.
+ with ThreadPoolExecutor(max_workers=8) as pool:
+  futures={pool.submit(collect_one,company,old_by_company,today,now_iso,cutoff,old_last_updated):company['name'] for company in companies}
+  for future in as_completed(futures):
+   result=future.result()
+   name=result['company']
+   skipped_expired+=result['expired'];skipped_stale+=result['stale']
+   for job in result['jobs']: jobs[job['id']]=job
+   if result['connected']:
+    successes+=1;found_companies.append(name)
+    print(f"OK {name} [{result['platform']}]: {len(result['jobs'])} relevant / {result['total']} total",flush=True)
+   else:
+    failed.append(name)
+    print(f"UNAVAILABLE {name} ({', '.join(result['errors'])}); retained {len(result['jobs'])} previous jobs",flush=True)
  if successes==0: raise RuntimeError('No sources connected. Previous jobs.json preserved.')
  result=dict(last_updated=now_iso,sources_checked=successes,
   sources_connected=sorted(set(found_companies)),
-  sources_failed=failed,expired_removed=skipped_expired,stale_removed=skipped_stale,total_jobs=len(jobs),jobs=sorted(jobs.values(),
-  key=lambda j:j.get('posted_date') or '',reverse=True))
+  sources_failed=sorted(failed),expired_removed=skipped_expired,stale_removed=skipped_stale,
+  total_jobs=len(jobs),jobs=sorted(jobs.values(),key=lambda j:j.get('posted_date') or '',reverse=True))
  old_path.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
  print(f'FINISHED: {successes}/{len(companies)} connected, {len(jobs)} jobs, {len(failed)} unavailable, {skipped_expired} expired, {skipped_stale} stale',flush=True)
 
