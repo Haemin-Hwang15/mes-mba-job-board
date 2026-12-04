@@ -73,7 +73,7 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 const $=id=>document.getElementById(id);
 const endpoint=window.EMS_MANUAL_CONFIG?.apiBase||'';
 let widget=null,sitekey='',configured=false,submittedUrl='',autoIndustry='',autoRole='';
-window.EMSClassification.initialize();
+const classificationReady=window.EMSClassification.initialize();
 function status(message,kind=''){const out=$('status');out.textContent=message;out.className=kind}
 async function call(action,fields={}){
  if(!endpoint)throw Error('Submission service URL has not been configured.');
@@ -140,6 +140,7 @@ $('urlForm').addEventListener('submit',async e=>{
          'Netflix job title and location inferred from the URL. Please verify and complete any missing fields.':
          'Review the extracted information. If fields are missing, use Paste job description.'};
    }
+   await classificationReady;
    const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
    for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
    $('job_type').value=job.job_type||'Full-time / Other';
