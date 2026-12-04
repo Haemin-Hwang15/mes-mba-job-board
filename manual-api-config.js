@@ -1,6 +1,5 @@
-// Configure ONLY after deploying Cloudflare Worker and creating Turnstile widget.
-// Never put Turnstile secret key here. Public sitekey is safe to expose.
+// Public Supabase Edge Function endpoint (not a secret).
+// When the site hostname changes, update allowed origins in the Edge Function.
 window.EMS_MANUAL_CONFIG = {
-  apiBase: "", // Example: "https://ems-manual-jobs.YOUR_ACCOUNT.workers.dev"
-  // The public Turnstile sitekey is returned by /config from the Worker.
+  apiBase: "https://kapffvjkviokipeyrisx.supabase.co/functions/v1/submit-job"
 };
