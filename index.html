@@ -206,12 +206,15 @@
       const data = await response.json();
       if (!Array.isArray(data.jobs)) throw new Error('Invalid jobs.json format');
       let manualJobs=[];
-      const apiBase=(window.EMS_MANUAL_CONFIG?.apiBase||'').replace(/\/$/,'');
+      const apiBase=window.EMS_MANUAL_CONFIG?.apiBase||'';
       if(apiBase) {
         try {
-          const manualResponse=await fetch(apiBase+'/jobs',{cache:'no-store'});
-          if(manualResponse.ok) manualJobs=(await manualResponse.json()).jobs||[];
-        } catch(err) { console.warn('Manual listings unavailable',err); }
+          const manualResponse=await fetch(apiBase,{
+            method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({action:'list'})
+          });
+          if(manualResponse.ok)manualJobs=(await manualResponse.json()).jobs||[];
+        } catch(err){console.warn('Manual listings unavailable',err)}
       }
       const manualURLs=new Set(manualJobs.map(j=>j.apply_url));
       jobs=[...manualJobs,...data.jobs.filter(j=>!manualURLs.has(j.apply_url))]
