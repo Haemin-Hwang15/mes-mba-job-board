@@ -43,7 +43,7 @@ function extract(html,url){
  }return ''};
  const titleMatch=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
  const address=Array.isArray(job?.jobLocation)?job.jobLocation[0]?.address:job?.jobLocation?.address;
- const loc=typeof address==='object'?[address.addressLocality,address.addressRegion,address.addressCountry].filter(Boolean).join(', '):'';
+ const loc=address&&typeof address==='object'?[address.addressLocality,address.addressRegion,address.addressCountry].filter(Boolean).join(', '):'';
  let company=job?.hiringOrganization?.name||meta('og:site_name')||'';
  if(!company&&new URL(url).hostname.includes('linkedin.com'))company='';
  return {
@@ -52,7 +52,7 @@ function extract(html,url){
   location:textClean(loc||job?.jobLocation?.name||'',180),
   category:textClean(job?.occupationalCategory||'',120),
   job_type:/intern(?:ship)?/i.test(job?.title||'')?'Internship':'Full-time / Other',
-  industry:'Film, TV & Streaming',
+  industry:'',
   posted_date:/^\d{4}-\d{2}-\d{2}/.test(job?.datePosted||'')?String(job.datePosted).slice(0,10):'',
   deadline:/^\d{4}-\d{2}-\d{2}/.test(job?.validThrough||'')?String(job.validThrough).slice(0,10):'',
   url
