@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <script src="./manual-api-config.js"></script>
 <script src="./job-text-parser.js"></script>
+<script src="./job-url-parser.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
 :root{font-family:Inter,system-ui,sans-serif;color:#0F1320;background:#F5F3EE}*{box-sizing:border-box}
@@ -98,10 +99,26 @@ $('urlForm').addEventListener('submit',async e=>{
  e.preventDefault();$('previewButton').disabled=true;status('Extracting posting details…');
  try{
    const url=$('url').value.trim();
-   const result=$('entryMode').value==='text'?
-     {job:window.EMSExtractText($('description').value,url),extracted:true,
-      message:'Extraction complete. Review and correct the fields below; missing values are left blank.'}:
-     await call('preview',{url});
+   const isPasted=$('entryMode').value==='text';
+   const urlFacts=window.EMSExtractURL(url);
+   let result;
+   if(isPasted){
+     const textFacts=window.EMSExtractText($('description').value,url);
+     result={job:{...urlFacts,...Object.fromEntries(Object.entries(textFacts).filter(([key,val])=>key==='url'||!!val))},
+       extracted:true,message:'Review extracted details. Any field we could not identify is left blank.'};
+   }else{
+     // Recognize Netflix job metadata directly from the URL, even if its
+     // website blocks server-side extraction or the Edge Function is outdated.
+     let remote={};
+     try{const response=await call('preview',{url});remote=response.job||{}}catch(error){console.warn('Remote preview unavailable',error);}
+     const known=Object.fromEntries(Object.entries(remote).filter(([key,val])=>!!val&&
+       !(key==='job_type'&&val==='Full-time / Other')));
+     result={job:{...urlFacts,...known,url},
+       extracted:!!Object.keys(known).length||!!urlFacts.title,
+       message:!Object.keys(known).length&&urlFacts.title?
+         'Netflix job title and location inferred from the URL. Please verify and complete any missing fields.':
+         'Review the extracted information. If fields are missing, use Paste job description.'};
+   }
    const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
    for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
    $('job_type').value=job.job_type||'Full-time / Other';
