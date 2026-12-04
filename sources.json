@@ -179,9 +179,10 @@
     },
     {
       "name": "Dice",
-      "industry": "Live Entertainment",
-      "platform": "auto",
-      "board": "dice"
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "dicefm-careers",
+      "careers_url": "https://job-boards.greenhouse.io/dicefm-careers"
     },
     {
       "name": "SoundCloud",
@@ -683,6 +684,13 @@
       "platform": "ashby",
       "board": "moonvalley-ai",
       "careers_url": "https://jobs.ashbyhq.com/moonvalley-ai"
+    },
+    {
+      "name": "Reservoir Media",
+      "industry": "Music & Audio",
+      "platform": "ashby",
+      "board": "reservoir",
+      "careers_url": "https://jobs.ashbyhq.com/reservoir"
     }
   ]
 }
