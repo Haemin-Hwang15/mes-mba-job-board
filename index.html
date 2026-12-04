@@ -33,6 +33,9 @@
 
     main{padding:28px 18px 60px}.panel{background:white;border:1px solid #e4e8ef;border-radius:16px;padding:22px;margin-bottom:18px}.controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.controls>div:first-child{grid-column:span 2}.controls>div{min-width:0}input,select{width:100%;padding:12px;border:1px solid #d6dce6;border-radius:9px;background:white;font-size:14px}label{font-size:12px;color:#657084;display:block;margin-bottom:6px;font-weight:600}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#657084;font-size:13px;margin:18px 0}.job{padding:20px 0;border-bottom:1px solid #e8ebf0;display:flex;justify-content:space-between;gap:16px}.job:last-child{border-bottom:0}.company{font-size:13px;font-weight:700;color:#536785}.job h2{font-size:18px;margin:5px 0}.details{color:#697486;font-size:13px;line-height:1.8}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf0fa;color:#284b7e;font-size:12px;font-weight:600;margin-right:6px}a.apply{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#234d8d;color:white;padding:10px 15px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;height:fit-content}a.apply:hover{background:#173762}.notice{font-size:12px;color:#778195;margin-top:16px}.empty{padding:30px;text-align:center;color:#6b7484}footer{max-width:1080px;margin:0 auto;padding:0 18px 30px;color:#7a8391;font-size:12px}@media(max-width:850px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls>div:first-child{grid-column:span 2}}@media(max-width:650px){.controls{grid-template-columns:1fr}.controls>div:first-child{grid-column:span 1}.job{flex-direction:column}.job h2{font-size:16px}header{padding:32px 18px}}
     .manual-job{position:relative;padding-bottom:34px}.manual-sticker{position:absolute;right:0;bottom:6px;background:#fff3e9;border:1px solid #ffd6ba;color:#9a4c24;border-radius:6px;font-size:11px;font-weight:700;padding:3px 7px;transform:rotate(-3deg)}
+    .manual-error{background:#fff1f0;color:#981b1b;border:1px solid #fecaca;border-radius:12px;padding:12px 18px;margin:12px 0;font-size:14px}
+  .manual-success{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:12px;padding:12px 18px;margin:12px 0;font-size:14px}
+  .newly-submitted{outline:3px solid #ff7a45;outline-offset:3px}
   </style>
   <script src="./manual-api-config.js"></script>
 </head>
@@ -64,6 +67,7 @@
 <footer>EMS Careers · Automated daily updates</footer>
 <script>
   let jobs = [];
+  let manualStatus = {loaded:false,error:''};
   const $ = id => document.getElementById(id);
   function safeDate(value) {
     if (!value) return 'Not specified';
@@ -181,6 +185,7 @@
     if (!filtered.length) {results.append(el('div','No matching jobs found.','empty'));return;}
     filtered.forEach(j => {
       const row = el('article',undefined,'job');
+      if(j.manual) row.dataset.jobUrl=j.apply_url||'';
       if (j.manual) row.classList.add('manual-job');
       const info = el('div');
       info.append(el('div',j.company || 'Unknown company','company'));
@@ -207,15 +212,23 @@
       if (!Array.isArray(data.jobs)) throw new Error('Invalid jobs.json format');
       let manualJobs=[];
       const apiBase=window.EMS_MANUAL_CONFIG?.apiBase||'';
+      manualStatus={loaded:false,error:''};
       if(apiBase) {
         try {
           const manualResponse=await fetch(apiBase,{
             method:'POST',headers:{'Content-Type':'application/json'},
             body:JSON.stringify({action:'list'})
           });
-          if(manualResponse.ok)manualJobs=(await manualResponse.json()).jobs||[];
-        } catch(err){console.warn('Manual listings unavailable',err)}
-      }
+          const result=await manualResponse.json();
+          if(!manualResponse.ok) throw Error(result.error || 'Server returned HTTP '+manualResponse.status);
+          if(!Array.isArray(result.jobs))throw Error('Invalid manual listing response');
+          manualJobs=result.jobs;
+          manualStatus.loaded=true;
+        } catch(err){
+          manualStatus.error=String(err?.message||err);
+          console.error('Could not load manual job listings:',err);
+        }
+      }else manualStatus.error='Manual submissions service is not configured';
       const manualURLs=new Set(manualJobs.map(j=>j.apply_url));
       jobs=[...manualJobs,...data.jobs.filter(j=>!manualURLs.has(j.apply_url))]
         .sort((a,b) => (Date.parse(b.posted_date||b.created_at)||0)-(Date.parse(a.posted_date||a.created_at)||0));
@@ -227,8 +240,27 @@
        [...countryCounts.keys()].sort((a,b) => a==='Unknown / Multiple locations'?1:b==='Unknown / Multiple locations'?-1:a.localeCompare(b)).forEach(c => {const option=el('option',`${c} (${countryCounts.get(c)})`);option.value=c;$('country').append(option)});
        const categories = [...new Set(jobs.map(roleCategory))].sort();
       categories.forEach(c => {const option=el('option',c);option.value=c;$('category').append(option)});
-      $('updated').textContent = `Updated: ${safeDate(data.last_updated)}`;
+      $('updated').textContent = `Auto-updated: ${safeDate(data.last_updated)} · ${manualJobs.length} manually submitted jobs`;
+      const requested=new URLSearchParams(location.search).get('submitted');
+      if(manualStatus.error){
+        const banner=el('div','Manual jobs could not be loaded: '+manualStatus.error+'. Automatic listings are still shown.','manual-error');
+        $('results').before(banner);
+      }
       render();
+      if(requested){
+        const found=jobs.find(j=>j.manual && j.apply_url===requested);
+        if(found){
+          $('search').value=found.title;
+          render();
+          const matching=[...document.querySelectorAll('#results article.job')].find(row=>row.dataset.jobUrl===requested);
+          if(matching){matching.classList.add('newly-submitted');matching.scrollIntoView({behavior:'smooth',block:'center'});}
+          const success=el('div','Your submitted job is visible below.','manual-success');
+          $('results').before(success);
+        }else{
+          const warning=el('div',manualStatus.error?'Unable to verify your new listing because the manual job service could not be reached.':'The submitted job was not found among the latest manual listings. Check Supabase Table Editor > manual_jobs and the Edge Function logs.','manual-error');
+          $('results').before(warning);
+        }
+      }
     } catch (error) {
       $('count').textContent = 'Unable to load jobs';
       $('results').replaceChildren(el('div',`Could not load jobs.json (${error.message}). Check that the file exists in this repository.`,'empty'));
