@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manage Manual Jobs · EMS Careers</title>
+<title>Manage Jobs · EMS Careers</title>
 <script src="./manual-api-config.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -21,49 +21,103 @@ small{color:#64748b}.title{font-weight:700;margin:4px 0}.notice{color:#536177;fo
 @media(max-width:600px){.item{flex-direction:column;align-items:flex-start}}
 </style></head><body>
 <header><div><nav><a class="brand" href="./index.html"><span class="logo">EMS</span> EMS Careers</a><div><a href="./index.html">Job board</a><a href="./submit.html">Submit a job</a></div></nav>
-<h1>Manage manual jobs</h1><p>Administrator-only removal of community-submitted postings.</p></div></header>
-<main><section><p class="notice">Anyone can view postings, but only someone with the administrator removal token can delete them. Keep this token private. The token is not saved by this page.</p>
+<h1>Manage jobs</h1><p>Administrator-only removal of manually submitted and automatically collected postings.</p></div></header>
+<main><section><p class="notice">Use your private administrator removal token to delete manual postings or hide automatic postings permanently from this board. Hidden automatic jobs remain excluded after daily refreshes until restored. The token is not saved by this page.</p>
 <label for="adminToken">Administrator removal token</label><input id="adminToken" type="password" autocomplete="off" placeholder="Enter the EMS administrator deletion token">
-<div class="controls"><button id="refresh" type="button">Load manual jobs</button><input id="search" type="search" placeholder="Find company or job title..." aria-label="Filter manual jobs" style="flex:1;min-width:220px"></div>
+<div class="controls"><button id="refresh" type="button">Refresh jobs</button>
+<select id="kind" aria-label="Choose job source" style="border:1px solid #cbd2dc;border-radius:8px;padding:12px;background:white">
+<option value="manual">Manual jobs</option><option value="auto">Automatic jobs</option><option value="hidden">Hidden automatic jobs</option></select>
+<input id="search" type="search" placeholder="Find company or job title..." aria-label="Filter jobs" style="flex:1;min-width:220px"></div>
 <div id="status" role="status" aria-live="polite"></div><div id="list"></div>
 </section></main>
 <script>
 const api=window.EMS_MANUAL_CONFIG?.apiBase||'';
 const el=id=>document.getElementById(id);
-let jobs=[];
+let manualJobs=[],automaticJobs=[],hiddenJobs=[];
 async function request(action,fields={}){
  if(!api)throw Error('The Supabase backend is not configured.');
- const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...fields})});
- const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;
+ const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action,...fields})});
+ const data=await r.json();
+ if(!r.ok)throw Error(data.error||'Request failed');
+ return data;
 }
-function status(x){el('status').textContent=x}
+function status(x){el('status').textContent=x;}
+function make(tag,text,className){
+ const node=document.createElement(tag);if(text!==undefined)node.textContent=text;
+ if(className)node.className=className;return node;
+}
 function render(){
- const q=el('search').value.trim().toLowerCase(),target=el('list');target.replaceChildren();
- for(const j of jobs.filter(x=>((x.company||'')+' '+(x.title||'')).toLowerCase().includes(q))){
-  const article=document.createElement('div');article.className='item';
-  const detail=document.createElement('div'),company=document.createElement('small'),title=document.createElement('div'),link=document.createElement('a');
-  company.textContent=j.company||'Unknown company';title.className='title';title.textContent=j.title||'Untitled';
-  link.href=j.apply_url;link.textContent='Original posting';link.target='_blank';link.rel='noopener noreferrer';
-  detail.append(company,title,link);
-  const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Delete';
-  remove.addEventListener('click',async()=>{
-   const token=el('adminToken').value;
-   if(!token){status('Enter the administrator removal token first.');return;}
-   if(!window.confirm('Permanently delete this manually submitted job?\n'+(j.company||'')+' — '+(j.title||'')))return;
-   remove.disabled=true;status('Deleting…');
-   try{
-    const id=String(j.id||'').replace(/^manual-/,'');
-    await request('delete-manual',{id,adminToken:token});
-    jobs=jobs.filter(x=>x.id!==j.id);render();status('Removed. The job board will no longer show this posting after refresh.');
-   }catch(err){status(err.message);remove.disabled=false}
-  });
-  article.append(detail,remove);target.append(article);
+ const kind=el('kind').value,q=el('search').value.trim().toLowerCase();
+ const hiddenIds=new Set(hiddenJobs.map(x=>String(x.job_id)));
+ const hiddenURLs=new Set(hiddenJobs.map(x=>String(x.apply_url)));
+ const source=kind==='manual'?manualJobs:
+   kind==='hidden'?hiddenJobs:automaticJobs.filter(x=>!hiddenIds.has(String(x.id))&&!hiddenURLs.has(String(x.apply_url)));
+ const matches=source.filter(x=>((x.company||'')+' '+(x.title||'')).toLowerCase().includes(q));
+ const target=el('list');target.replaceChildren();
+ for(const job of matches){
+   const article=make('div',undefined,'item');
+   const details=make('div'),name=make('small',job.company||'Unknown company'),
+     title=make('div',job.title||'Untitled','title'),link=make('a','Original posting');
+   if(typeof job.apply_url==='string'&&job.apply_url.startsWith('https://')){
+     link.href=job.apply_url;link.target='_blank';link.rel='noopener noreferrer';
+     details.append(name,title,link);
+   }else details.append(name,title);
+   const button=make('button',kind==='hidden'?'Restore':kind==='auto'?'Hide':'Delete',kind==='hidden'?'':'danger');
+   button.type='button';
+   button.addEventListener('click',async()=>{
+     const token=el('adminToken').value;
+     if(!token){status('Enter the administrator removal token first.');return;}
+     const jobName=(job.company||'')+' — '+(job.title||'');
+     const message=kind==='hidden'?'Restore this automatic job?':
+       kind==='auto'?'Hide this automatic job? It will stay hidden after future daily refreshes.':
+       'Permanently delete this manually submitted job?';
+     if(!window.confirm(message+'\n'+jobName))return;
+     button.disabled=true;status('Updating…');
+     try{
+       if(kind==='manual'){
+         await request('delete-manual',{id:String(job.id||'').replace(/^manual-/,''),adminToken:token});
+         manualJobs=manualJobs.filter(x=>x.id!==job.id);
+       }else if(kind==='auto'){
+         await request('hide-auto',{jobId:String(job.id),apply_url:job.apply_url,
+           company:job.company||'',title:job.title||'',adminToken:token});
+         hiddenJobs=[{job_id:String(job.id),apply_url:job.apply_url,
+           company:job.company,title:job.title},...hiddenJobs.filter(x=>x.job_id!==String(job.id))];
+       }else{
+         await request('unhide-auto',{jobId:String(job.job_id),adminToken:token});
+         hiddenJobs=hiddenJobs.filter(x=>x.job_id!==job.job_id);
+       }
+       render();status('Saved. Refresh the public job board to see this change.');
+     }catch(err){status(String(err.message||err));button.disabled=false;}
+   });
+   article.append(details,button);target.append(article);
  }
- if(!target.childElementCount)target.textContent='No matching manual postings.';
+ if(!target.childElementCount)target.textContent='No matching postings.';
 }
-async function load(){status('Loading…');try{
- const result=await request('list');jobs=result.jobs||[];render();status(jobs.length+' manual postings found.');
- }catch(err){status(err.message)}}
-el('refresh').addEventListener('click',load);el('search').addEventListener('input',render);
+async function load(){
+ status('Loading…');el('refresh').disabled=true;
+ const failed=[];
+ try{
+   const [manual,hidden,automatic]=await Promise.allSettled([
+     request('list'),request('hidden-auto-list'),fetch('./jobs.json',{cache:'no-store'}).then(async r=>{
+       if(!r.ok)throw Error('Could not fetch jobs.json');return r.json();
+     })
+   ]);
+   if(manual.status==='fulfilled')manualJobs=manual.value.jobs||[];
+   else failed.push('manual jobs: '+manual.reason.message);
+   if(hidden.status==='fulfilled')hiddenJobs=hidden.value.hidden||[];
+   else failed.push('hidden list: '+hidden.reason.message);
+   if(automatic.status==='fulfilled')automaticJobs=automatic.value.jobs||[];
+   else failed.push('automatic jobs: '+automatic.reason.message);
+   render();
+   const currentlyVisible=automaticJobs.filter(j=>!hiddenJobs.some(h=>h.job_id===String(j.id)||h.apply_url===j.apply_url)).length;
+   status(failed.length?'Unable to load '+failed.join('; '):
+     manualJobs.length+' manual · '+currentlyVisible+' automatic · '+hiddenJobs.length+' hidden automatic jobs');
+ }catch(err){status(String(err.message||err));}
+ finally{el('refresh').disabled=false;}
+}
+el('refresh').addEventListener('click',load);
+el('search').addEventListener('input',render);
+el('kind').addEventListener('change',render);
 load();
 </script></body></html>
