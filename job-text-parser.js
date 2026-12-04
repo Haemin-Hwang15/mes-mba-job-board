@@ -19,14 +19,15 @@ window.EMSExtractText = function parseJobText(source,url){
   const explicitLocation=labeled(/^(?:job location|work location|location)\s*[:：-]\s*(.*)$/i,head);
   const combined=head.find(x=>/[·•|]/.test(x)&&geo.test(x)&&!metric.test(x))||"";
   const pieces=combined.split(/\s+[·•|]\s+/).map(clean).filter(Boolean);
-  const adjacentLocation=pieces.length>1?pieces.slice(1).find(x=>geo.test(x))||"":"";
+  const adjacentLocation=pieces.length>1?(geo.test(pieces[0])?pieces[0]:pieces.slice(1).find(x=>geo.test(x))||""):"";
   let title=explicitTitle;
   if(!title && combined){const ix=head.indexOf(combined),prior=head.slice(Math.max(0,ix-3),ix).filter(x=>x.length>4&&x.length<=140&&!noise.test(x)&&!metric.test(x)&&!mode.test(x));title=prior.at(-1)||""}
   const acceptable=head.filter(x=>x.length>4&&x.length<140&&!noise.test(x)&&!metric.test(x)&&!mode.test(x)&&!/^https?:\/\//i.test(x));
   if(!title)title=acceptable.find(x=>/\b(?:intern(?:ship)?|MBA|strategy|finance|marketing|operations|product|manager|analyst|director|consultant|growth|business|partnership|associate|research|coordinator|specialist|producer|editor|program)\b/i.test(x))||acceptable[0]||"";
+  if(/^we (?:are|\u0027re|seek|look)|^our (?:team|company)|^you (?:will|are)|[.!?].*\b(?:will|can|is)\b/i.test(title)||title.split(/\s+/).length>16)title="";
   result.title=title;
-  result.company=explicitCompany||(pieces.length>1&&pieces[0].length<100?pieces[0]:"");
-  if(!result.company){const ix=head.indexOf(title);result.company=head.slice(Math.max(0,ix+1),Math.max(0,ix+7)).find(x=>x.length>1&&x.length<90&&!geo.test(x)&&!noise.test(x)&&!metric.test(x)&&!mode.test(x)&&x!==title&&!x.includes(" · ")&&!/^\d/.test(x))||""}
+  result.company=explicitCompany||(pieces.length>1&&pieces[0].length<100&&!geo.test(pieces[0])?pieces[0]:"");
+  if(!result.company){const ix=head.indexOf(title);const before=ix>0?head[ix-1]:"";const possibleBefore=before&&before.length<90&&!noise.test(before)&&!metric.test(before)&&!mode.test(before)&&!geo.test(before);result.company=possibleBefore?before:(head.slice(Math.max(0,ix+1),Math.max(0,ix+7)).find(x=>x.length>1&&x.length<90&&!geo.test(x)&&!noise.test(x)&&!metric.test(x)&&!mode.test(x)&&x!==title&&!x.includes(" · ")&&!/^\d/.test(x))||"") }
   result.location=explicitLocation||adjacentLocation||head.find(x=>x.length<135&&geo.test(x)&&!metric.test(x)&&x!==combined)||"";
   if(/\b(?:intern|internship|summer associate)\b/i.test(title))result.job_type="Internship";
   result.posted_date=date(labeled(/^(?:posting date|date posted|posted on|posted date)\s*[:：-]\s*(.*)$/i));
