@@ -388,10 +388,10 @@
     },
     {
       "name": "NBCUniversal",
-      "industry": "Entertainment",
-      "platform": "auto",
-      "board": "nbcuniversal",
-      "careers_url": "https://www.nbcunicareers.com"
+      "industry": "Film, TV & Streaming",
+      "platform": "smartrecruiters",
+      "board": "NBCUniversal3",
+      "careers_url": "https://jobs.smartrecruiters.com/NBCUniversal3"
     },
     {
       "name": "Warner Bros Discovery",
@@ -708,6 +708,41 @@
       "platform": "greenhouse",
       "board": "ispottv",
       "careers_url": "https://job-boards.greenhouse.io/ispottv"
+    },
+    {
+      "name": "Krafton",
+      "industry": "Gaming & Esports",
+      "platform": "greenhouse",
+      "board": "krafton",
+      "careers_url": "https://job-boards.greenhouse.io/krafton"
+    },
+    {
+      "name": "Catapult",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "catapultsports",
+      "careers_url": "https://job-boards.greenhouse.io/catapultsports"
+    },
+    {
+      "name": "Whalar",
+      "industry": "Social & Creator Platforms",
+      "platform": "greenhouse",
+      "board": "whalarinc",
+      "careers_url": "https://job-boards.greenhouse.io/whalarinc"
+    },
+    {
+      "name": "Beast Industries",
+      "industry": "Social & Creator Platforms",
+      "platform": "greenhouse",
+      "board": "mrbeastyoutube",
+      "careers_url": "https://job-boards.greenhouse.io/mrbeastyoutube"
+    },
+    {
+      "name": "VideoAmp",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "videoampexec",
+      "careers_url": "https://job-boards.greenhouse.io/videoampexec"
     }
   ]
 }
