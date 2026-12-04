@@ -483,6 +483,76 @@
       "industry": "Other Entertainment & Technology",
       "platform": "ashby",
       "board": "mirage"
+    },
+    {
+      "name": "Fever",
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "feverup",
+      "careers_url": "https://job-boards.greenhouse.io/feverup"
+    },
+    {
+      "name": "DoubleVerify",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "doubleverify",
+      "careers_url": "https://job-boards.greenhouse.io/doubleverify"
+    },
+    {
+      "name": "The New York Times",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "thenewyorktimes",
+      "careers_url": "https://job-boards.greenhouse.io/thenewyorktimes"
+    },
+    {
+      "name": "AppLovin",
+      "industry": "Gaming & Esports",
+      "platform": "greenhouse",
+      "board": "applovin",
+      "careers_url": "https://job-boards.greenhouse.io/applovin"
+    },
+    {
+      "name": "Cameo",
+      "industry": "Social & Creator Platforms",
+      "platform": "greenhouse",
+      "board": "cameo",
+      "careers_url": "https://job-boards.greenhouse.io/cameo"
+    },
+    {
+      "name": "Substack",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "substack",
+      "careers_url": "https://jobs.ashbyhq.com/substack"
+    },
+    {
+      "name": "Patreon",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "patreon",
+      "careers_url": "https://jobs.ashbyhq.com/patreon"
+    },
+    {
+      "name": "Synthesia",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "synthesia",
+      "careers_url": "https://jobs.ashbyhq.com/synthesia"
+    },
+    {
+      "name": "Ubisoft",
+      "industry": "Gaming & Esports",
+      "platform": "smartrecruiters",
+      "board": "Ubisoft2",
+      "careers_url": "https://jobs.smartrecruiters.com/Ubisoft2"
+    },
+    {
+      "name": "Nielsen",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "smartrecruiters",
+      "board": "TheNielsenCompany",
+      "careers_url": "https://jobs.smartrecruiters.com/TheNielsenCompany"
     }
   ]
 }
