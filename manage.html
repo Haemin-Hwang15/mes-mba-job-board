@@ -11,11 +11,11 @@ nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bo
 h1{font:800 42px/1.1 'Bricolage Grotesque',sans-serif;margin:0}header p{color:#c3c8d8}
 main{padding:24px 18px 64px}section{background:white;border:1px solid #e2ded5;border-radius:18px;padding:22px}
 label{display:block;font-weight:600;font-size:13px;color:#546074;margin:14px 0 6px}
-input{width:100%;padding:12px;border:1px solid #cbd2dc;border-radius:8px;font-size:15px}
+input{width:100%;padding:12px;border:1px solid #cbd2dc;border-radius:8px;font-size:15px}input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#FF7A45}
 button{border:0;background:#FF7A45;color:#0F1320;font-weight:700;cursor:pointer;border-radius:9px;padding:10px 18px}
 button.danger{background:#fff1f0;color:#a61c1c;border:1px solid #ffcccc}
 button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
-.item{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #ebedf1;padding:16px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #ebedf1;padding:16px 0}.jobmain{display:flex;gap:12px;align-items:flex-start}.batch-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px;background:#f7f8fb;border-radius:10px;margin:16px 0}.batch-controls>label{margin:0}.batch-controls input[type=date],.batch-controls select{width:auto;max-width:230px}.batch-controls .note{font-size:12px;color:#566177;width:100%}
 small{color:#64748b}.title{font-weight:700;margin:4px 0}.notice{color:#536177;font-size:13px}
 #status{min-height:25px;margin:16px 0;color:#a31e1e}
 @media(max-width:600px){.item{flex-direction:column;align-items:flex-start}}
@@ -28,96 +28,167 @@ small{color:#64748b}.title{font-weight:700;margin:4px 0}.notice{color:#536177;fo
 <select id="kind" aria-label="Choose job source" style="border:1px solid #cbd2dc;border-radius:8px;padding:12px;background:white">
 <option value="manual">Manual jobs</option><option value="auto">Automatic jobs</option><option value="hidden">Hidden automatic jobs</option></select>
 <input id="search" type="search" placeholder="Find company or job title..." aria-label="Filter jobs" style="flex:1;min-width:220px"></div>
+<div class="batch-controls" id="batchControls">
+<label>Posted before (inclusive)<input id="before" type="date"></label>
+<label>Sort by posting date<select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+<label style="display:flex;gap:7px;align-items:center;padding-bottom:10px"><input id="selectAll" type="checkbox"> Select all filtered</label>
+<button type="button" class="danger" id="bulkAction" disabled>Delete selected (0)</button>
+<div class="note">Posting date is used, not the date the job was added. Jobs without a known posting date are excluded when a date cutoff is selected. Up to 100 jobs can be changed per batch.</div>
+</div>
 <div id="status" role="status" aria-live="polite"></div><div id="list"></div>
 </section></main>
 <script>
 const api=window.EMS_MANUAL_CONFIG?.apiBase||'';
 const el=id=>document.getElementById(id);
 let manualJobs=[],automaticJobs=[],hiddenJobs=[];
+let selected=new Set(),visible=[];
 async function request(action,fields={}){
  if(!api)throw Error('The Supabase backend is not configured.');
  const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({action,...fields})});
- const data=await r.json();
- if(!r.ok)throw Error(data.error||'Request failed');
- return data;
+   body:JSON.stringify({action,...fields})});
+ const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;
 }
-function status(x){el('status').textContent=x;}
-function make(tag,text,className){
- const node=document.createElement(tag);if(text!==undefined)node.textContent=text;
- if(className)node.className=className;return node;
+function status(message){el('status').textContent=message;}
+function node(tag,value,className){
+ const x=document.createElement(tag);if(value!==undefined)x.textContent=value;
+ if(className)x.className=className;return x;
+}
+function idFor(job,kind){return kind==='manual'?String(job.id||'').replace(/^manual-/,''):String(job.id||job.job_id);}
+function validPosted(value){
+ if(typeof value!=='string')return '';
+ const d=value.slice(0,10);
+ return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';
+}
+function getVisible(){
+ const kind=el('kind').value;
+ const hiddenIds=new Set(hiddenJobs.map(x=>String(x.job_id))),hiddenURLs=new Set(hiddenJobs.map(x=>String(x.apply_url)));
+ const source=kind==='manual'?manualJobs:kind==='hidden'?hiddenJobs:
+   automaticJobs.filter(x=>!hiddenIds.has(String(x.id))&&!hiddenURLs.has(String(x.apply_url)));
+ const q=el('search').value.toLowerCase().trim(),before=el('before').value;
+ const rows=source.filter(x=>{
+   const title=((x.company||'')+' '+(x.title||'')).toLowerCase(),date=validPosted(x.posted_date);
+   return title.includes(q)&&(!before||(date&&date<=before));
+ });
+ const dir=el('sort').value==='oldest'?1:-1;
+ rows.sort((a,b)=>{
+   const da=validPosted(a.posted_date),db=validPosted(b.posted_date);
+   if(!da&&!db)return 0;
+   if(!da)return 1;if(!db)return -1;
+   return da===db?0:(da<db?-1:1)*dir;
+ });
+ return rows;
+}
+function updateControls(){
+ const kind=el('kind').value,active=kind!=='hidden',n=selected.size;
+ el('batchControls').hidden=!active;
+ el('bulkAction').disabled=!active||!n;
+ el('bulkAction').textContent=(kind==='auto'?'Hide':'Delete')+' selected ('+n+')';
+ el('selectAll').checked=visible.length>0&&visible.every(x=>selected.has(idFor(x,kind)));
+ el('selectAll').indeterminate=!el('selectAll').checked&&visible.some(x=>selected.has(idFor(x,kind)));
 }
 function render(){
- const kind=el('kind').value,q=el('search').value.trim().toLowerCase();
- const hiddenIds=new Set(hiddenJobs.map(x=>String(x.job_id)));
- const hiddenURLs=new Set(hiddenJobs.map(x=>String(x.apply_url)));
- const source=kind==='manual'?manualJobs:
-   kind==='hidden'?hiddenJobs:automaticJobs.filter(x=>!hiddenIds.has(String(x.id))&&!hiddenURLs.has(String(x.apply_url)));
- const matches=source.filter(x=>((x.company||'')+' '+(x.title||'')).toLowerCase().includes(q));
- const target=el('list');target.replaceChildren();
- for(const job of matches){
-   const article=make('div',undefined,'item');
-   const details=make('div'),name=make('small',job.company||'Unknown company'),
-     title=make('div',job.title||'Untitled','title'),link=make('a','Original posting');
+ const kind=el('kind').value;
+ visible=getVisible();const target=el('list');target.replaceChildren();
+ for(const job of visible){
+   const article=node('div',undefined,'item'),main=node('div',undefined,'jobmain');
+   if(kind!=='hidden'){
+     const checkbox=document.createElement('input');checkbox.type='checkbox';
+     checkbox.setAttribute('aria-label','Select '+(job.company||'')+' '+(job.title||''));
+     checkbox.checked=selected.has(idFor(job,kind));
+     checkbox.addEventListener('change',()=>{
+       const id=idFor(job,kind);if(checkbox.checked)selected.add(id);else selected.delete(id);updateControls();
+     });
+     main.append(checkbox);
+   }
+   const detail=node('div'),company=node('small',job.company||'Unknown company'),title=node('div',job.title||'Untitled','title');
+   const posted=node('small','Posted: '+(validPosted(job.posted_date)||'Unknown'));
+   detail.append(company,title,posted);
    if(typeof job.apply_url==='string'&&job.apply_url.startsWith('https://')){
-     link.href=job.apply_url;link.target='_blank';link.rel='noopener noreferrer';
-     details.append(name,title,link);
-   }else details.append(name,title);
-   const button=make('button',kind==='hidden'?'Restore':kind==='auto'?'Hide':'Delete',kind==='hidden'?'':'danger');
-   button.type='button';
-   button.addEventListener('click',async()=>{
+     const link=node('a','Original posting');link.href=job.apply_url;link.target='_blank';link.rel='noopener noreferrer';detail.append(node('div'));detail.append(link);
+   }
+   main.append(detail);
+   const action=node('button',kind==='hidden'?'Restore':kind==='auto'?'Hide':'Delete',kind==='hidden'?'':'danger');
+   action.type='button';
+   action.addEventListener('click',async()=>{
      const token=el('adminToken').value;
-     if(!token){status('Enter the administrator removal token first.');return;}
-     const jobName=(job.company||'')+' — '+(job.title||'');
-     const message=kind==='hidden'?'Restore this automatic job?':
-       kind==='auto'?'Hide this automatic job? It will stay hidden after future daily refreshes.':
-       'Permanently delete this manually submitted job?';
-     if(!window.confirm(message+'\n'+jobName))return;
-     button.disabled=true;status('Updating…');
+     if(!token){status('Enter the administrator removal token.');return;}
+     const msg=kind==='hidden'?'Restore this automatic job?':kind==='auto'?'Hide this automatic job across future daily updates?':'Permanently delete this manual job?';
+     if(!window.confirm(msg+'\n'+(job.company||'')+' — '+(job.title||'')))return;
+     action.disabled=true;
      try{
        if(kind==='manual'){
-         await request('delete-manual',{id:String(job.id||'').replace(/^manual-/,''),adminToken:token});
-         manualJobs=manualJobs.filter(x=>x.id!==job.id);
+         await request('delete-manual',{id:idFor(job,kind),adminToken:token});
+         manualJobs=manualJobs.filter(x=>idFor(x,'manual')!==idFor(job,kind));
        }else if(kind==='auto'){
-         await request('hide-auto',{jobId:String(job.id),apply_url:job.apply_url,
-           company:job.company||'',title:job.title||'',adminToken:token});
-         hiddenJobs=[{job_id:String(job.id),apply_url:job.apply_url,
-           company:job.company,title:job.title},...hiddenJobs.filter(x=>x.job_id!==String(job.id))];
+         await request('hide-auto',{jobId:String(job.id),apply_url:job.apply_url,company:job.company,title:job.title,adminToken:token});
+         hiddenJobs.push({job_id:String(job.id),apply_url:job.apply_url,company:job.company,title:job.title});
        }else{
          await request('unhide-auto',{jobId:String(job.job_id),adminToken:token});
          hiddenJobs=hiddenJobs.filter(x=>x.job_id!==job.job_id);
        }
-       render();status('Saved. Refresh the public job board to see this change.');
-     }catch(err){status(String(err.message||err));button.disabled=false;}
+       selected.delete(idFor(job,kind));render();status('Updated successfully.');
+     }catch(err){status(err.message||String(err));action.disabled=false;}
    });
-   article.append(details,button);target.append(article);
+   article.append(main,action);target.append(article);
  }
- if(!target.childElementCount)target.textContent='No matching postings.';
+ if(!visible.length)target.textContent='No matching postings.';
+ updateControls();
+}
+async function bulk(){
+ const kind=el('kind').value,ids=[...selected];
+ const jobs=visible.filter(j=>selected.has(idFor(j,kind)));
+ if(kind==='hidden'||!jobs.length){status('Select postings to manage.');return;}
+ if(ids.length>100){status('Maximum 100 jobs per batch. Please narrow your selection.');return;}
+ const token=el('adminToken').value;
+ if(!token){status('Enter the administrator removal token.');return;}
+ const verb=kind==='auto'?'HIDE':'PERMANENTLY DELETE';
+ if(!window.confirm(verb+' '+jobs.length+' selected '+kind+' jobs?\nThis action affects all selected postings.'))return;
+ // Require explicit typed confirmation for multi-item modifications.
+ const confirmation=window.prompt('Type '+jobs.length+' to confirm '+verb+' for '+jobs.length+' jobs:');
+ if(confirmation!==String(jobs.length)){status('Batch action cancelled.');return;}
+ el('bulkAction').disabled=true;status('Updating '+jobs.length+' postings…');
+ try{
+   if(kind==='manual'){
+     const payload=jobs.map(j=>({id:idFor(j,'manual')}));
+     const result=await request('bulk-delete-manual',{jobs:payload,adminToken:token});
+     if(result.affected!==jobs.length)throw Error('Only '+result.affected+' of '+jobs.length+' postings were removed. Reload to reconcile.');
+     const gone=new Set(payload.map(x=>x.id));
+     manualJobs=manualJobs.filter(j=>!gone.has(idFor(j,'manual')));
+   }else{
+     const payload=jobs.map(j=>({id:String(j.id),apply_url:j.apply_url,company:j.company||'',title:j.title||''}));
+     const result=await request('bulk-hide-auto',{jobs:payload,adminToken:token});
+     if(result.affected!==jobs.length)throw Error('Batch result count does not match. Reload to reconcile.');
+     const hidden=new Set(hiddenJobs.map(x=>String(x.job_id)));
+     for(const j of payload){if(!hidden.has(j.id))hiddenJobs.push({job_id:j.id,apply_url:j.apply_url,company:j.company,title:j.title});}
+   }
+   selected.clear();render();status('Batch action completed for '+jobs.length+' postings.');
+ }catch(err){status(err.message||String(err));el('bulkAction').disabled=false;}
 }
 async function load(){
- status('Loading…');el('refresh').disabled=true;
- const failed=[];
- try{
-   const [manual,hidden,automatic]=await Promise.allSettled([
-     request('list'),request('hidden-auto-list'),fetch('./jobs.json',{cache:'no-store'}).then(async r=>{
-       if(!r.ok)throw Error('Could not fetch jobs.json');return r.json();
-     })
-   ]);
-   if(manual.status==='fulfilled')manualJobs=manual.value.jobs||[];
-   else failed.push('manual jobs: '+manual.reason.message);
-   if(hidden.status==='fulfilled')hiddenJobs=hidden.value.hidden||[];
-   else failed.push('hidden list: '+hidden.reason.message);
-   if(automatic.status==='fulfilled')automaticJobs=automatic.value.jobs||[];
-   else failed.push('automatic jobs: '+automatic.reason.message);
-   render();
-   const currentlyVisible=automaticJobs.filter(j=>!hiddenJobs.some(h=>h.job_id===String(j.id)||h.apply_url===j.apply_url)).length;
-   status(failed.length?'Unable to load '+failed.join('; '):
-     manualJobs.length+' manual · '+currentlyVisible+' automatic · '+hiddenJobs.length+' hidden automatic jobs');
- }catch(err){status(String(err.message||err));}
- finally{el('refresh').disabled=false;}
+ el('refresh').disabled=true;status('Loading…');
+ const results=await Promise.allSettled([
+  request('list'),request('hidden-auto-list'),fetch('./jobs.json',{cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('Could not fetch jobs.json');return r.json();})
+ ]);
+ const errors=[];
+ if(results[0].status==='fulfilled')manualJobs=results[0].value.jobs||[];else errors.push('manual: '+results[0].reason.message);
+ if(results[1].status==='fulfilled')hiddenJobs=results[1].value.hidden||[];else errors.push('hidden: '+results[1].reason.message);
+ if(results[2].status==='fulfilled')automaticJobs=results[2].value.jobs||[];else errors.push('automatic: '+results[2].reason.message);
+ selected.clear();render();
+ status(errors.length?'Could not load '+errors.join('; '):
+  manualJobs.length+' manual · '+automaticJobs.length+' collected · '+hiddenJobs.length+' hidden auto postings');
+ el('refresh').disabled=false;
 }
 el('refresh').addEventListener('click',load);
-el('search').addEventListener('input',render);
-el('kind').addEventListener('change',render);
+el('search').addEventListener('input',()=>{selected.clear();render();});
+el('before').addEventListener('change',()=>{selected.clear();render();});
+el('sort').addEventListener('change',render);
+el('kind').addEventListener('change',()=>{selected.clear();el('before').value='';render();});
+el('selectAll').addEventListener('change',e=>{
+ const kind=el('kind').value;
+ if(e.target.checked){for(const job of visible)selected.add(idFor(job,kind));}
+ else selected.clear();
+ render();
+});
+el('bulkAction').addEventListener('click',bulk);
 load();
 </script></body></html>
