@@ -163,6 +163,35 @@ def closed_job(job, today):
  try: return datetime.fromisoformat(match.group(1)).date()<today
  except ValueError: return False
 
+def collect_discover(company):
+ """Only follow ATS links actually linked from this employer's official careers page."""
+ root=company.get('careers_url','').strip()
+ if not root or not root.startswith('https://'): raise ValueError('No verified official careers URL')
+ markup=html.unescape(fetch_text(root)).replace('\\/','/')
+ patterns=(
+  ('greenhouse',r'https?://(?:job-boards|boards)\\.greenhouse\\.io/([a-zA-Z0-9_-]+)'),
+  ('lever',r'https?://jobs\\.lever\\.co/([a-zA-Z0-9_-]+)'),
+  ('ashby',r'https?://jobs\\.ashbyhq\\.com/([a-zA-Z0-9_-]+)'),
+  ('smartrecruiters',r'https?://jobs\\.smartrecruiters\\.com/([a-zA-Z0-9_-]+)'),
+ )
+ discovered=[]
+ for platform,pattern in patterns:
+  for token in re.findall(pattern,markup,re.I):
+   if token.lower() in ('jobs','careers','apply','job','iframe','embed'): continue
+   pair=(platform,token)
+   if pair not in discovered: discovered.append(pair)
+ if not discovered: raise ValueError('No supported public ATS link found on official careers page')
+ # Do not silently attribute jobs from arbitrary third-party aggregators.
+ errors=[]
+ for platform,board in discovered[:5]:
+  try:
+   company_board={**company,'board':board}
+   total,jobs=collect(company_board,platform)
+   return total,jobs
+  except Exception as exc:
+   errors.append(f'{platform}:{type(exc).__name__}')
+ raise ValueError('Discovered ATS endpoints failed: '+', '.join(errors))
+
 def main():
  companies=json.loads((BASE/'sources.json').read_text(encoding='utf-8'))['companies']
  old_path=BASE/'jobs.json'
@@ -181,7 +210,7 @@ def main():
   errors=[]; connected=False
   for platform in platforms:
    try:
-    total,selected=collect_sitemap(company) if platform=='sitemap' else collect(company,platform)
+    total,selected=collect_sitemap(company) if platform=='sitemap' else collect_discover(company) if platform=='discover' else collect(company,platform)
     if platform=='sitemap' and total==0: raise ValueError('No job URLs in public sitemap')
     successes+=1; connected=True;found_companies.append(company['name'])
     for job in selected:
