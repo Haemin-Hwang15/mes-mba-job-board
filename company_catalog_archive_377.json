@@ -1,0 +1,2644 @@
+{
+  "description": "Curated employers directly involved in entertainment, media, sports, gaming, music, creator tools, live experiences, and sector-specialist investment; inclusion does not imply automated feed connectivity. General-purpose technology, consulting, foundation AI models, and diversified investment firms are excluded.",
+  "companies": [
+    {
+      "name": "FanDuel",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "",
+      "careers_url": "https://www.fanduel.careers/"
+    },
+    {
+      "name": "Spotify",
+      "industry": "Music & Audio",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.spotify.com",
+      "careers_url": "https://www.lifeatspotify.com"
+    },
+    {
+      "name": "Discord",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://discord.com",
+      "careers_url": "https://discord.com/careers"
+    },
+    {
+      "name": "Roblox",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.roblox.com",
+      "careers_url": "https://careers.roblox.com"
+    },
+    {
+      "name": "Epic Games",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.epicgames.com",
+      "careers_url": "https://www.epicgames.com/site/en-US/careers"
+    },
+    {
+      "name": "Twitch",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.twitch.tv",
+      "careers_url": "https://www.twitch.tv/jobs/"
+    },
+    {
+      "name": "Genius Sports",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.geniussports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "WPP Media",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.wpp.com",
+      "careers_url": "https://www.wpp.com/careers"
+    },
+    {
+      "name": "DraftKings",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.draftkings.com",
+      "careers_url": "https://careers.draftkings.com"
+    },
+    {
+      "name": "Fanatics",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.fanatics.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Sportradar",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.sportradar.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Hudl",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Teamworks",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "SeatGeek",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://seatgeek.com",
+      "careers_url": "https://seatgeek.com/jobs"
+    },
+    {
+      "name": "StubHub",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://www.stubhub.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Vivid Seats",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://www.vividseats.com",
+      "careers_url": ""
+    },
+    {
+      "name": "The Athletic",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Media",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Overtime",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://overtime.tv",
+      "careers_url": ""
+    },
+    {
+      "name": "Bleacher Report",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Media",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "DAZN",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Streaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "FloSports",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Streaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "OneFootball",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Media",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Strava",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Technology",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Peloton",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.onepeloton.com",
+      "careers_url": "https://www.onepeloton.com/careers"
+    },
+    {
+      "name": "Whoop",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Technology",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Live Nation",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Music",
+      "homepage": "https://www.livenationentertainment.com",
+      "careers_url": "https://www.livenationentertainment.com/careers/"
+    },
+    {
+      "name": "Ticketmaster",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live Entertainment",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "AXS",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live Entertainment",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Eventbrite",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://www.eventbrite.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Dice",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://dice.fm",
+      "careers_url": ""
+    },
+    {
+      "name": "SoundCloud",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://soundcloud.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Bandcamp",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://bandcamp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "TIDAL",
+      "industry": "Music & Audio",
+      "subcategory": "Music & Audio",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Deezer",
+      "industry": "Music & Audio",
+      "subcategory": "Music & Audio",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Audiomack",
+      "industry": "Music & Audio",
+      "subcategory": "Music & Audio",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "SiriusXM",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://www.siriusxm.com",
+      "careers_url": "https://careers.siriusxm.com"
+    },
+    {
+      "name": "iHeartMedia",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://www.iheartmedia.com",
+      "careers_url": "https://www.iheartmedia.com/careers"
+    },
+    {
+      "name": "Universal Music Group",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.universalmusic.com",
+      "careers_url": "https://www.universalmusic.com/careers/"
+    },
+    {
+      "name": "Sony Music",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.sonymusic.com",
+      "careers_url": "https://www.sonymusic.com/careers/"
+    },
+    {
+      "name": "Warner Music Group",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.wmg.com",
+      "careers_url": "https://www.wmg.com/careers"
+    },
+    {
+      "name": "Riot Games",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.riotgames.com",
+      "careers_url": "https://www.riotgames.com/en/work-with-us"
+    },
+    {
+      "name": "Electronic Arts",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.ea.com",
+      "careers_url": "https://www.ea.com/careers"
+    },
+    {
+      "name": "Take-Two Interactive",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.take2games.com",
+      "careers_url": "https://www.take2games.com/careers"
+    },
+    {
+      "name": "Zynga",
+      "industry": "Gaming & Esports",
+      "subcategory": "Gaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Scopely",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://scopely.com",
+      "careers_url": "https://scopely.com/careers"
+    },
+    {
+      "name": "Supercell",
+      "industry": "Gaming & Esports",
+      "subcategory": "Gaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "King",
+      "industry": "Gaming & Esports",
+      "subcategory": "Gaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Unity",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://unity.com",
+      "careers_url": "https://careers.unity.com"
+    },
+    {
+      "name": "Niantic",
+      "industry": "Gaming & Esports",
+      "subcategory": "Gaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "PlayStation",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.playstation.com",
+      "careers_url": "https://www.playstation.com/en-us/corporate/careers/"
+    },
+    {
+      "name": "Bungie",
+      "industry": "Gaming & Esports",
+      "subcategory": "Gaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Crunchyroll",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Entertainment",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Vimeo",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Technology",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Pinterest",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Media Technology",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Reddit",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Media & Community",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Snap",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Media Technology",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Tubi",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Streaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Roku",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.roku.com",
+      "careers_url": "https://www.weareroku.com"
+    },
+    {
+      "name": "Fubo",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports Streaming",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Paramount",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Entertainment",
+      "homepage": "",
+      "careers_url": "https://careers.paramount.com"
+    },
+    {
+      "name": "Netflix",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.netflix.com",
+      "careers_url": "https://explore.jobs.netflix.net/careers"
+    },
+    {
+      "name": "Disney",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://thewaltdisneycompany.com",
+      "careers_url": "https://www.disneycareers.com/en/search-jobs"
+    },
+    {
+      "name": "NBCUniversal",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.nbcuniversal.com",
+      "careers_url": "https://www.nbcunicareers.com"
+    },
+    {
+      "name": "Warner Bros Discovery",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Entertainment",
+      "homepage": "",
+      "careers_url": "https://careers.wbd.com"
+    },
+    {
+      "name": "NBA",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.nba.com",
+      "careers_url": "https://careers.nba.com"
+    },
+    {
+      "name": "NFL",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.nfl.com",
+      "careers_url": "https://www.nfl.com/careers/"
+    },
+    {
+      "name": "MLB",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.mlb.com",
+      "careers_url": "https://www.mlb.com/careers"
+    },
+    {
+      "name": "NHL",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.nhl.com",
+      "careers_url": "https://jobs.nhl.com"
+    },
+    {
+      "name": "Skydance",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.skydance.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Versant",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.versant.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Sony Group",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.sony.com",
+      "careers_url": "https://www.sony.com/en/SonyInfo/Jobs/"
+    },
+    {
+      "name": "Amazon (Prime Video / MGM / Amazon Games)",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.amazon.com",
+      "careers_url": "https://www.amazon.jobs"
+    },
+    {
+      "name": "Apple",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.apple.com",
+      "careers_url": "https://jobs.apple.com"
+    },
+    {
+      "name": "Lionsgate",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.lionsgate.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Starz",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.starz.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Fox Corporation",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.foxcorporation.com",
+      "careers_url": "https://careers.foxcorporation.com"
+    },
+    {
+      "name": "AMC Networks",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.amcnetworks.com",
+      "careers_url": ""
+    },
+    {
+      "name": "A24",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://a24films.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Legendary Entertainment",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.legendary.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Blumhouse / Blumhouse Games",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://blumhouse.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Miramax",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.miramax.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Village Roadshow",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://www.villageroadshow.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Skybound Entertainment",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Studios & Conglomerates",
+      "homepage": "https://skybound.com",
+      "careers_url": ""
+    },
+    {
+      "name": "YouTube (Google)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.youtube.com",
+      "careers_url": "https://www.google.com/about/careers/applications/"
+    },
+    {
+      "name": "TikTok / ByteDance",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.tiktok.com",
+      "careers_url": "https://careers.tiktok.com"
+    },
+    {
+      "name": "Tubi (Fox)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://tubitv.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Pluto TV (Skydance)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://pluto.tv",
+      "careers_url": ""
+    },
+    {
+      "name": "Crunchyroll (Sony)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.crunchyroll.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Patreon",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.patreon.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Substack",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://substack.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Cameo",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Streaming & Creator Platforms",
+      "homepage": "https://www.cameo.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Microsoft Gaming / Xbox / ABK",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.xbox.com",
+      "careers_url": "https://careers.microsoft.com"
+    },
+    {
+      "name": "Tencent",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.tencent.com",
+      "careers_url": ""
+    },
+    {
+      "name": "NetEase Games",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.neteasegames.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Nintendo of America",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.nintendo.com",
+      "careers_url": "https://careers.nintendo.com"
+    },
+    {
+      "name": "Ubisoft",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.ubisoft.com",
+      "careers_url": "https://www.ubisoft.com/en-us/company/careers"
+    },
+    {
+      "name": "Square Enix",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.square-enix.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Bandai Namco",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.bandainamcoent.com",
+      "careers_url": ""
+    },
+    {
+      "name": "SEGA",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.sega.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Konami",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.konami.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Capcom",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.capcom.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Krafton",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.krafton.com",
+      "careers_url": ""
+    },
+    {
+      "name": "NCSoft",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.ncsoft.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Nexon",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.nexon.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Savvy Games Group",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://savvygames.com",
+      "careers_url": ""
+    },
+    {
+      "name": "AppLovin",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.applovin.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Playtika",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.playtika.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Valve",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.valvesoftware.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Devolver Digital",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.devolverdigital.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Annapurna Interactive",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://annapurna.pictures",
+      "careers_url": ""
+    },
+    {
+      "name": "tinyBuild",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://tinybuild.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Hooded Horse",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://hoodedhorse.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Dream Games",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://dreamgames.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Medal.tv / General Intuition",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://medal.tv",
+      "careers_url": ""
+    },
+    {
+      "name": "Inworld AI",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://inworld.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "nunu.ai",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://nunu.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "k-ID",
+      "industry": "Gaming & Esports",
+      "subcategory": "Video Games",
+      "homepage": "https://www.k-id.com",
+      "careers_url": ""
+    },
+    {
+      "name": "MLS",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.mlssoccer.com",
+      "careers_url": ""
+    },
+    {
+      "name": "WNBA",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.wnba.com",
+      "careers_url": ""
+    },
+    {
+      "name": "UFC / TKO Group",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.tkogrp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "NASCAR",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.nascar.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Liberty Media",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.libertymedia.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Endeavor / IMG / WME",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.endeavorco.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Creative Artists Agency (CAA)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.caa.com",
+      "careers_url": ""
+    },
+    {
+      "name": "United Talent Agency (UTA)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.unitedtalent.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Madison Square Garden Sports",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.msgsports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Sphere Entertainment",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.sphereentertainmentco.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Fenway Sports Group",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.fenwaysportsgroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "City Football Group",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.cityfootballgroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Harris Blitzer Sports & Entertainment",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.hbse.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Monumental Sports & Entertainment",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.monumentalsports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Kroenke Sports & Entertainment",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.kroenkesports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Oak View Group",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://oakviewgroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "FanDuel (Flutter)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.fanduel.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Stats Perform",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.statsperform.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Kraft Analytics Group (KAGR)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.kagr.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Zelus Analytics",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://zelusanalytics.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Catapult",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.catapult.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Wasserman",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.teamwass.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Excel Sports Management",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Sports",
+      "homepage": "https://www.excelsm.com",
+      "careers_url": ""
+    },
+    {
+      "name": "BMG / Concord",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.bmg.com",
+      "careers_url": ""
+    },
+    {
+      "name": "HYBE",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://hybecorp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Kakao Entertainment",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.kakaoent.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Believe",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.believe.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Downtown Music",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.downtownmusic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Primary Wave",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://primarywave.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Pophouse Entertainment",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://pophouse.se",
+      "careers_url": ""
+    },
+    {
+      "name": "Merlin",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://merlinnetwork.org",
+      "careers_url": ""
+    },
+    {
+      "name": "Suno",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://suno.com",
+      "careers_url": "https://jobs.ashbyhq.com/suno"
+    },
+    {
+      "name": "Udio",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.udio.com",
+      "careers_url": ""
+    },
+    {
+      "name": "ElevenLabs",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://elevenlabs.io",
+      "careers_url": "https://elevenlabs.io/careers"
+    },
+    {
+      "name": "AEG",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.aegworldwide.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Omnicom / Interpublic",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.omnicomgroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Publicis Groupe",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.publicisgroupe.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Dentsu",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.dentsu.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Accenture Song",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.accenture.com/us-en/services/song-index",
+      "careers_url": ""
+    },
+    {
+      "name": "The Trade Desk",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.thetradedesk.com",
+      "careers_url": "https://careers.thetradedesk.com"
+    },
+    {
+      "name": "DoubleVerify",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://doubleverify.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Integral Ad Science",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://integralads.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Magnite",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.magnite.com",
+      "careers_url": ""
+    },
+    {
+      "name": "PubMatic",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://pubmatic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Criteo",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.criteo.com",
+      "careers_url": ""
+    },
+    {
+      "name": "VideoAmp",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://videoamp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "iSpot.tv",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.ispot.tv",
+      "careers_url": ""
+    },
+    {
+      "name": "Samba TV",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://samba.tv",
+      "careers_url": ""
+    },
+    {
+      "name": "Horizon Media",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Advertising & AdTech",
+      "homepage": "https://www.horizonmedia.com",
+      "careers_url": ""
+    },
+    {
+      "name": "The New York Times",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.nytco.com",
+      "careers_url": "https://www.nytco.com/careers/"
+    },
+    {
+      "name": "News Corp / Dow Jones",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://newscorp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Associated Press",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.ap.org",
+      "careers_url": ""
+    },
+    {
+      "name": "Axel Springer (Politico, Business Insider)",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.axelspringer.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Penske Media (Variety, Rolling Stone, Luminate)",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://pmc.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Vox Media",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.voxmedia.com",
+      "careers_url": "https://job-boards.greenhouse.io/voxmedia"
+    },
+    {
+      "name": "The Atlantic",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.theatlantic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Puck",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://puck.news",
+      "careers_url": ""
+    },
+    {
+      "name": "Semafor",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.semafor.com",
+      "careers_url": ""
+    },
+    {
+      "name": "The Information",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "News & Journalism",
+      "homepage": "https://www.theinformation.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Cirque du Soleil",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live & Experiences",
+      "homepage": "https://www.cirquedusoleil.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Merlin Entertainments",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live & Experiences",
+      "homepage": "https://www.merlinentertainments.biz",
+      "careers_url": ""
+    },
+    {
+      "name": "Topgolf Callaway",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live & Experiences",
+      "homepage": "https://www.topgolfcallawaybrands.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Fever",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live & Experiences",
+      "homepage": "https://feverup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Meow Wolf",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live & Experiences",
+      "homepage": "https://meowwolf.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Secret Cinema (Fever)",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Live & Experiences",
+      "homepage": "https://www.secretcinema.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Nielsen",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.nielsen.com",
+      "careers_url": "https://www.nielsen.com/careers/"
+    },
+    {
+      "name": "Comscore",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.comscore.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Circana",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.circana.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Kantar",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.kantar.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Luminate (Penske)",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://luminatedata.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Sensor Tower",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://sensortower.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Newzoo",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://newzoo.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Niko Partners",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://nikopartners.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Parrot Analytics",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.parrotanalytics.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Antenna",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.antenna.live",
+      "careers_url": ""
+    },
+    {
+      "name": "Cinelytic",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://cinelytic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Largo.ai",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://largo.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Whip Media",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://whipmedia.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Ampere Analysis",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.ampereanalysis.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Omdia",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://omdia.tech.informa.com",
+      "careers_url": ""
+    },
+    {
+      "name": "MIDiA Research",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Media Data & Measurement",
+      "homepage": "https://www.midiaresearch.com",
+      "careers_url": ""
+    },
+    {
+      "name": "OpenArt",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://openart.ai",
+      "careers_url": "https://jobs.ashbyhq.com/openart"
+    },
+    {
+      "name": "Utopai Studios",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.utopaistudios.com",
+      "careers_url": "https://www.utopaistudios.com/en/open-positions/"
+    },
+    {
+      "name": "Promise",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://promise.film",
+      "careers_url": ""
+    },
+    {
+      "name": "Runway",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://runwayml.com",
+      "careers_url": "https://runwayml.com/careers"
+    },
+    {
+      "name": "Luma AI",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://lumalabs.ai",
+      "careers_url": "https://jobs.ashbyhq.com/lumaai"
+    },
+    {
+      "name": "Higgsfield",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://higgsfield.ai",
+      "careers_url": "https://jobs.ashbyhq.com/higgsfieldai"
+    },
+    {
+      "name": "Taan AI",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://taan.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Shamrock Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.shamrock.com",
+      "careers_url": "https://www.shamrock.com/careers/"
+    },
+    {
+      "name": "The Chernin Group (TCG)",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://chernin.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Candle Media",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.candlemedia.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Griffin Gaming Partners",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://griffingamingpartners.com",
+      "careers_url": ""
+    },
+    {
+      "name": "BITKRAFT Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.bitkraft.vc",
+      "careers_url": "https://www.bitkraft.vc/careers"
+    },
+    {
+      "name": "Makers Fund",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://makersfund.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Konvoy",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.konvoy.vc",
+      "careers_url": ""
+    },
+    {
+      "name": "TIRTA Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.tirta.vc",
+      "careers_url": ""
+    },
+    {
+      "name": "Tsugu Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://tsugu.vc",
+      "careers_url": ""
+    },
+    {
+      "name": "Moon Holdings",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://moonholdings.com",
+      "careers_url": ""
+    },
+    {
+      "name": "UTA.VC",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://uta.vc",
+      "careers_url": ""
+    },
+    {
+      "name": "HIRO Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.hirocapital.com",
+      "careers_url": ""
+    },
+    {
+      "name": "a16z SPEEDRUN",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://a16z.com/speedrun/",
+      "careers_url": ""
+    },
+    {
+      "name": "Play Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://playventures.vc",
+      "careers_url": ""
+    },
+    {
+      "name": "London Venture Partners",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.londonvp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "1Up Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.1upventures.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Arctos Partners",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://arctospartners.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Dynasty Equity",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://dynastyequity.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Bruin Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://bruincapital.com",
+      "careers_url": ""
+    },
+    {
+      "name": "359 Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://359.capital",
+      "careers_url": ""
+    },
+    {
+      "name": "Courtside Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://courtsidevc.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Elysian Park Ventures",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.elysianpark.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Beast Industries",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://beastindustries.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Unwell Media",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://www.unwell.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Hello Sunshine",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://hello-sunshine.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Higher Ground",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://higher-ground.com",
+      "careers_url": ""
+    },
+    {
+      "name": "SmartLess Media",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://www.smartless.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Dude Perfect",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://www.dudeperfect.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Smosh",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://smosh.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Team Whistle",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://teamwhistle.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Night (Night Media)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://night.co",
+      "careers_url": ""
+    },
+    {
+      "name": "Studio71",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://studio71.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Underscore Talent",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://underscoretalent.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Whalar",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://whalar.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Spotter",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://spotter.la",
+      "careers_url": ""
+    },
+    {
+      "name": "Jellysmack",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://jellysmack.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Audacy",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://www.audacy.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Wondery (Amazon)",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://wondery.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Audible (Amazon)",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://www.audible.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Pushkin Industries",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://www.pushkin.fm",
+      "careers_url": ""
+    },
+    {
+      "name": "Lemonada Media",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://lemonadamedia.com",
+      "careers_url": ""
+    },
+    {
+      "name": "PodcastOne",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://www.podcastone.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Podium Entertainment",
+      "industry": "Music & Audio",
+      "subcategory": "Podcast & Audio",
+      "homepage": "https://podiumentertainment.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Kobalt Music Group",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.kobaltmusic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Reservoir Media",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.reservoir-media.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Round Hill Music",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://roundhillmusic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Create Music Group",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://createmusicgroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Epidemic Sound",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.epidemicsound.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Artlist",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://artlist.io",
+      "careers_url": ""
+    },
+    {
+      "name": "Splice",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://splice.com",
+      "careers_url": ""
+    },
+    {
+      "name": "DistroKid",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://distrokid.com",
+      "careers_url": ""
+    },
+    {
+      "name": "TuneCore (Believe)",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.tunecore.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Symphonic Distribution",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://symphonic.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Secretly Group",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://secretlygroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Beggars Group",
+      "industry": "Music & Audio",
+      "subcategory": "Music",
+      "homepage": "https://www.beggars.com",
+      "careers_url": ""
+    },
+    {
+      "name": "ESL FACEIT Group",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://www.eslfaceitgroup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Team Liquid",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://teamliquid.com",
+      "careers_url": ""
+    },
+    {
+      "name": "100 Thieves",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://100thieves.com",
+      "careers_url": ""
+    },
+    {
+      "name": "FaZe Holdings",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://www.faze.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Cloud9",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://cloud9.gg",
+      "careers_url": ""
+    },
+    {
+      "name": "G2 Esports",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://g2esports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Gen.G",
+      "industry": "Gaming & Esports",
+      "subcategory": "Esports",
+      "homepage": "https://geng.gg",
+      "careers_url": ""
+    },
+    {
+      "name": "AMC Theatres",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.amctheatres.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Cinemark",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.cinemark.com",
+      "careers_url": ""
+    },
+    {
+      "name": "IMAX",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.imax.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Industrial Light & Magic (Disney)",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.ilm.com",
+      "careers_url": ""
+    },
+    {
+      "name": "DNEG",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.dneg.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Framestore",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.framestore.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Keywords Studios",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.keywordsstudios.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Iyuno",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://iyuno.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Deluxe / Company 3",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Exhibition & Production Services",
+      "homepage": "https://www.bydeluxe.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Mattel",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Toys & IP Licensing",
+      "homepage": "https://www.mattel.com",
+      "careers_url": "https://jobs.mattel.com"
+    },
+    {
+      "name": "Hasbro",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Toys & IP Licensing",
+      "homepage": "https://www.hasbro.com",
+      "careers_url": "https://careers.hasbro.com"
+    },
+    {
+      "name": "The LEGO Group",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Toys & IP Licensing",
+      "homepage": "https://www.lego.com",
+      "careers_url": "https://www.lego.com/en-us/careers"
+    },
+    {
+      "name": "Funko",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Toys & IP Licensing",
+      "homepage": "https://funko.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Jazwares (Berkshire)",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Toys & IP Licensing",
+      "homepage": "https://jazwares.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Universal Destinations & Experiences",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Theme Parks & Attractions",
+      "homepage": "https://www.universalparks.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Six Flags Entertainment",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Theme Parks & Attractions",
+      "homepage": "https://www.sixflags.com",
+      "careers_url": ""
+    },
+    {
+      "name": "United Parks & Resorts (SeaWorld)",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Theme Parks & Attractions",
+      "homepage": "https://unitedparks.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Webtoon Entertainment",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Anime & Manga",
+      "homepage": "https://www.webtoon.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Toei Animation",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Anime & Manga",
+      "homepage": "https://www.toei-anim.co.jp",
+      "careers_url": ""
+    },
+    {
+      "name": "Aniplex (Sony)",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Anime & Manga",
+      "homepage": "https://www.aniplex.co.jp",
+      "careers_url": ""
+    },
+    {
+      "name": "Kodansha",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Anime & Manga",
+      "homepage": "https://www.kodansha.co.jp",
+      "careers_url": ""
+    },
+    {
+      "name": "Shueisha",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Anime & Manga",
+      "homepage": "https://www.shueisha.co.jp",
+      "careers_url": ""
+    },
+    {
+      "name": "Kakao Piccoma",
+      "industry": "Film, TV & Streaming",
+      "subcategory": "Anime & Manga",
+      "homepage": "https://piccoma.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Penguin Random House (Bertelsmann)",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Publishing",
+      "homepage": "https://global.penguinrandomhouse.com",
+      "careers_url": ""
+    },
+    {
+      "name": "HarperCollins (News Corp)",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Publishing",
+      "homepage": "https://www.harpercollins.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Storytel",
+      "industry": "Media, Publishing & Advertising",
+      "subcategory": "Publishing",
+      "homepage": "https://www.storytel.com",
+      "careers_url": ""
+    },
+    {
+      "name": "BDMI (Bertelsmann Digital Media Investments)",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.bdmi.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Connect Ventures / Converge",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Vermillio",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://vermill.io",
+      "careers_url": ""
+    },
+    {
+      "name": "ProRata.ai",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://prorata.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Pip Labs (Story Protocol)",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://www.story.foundation",
+      "careers_url": ""
+    },
+    {
+      "name": "Human Native",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://www.humannative.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Created by Humans",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://www.createdbyhumans.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Narrativ",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Musical AI",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://www.musical.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Loti AI",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI Rights & Licensing",
+      "homepage": "https://www.loti.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Moonvalley",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.moonvalley.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Asteria",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.asteria.film",
+      "careers_url": ""
+    },
+    {
+      "name": "EDGLRD",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://edglrd.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Secret Level",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://secretlevel.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Deep Voodoo",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://deepvoodoo.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Toonstar",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://toonstar.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Pika",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://pika.art",
+      "careers_url": "https://jobs.ashbyhq.com/pika"
+    },
+    {
+      "name": "Leonardo AI (Canva)",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://leonardo.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Descript",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.descript.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Captions",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.captions.ai",
+      "careers_url": "https://jobs.ashbyhq.com/mirage"
+    },
+    {
+      "name": "Synthesia",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.synthesia.io",
+      "careers_url": ""
+    },
+    {
+      "name": "HeyGen",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.heygen.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Respeecher",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.respeecher.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Flawless AI",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.flawlessai.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Deepdub",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://deepdub.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Papercup",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://www.papercup.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Metaphysic (DNEG)",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "AI-Native Media & Tools",
+      "homepage": "https://metaphysic.ai",
+      "careers_url": ""
+    },
+    {
+      "name": "Character.AI",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Fan Creation Platforms",
+      "homepage": "https://character.ai",
+      "careers_url": "https://jobs.ashbyhq.com/character"
+    },
+    {
+      "name": "Talkie",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Fan Creation Platforms",
+      "homepage": "https://www.talkie-ai.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Wattpad (Naver)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Fan Creation Platforms",
+      "homepage": "https://www.wattpad.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Archive of Our Own (OTW)",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Fan Creation Platforms",
+      "homepage": "https://archiveofourown.org",
+      "careers_url": ""
+    },
+    {
+      "name": "Series Entertainment",
+      "industry": "Gaming & Esports",
+      "subcategory": "Games AI",
+      "homepage": "https://series.inc",
+      "careers_url": ""
+    },
+    {
+      "name": "Hidden Door",
+      "industry": "Gaming & Esports",
+      "subcategory": "Games AI",
+      "homepage": "https://www.hiddendoor.co",
+      "careers_url": ""
+    },
+    {
+      "name": "Latitude (AI Dungeon)",
+      "industry": "Gaming & Esports",
+      "subcategory": "Games AI",
+      "homepage": "https://latitude.io",
+      "careers_url": ""
+    },
+    {
+      "name": "Artificial Agency",
+      "industry": "Gaming & Esports",
+      "subcategory": "Games AI",
+      "homepage": "https://www.artificial.agency",
+      "careers_url": ""
+    },
+    {
+      "name": "Volley",
+      "industry": "Gaming & Esports",
+      "subcategory": "Games AI",
+      "homepage": "https://volleythat.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Equinox Group",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.equinox.com",
+      "careers_url": "https://careers.equinox.com"
+    },
+    {
+      "name": "Barry's",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.barrys.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Life Time",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.lifetime.life",
+      "careers_url": "https://careers.lifetime.life"
+    },
+    {
+      "name": "Planet Fitness",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.planetfitness.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Xponential Fitness",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.xponential.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Purpose Brands (Orangetheory / Anytime Fitness)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.purposebrands.com",
+      "careers_url": ""
+    },
+    {
+      "name": "F45 Training",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://f45training.com",
+      "careers_url": ""
+    },
+    {
+      "name": "CrossFit",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.crossfit.com",
+      "careers_url": ""
+    },
+    {
+      "name": "HYROX (Upsolut Sports)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://hyrox.com",
+      "careers_url": ""
+    },
+    {
+      "name": "solidcore",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Fitness & Wellness",
+      "homepage": "https://www.solidcore.co",
+      "careers_url": ""
+    },
+    {
+      "name": "Puttshack",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://www.puttshack.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Five Iron Golf",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://fiveirongolf.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Chicken N Pickle",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://chickennpickle.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Padel Haus",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://www.padel.haus",
+      "careers_url": ""
+    },
+    {
+      "name": "Reserve Padel",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://reservepadel.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Racquet 360",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://racquet360.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Bowlero (Lucky Strike)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://www.bowlerocorp.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Dave & Buster's",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://www.daveandbusters.com",
+      "careers_url": ""
+    },
+    {
+      "name": "F1 Arcade",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://f1arcade.com",
+      "careers_url": ""
+    },
+    {
+      "name": "State of Play Hospitality (Flight Club)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Participatory Sports",
+      "homepage": "https://stateofplayhospitality.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Pickleball Inc.",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://www.ppatour.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Pro Padel League",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://propadelleague.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Premier Padel",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://premierpadel.com",
+      "careers_url": ""
+    },
+    {
+      "name": "TGL (TMRW Sports)",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://tglgolf.com",
+      "careers_url": ""
+    },
+    {
+      "name": "TMRW Sports",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://tmrwsports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Unrivaled",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://www.unrivaled.basketball",
+      "careers_url": ""
+    },
+    {
+      "name": "Athletes Unlimited",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://auprosports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "PWHL",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://www.thepwhl.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Savannah Bananas",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://thesavannahbananas.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Premier Lacrosse League",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://premierlacrosseleague.com",
+      "careers_url": ""
+    },
+    {
+      "name": "UFL",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://www.theufl.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Baseball United",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Emerging Leagues",
+      "homepage": "https://baseballunited.com",
+      "careers_url": ""
+    },
+    {
+      "name": "PGA Tour",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://www.pgatour.com",
+      "careers_url": ""
+    },
+    {
+      "name": "LIV Golf",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://www.livgolf.com",
+      "careers_url": ""
+    },
+    {
+      "name": "LPGA",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://www.lpga.com",
+      "careers_url": ""
+    },
+    {
+      "name": "DP World Tour",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://www.europeantour.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Trackman",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://www.trackman.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Full Swing",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://www.fullswinggolf.com",
+      "careers_url": ""
+    },
+    {
+      "name": "8AM Golf",
+      "industry": "Sports & Sports Tech",
+      "subcategory": "Golf",
+      "homepage": "https://8amgolf.com",
+      "careers_url": ""
+    },
+    {
+      "name": "AXS (AEG)",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://www.axs.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Gametime",
+      "industry": "Live Entertainment & Events",
+      "subcategory": "Ticketing",
+      "homepage": "https://gametime.co",
+      "careers_url": ""
+    },
+    {
+      "name": "Good Good Golf",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://goodgood.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Bob Does Sports",
+      "industry": "Social & Creator Platforms",
+      "subcategory": "Creator Holdcos",
+      "homepage": "https://bobdoessports.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Apollo Sports Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://www.apollo.com",
+      "careers_url": ""
+    },
+    {
+      "name": "EEP Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://eepcapital.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Strategic Sports Group",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "",
+      "careers_url": ""
+    },
+    {
+      "name": "Otro Capital",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://otrocapital.com",
+      "careers_url": ""
+    },
+    {
+      "name": "Velocity Capital Partners",
+      "industry": "Other Entertainment & Technology",
+      "subcategory": "Investment Firms",
+      "homepage": "https://velocitycp.com",
+      "careers_url": ""
+    }
+  ]
+}
