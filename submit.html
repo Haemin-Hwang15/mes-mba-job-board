@@ -5,6 +5,7 @@
 <script src="./manual-api-config.js"></script>
 <script src="./job-text-parser.js"></script>
 <script src="./job-url-parser.js"></script>
+<script src="./job-classification.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
 :root{font-family:Inter,system-ui,sans-serif;color:#0F1320;background:#F5F3EE}*{box-sizing:border-box}
@@ -48,11 +49,18 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 <div><label for="title">Job title *</label><input id="title" required maxlength="180"></div>
 <div><label for="location">Location</label><input id="location" maxlength="180" placeholder="e.g. Boston, MA"></div>
 <div><label for="job_type">Job type</label><select id="job_type"><option>Internship</option><option>Full-time / Other</option></select></div>
-<div><label for="category">Team / role category</label><input id="category" maxlength="120"></div>
+<div><label for="category">Role category (automatically classified)</label><select id="category">
+<option value="">Select a role category</option>
+<option>Strategy & Corporate Development</option><option>Finance & Accounting</option><option>Product Management</option>
+<option>Marketing & Growth</option><option>Sales & Partnerships</option><option>Business Operations</option>
+<option>Analytics & Insights</option><option>Content & Programming</option><option>Media & Advertising</option>
+<option>People & Talent</option><option>Legal & Policy</option><option>Technology & Engineering</option>
+<option>Design & User Experience</option><option>Other Business Roles</option>
+</select></div>
 <div><label for="industry">Industry *</label><select id="industry" required>
 <option value="">Select an industry</option><option>Sports &amp; Sports Tech</option><option>Gaming &amp; Esports</option><option>Film, TV &amp; Streaming</option><option>Music &amp; Audio</option><option>Live Entertainment &amp; Events</option><option>Media, Publishing &amp; Advertising</option><option>Social &amp; Creator Platforms</option><option>Other Entertainment &amp; Technology</option>
 </select></div>
-<div><label for="posted_date">Posting date</label><input id="posted_date" type="date"></div>
+<div><label for="posted_date">Posting date (only if verified)</label><input id="posted_date" type="date"><p class="hint">Left blank if the source has no reliable posting date; never defaults to today.</p></div>
 <div><label for="deadline">Application deadline</label><input id="deadline" type="date"></div>
 <div class="wide"><label for="verifiedURL">Source URL</label><input id="verifiedURL" readonly></div></div>
 <label class="confirm"><input type="checkbox" id="confirmed" required> <span>I checked the job details and confirm this is a real, publicly available opportunity relevant to entertainment, media or sports.</span></label>
@@ -64,7 +72,8 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 <script>
 const $=id=>document.getElementById(id);
 const endpoint=window.EMS_MANUAL_CONFIG?.apiBase||'';
-let widget=null,sitekey='',configured=false,submittedUrl='';
+let widget=null,sitekey='',configured=false,submittedUrl='',autoIndustry='',autoRole='';
+window.EMSClassification.initialize();
 function status(message,kind=''){const out=$('status');out.textContent=message;out.className=kind}
 async function call(action,fields={}){
  if(!endpoint)throw Error('Submission service URL has not been configured.');
@@ -122,7 +131,10 @@ $('urlForm').addEventListener('submit',async e=>{
    const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
    for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
    $('job_type').value=job.job_type||'Full-time / Other';
-   $('industry').value=job.industry||'';
+   autoIndustry=window.EMSClassification.industry(job.company)||job.industry||'';
+   autoRole=window.EMSClassification.role(job.title,job.category);
+   $('industry').value=autoIndustry;
+   $('category').value=autoRole;
    $('review').classList.remove('hidden');$('confirmed').checked=false;
    $('publishButton').disabled=!configured;
    status(result.message||'Review the extracted fields and complete any missing details.');
