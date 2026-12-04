@@ -61,50 +61,76 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 </main><footer><div class="wrap">EMS Careers · Community-submitted jobs display a Manual tag</div></footer>
 <script>
 const $=id=>document.getElementById(id);
-const base=(window.EMS_MANUAL_CONFIG?.apiBase||'').replace(/\/$/,'');
+const endpoint=window.EMS_MANUAL_CONFIG?.apiBase||'';
 let widget=null,sitekey='',configured=false,submittedUrl='';
 function status(message,kind=''){const out=$('status');out.textContent=message;out.className=kind}
-async function request(path,payload){
- const response=await fetch(base+path,{method:payload?'POST':'GET',headers:{'Content-Type':'application/json'},...(payload?{body:JSON.stringify(payload)}:{})});
- const data=await response.json();
- if(!response.ok)throw Error(data.error||'Submission failed');return data;
+async function call(action,fields={}){
+ if(!endpoint)throw Error('Submission service URL has not been configured.');
+ const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...fields})});
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error||'Request failed');
+ return result;
 }
+function mode(){
+ const paste=$('entryMode').value==='text';
+ $('pasteBox').classList.toggle('hidden',!paste);
+ $('description').required=paste;
+ $('previewButton').textContent=paste?'Extract & review':'Read & review';
+}
+$('entryMode').addEventListener('change',mode);mode();
 async function init(){
- if(!base){$('connection').textContent='Submission service has not been deployed yet. Setup is required before publishing.';$('previewButton').disabled=true;return}
- try{const r=await request('/config');configured=r.enabled&&!!r.sitekey;sitekey=r.sitekey;
- $('connection').textContent=configured?'Ready · Public submissions enabled':'Submission service is not fully configured yet.';
- $('previewButton').disabled=!configured;
- }catch{$('connection').textContent='Submission service is currently unavailable.';$('previewButton').disabled=true}
+ if(!endpoint){$('connection').textContent='Submission backend has not been configured.';$('previewButton').disabled=true;return;}
+ try{
+   const settings=await call('config');
+   configured=!!settings.enabled&&!!settings.sitekey;sitekey=settings.sitekey||'';
+   $('connection').textContent=configured?'Ready to submit':'Preview available. Publishing requires spam-protection setup.';
+ }catch{
+   $('connection').textContent='Submission service unavailable. Check the Supabase Edge Function deployment.';
+   $('previewButton').disabled=true;
+ }
 }
-function renderCaptcha(){
+function captcha(){
  if(widget!==null)return;
- if(!window.turnstile){status('Human verification is still loading. Please retry.', 'error');return}
+ if(!window.turnstile || !sitekey){status('Human verification is not ready yet.','error');return;}
  widget=window.turnstile.render('#captcha',{sitekey,theme:'light'});
 }
 $('urlForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!configured)return;
- const url=$('url').value.trim();$('previewButton').disabled=true;status('Reading posting…');
+ e.preventDefault();$('previewButton').disabled=true;status('Extracting posting details…');
  try{
-  const result=await request('/preview',{url});const j=result.job;
-  submittedUrl=j.url;$('verifiedURL').value=j.url;
-  for(const field of ['company','title','location','category','job_type','industry','posted_date','deadline'])$(field).value=j[field]||'';
-  $('review').classList.remove('hidden');$('confirmed').checked=false;
-  status(result.extracted?'Review the extracted details below.':'Could not read this page automatically. Please enter the details before publishing.');
-  renderCaptcha();$('review').scrollIntoView({behavior:'smooth'});
- }catch(err){status(err.message,'error')}finally{$('previewButton').disabled=false}
+   const url=$('url').value.trim();
+   const result=$('entryMode').value==='text'?
+     await call('parse-text',{url,description:$('description').value}):
+     await call('preview',{url});
+   const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
+   for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
+   $('job_type').value=job.job_type||'Full-time / Other';
+   $('industry').value=job.industry||'';
+   $('review').classList.remove('hidden');$('confirmed').checked=false;
+   $('publishButton').disabled=!configured;
+   status(result.message||'Review the extracted fields and complete any missing details.');
+   if(configured)captcha();
+   $('review').scrollIntoView({behavior:'smooth'});
+ }catch(err){status(err.message,'error');}
+ finally{$('previewButton').disabled=false;}
 });
 $('submitForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!configured)return;
+ e.preventDefault();
+ if(!configured){status('Publishing is disabled until human verification is configured.','error');return;}
  const token=widget===null?'':window.turnstile?.getResponse(widget)||'';
- if(!token){status('Please complete human verification.','error');return}
- const payload={url:submittedUrl,company:$('company').value,title:$('title').value,location:$('location').value,
- category:$('category').value,job_type:$('job_type').value,industry:$('industry').value,posted_date:$('posted_date').value,
- deadline:$('deadline').value,confirmed:$('confirmed').checked,turnstileToken:token};
+ if(!token){status('Complete human verification.','error');return;}
+ const values={url:submittedUrl,company:$('company').value,title:$('title').value,
+  location:$('location').value,category:$('category').value,
+  job_type:$('job_type').value,industry:$('industry').value,
+  posted_date:$('posted_date').value,deadline:$('deadline').value,
+  confirmed:$('confirmed').checked,turnstileToken:token};
  $('publishButton').disabled=true;status('Publishing…');
- try{await request('/jobs',payload);$('review').classList.add('hidden');$('urlForm').reset();
- status('Published! Your listing is now on the job board with a Manual tag.','success');
- const a=document.createElement('a');a.href='./index.html';a.textContent=' View job board';$('status').append(a)}
- catch(err){status(err.message,'error');window.turnstile?.reset(widget)}finally{$('publishButton').disabled=false}
+ try{
+   await call('publish',values);
+   $('review').classList.add('hidden');$('urlForm').reset();mode();
+   status('Published! Your listing is on the job board with a Manual sticker.','success');
+   const link=document.createElement('a');link.href='./index.html';link.textContent=' View job board';$('status').append(link);
+ }catch(err){status(err.message,'error');window.turnstile?.reset(widget);}
+ finally{$('publishButton').disabled=!configured;}
 });
 init();
 </script></body></html>
