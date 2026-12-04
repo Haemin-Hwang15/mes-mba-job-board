@@ -152,8 +152,39 @@ Deno.serve(async req=>{
      if(error)throw error;
      return answer({jobs:(data||[]).map(x=>({...x,id:"manual-"+x.id,manual:true,source:"Manual",visa_sponsorship:"Not specified",updated_date:x.created_at}))},origin);
    }
+   if(body.action==="hidden-auto-list"){
+     const {data,error}=await supabase().from("hidden_auto_jobs")
+       .select("job_id,apply_url,company,title,hidden_at").order("hidden_at",{ascending:false}).limit(5000);
+     if(error)throw error;
+     return answer({hidden:data||[]},origin);
+   }
    // Admin-only removal. The long random token is stored in Supabase
    // Edge Function Secrets, never in client JavaScript or GitHub.
+   if(body.action==="hide-auto"||body.action==="unhide-auto"){
+     const secret=Deno.env.get("EMS_ADMIN_DELETE_TOKEN")||"";
+     const input=typeof body.adminToken==="string"?body.adminToken:"";
+     if(secret.length<32)return answer({error:"Admin removal is not configured."},origin,503);
+     if(input.length<32||input.length>512)return answer({error:"Invalid administrator credential."},origin,403);
+     const hash=async(v:string)=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+     const a=await hash(secret),b=await hash(input);
+     let mismatch=0;for(let k=0;k<a.length;k++)mismatch|=a[k]^b[k];
+     if(mismatch)return answer({error:"Invalid administrator credential."},origin,403);
+     const jobId=typeof body.jobId==="string"?body.jobId.trim():"";
+     if(!jobId||jobId.length>400||!/^[-a-zA-Z0-9_:.]+$/.test(jobId))
+       return answer({error:"Invalid auto job ID."},origin,400);
+     if(body.action==="unhide-auto"){
+       const {error}=await supabase().from("hidden_auto_jobs").delete().eq("job_id",jobId);
+       if(error)throw error;
+       return answer({success:true,action:"unhidden"},origin);
+     }
+     const applyURL=safeURL(body.apply_url);
+     if(!applyURL)return answer({error:"Invalid automatic job URL."},origin,400);
+     const company=clean(body.company,120),title=clean(body.title,180);
+     const {error}=await supabase().from("hidden_auto_jobs")
+       .upsert({job_id:jobId,apply_url:applyURL,company,title},{onConflict:"job_id"});
+     if(error)throw error;
+     return answer({success:true,action:"hidden"},origin);
+   }
    if(body.action==="delete-manual"){
      const secret=Deno.env.get("EMS_ADMIN_DELETE_TOKEN")||"";
      if(secret.length<32)return answer({error:"Admin deletion is not configured."},origin,503);
