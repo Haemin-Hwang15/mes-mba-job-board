@@ -38,6 +38,9 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 <div><label for="location">Location</label><input id="location" maxlength="180" placeholder="e.g. Boston, MA"></div>
 <div><label for="job_type">Job type</label><select id="job_type"><option>Internship</option><option>Full-time / Other</option></select></div>
 <div><label for="category">Team / role category</label><input id="category" maxlength="120"></div>
+<div><label for="industry">Industry *</label><select id="industry" required>
+<option>Sports &amp; Sports Tech</option><option>Gaming &amp; Esports</option><option>Film, TV &amp; Streaming</option><option>Music &amp; Audio</option><option>Live Entertainment &amp; Events</option><option>Media, Publishing &amp; Advertising</option><option>Social &amp; Creator Platforms</option><option>Other Entertainment &amp; Technology</option>
+</select></div>
 <div><label for="posted_date">Posting date</label><input id="posted_date" type="date"></div>
 <div><label for="deadline">Application deadline</label><input id="deadline" type="date"></div>
 <div class="wide"><label for="verifiedURL">Source URL</label><input id="verifiedURL" readonly></div></div>
@@ -75,7 +78,7 @@ $('urlForm').addEventListener('submit',async e=>{
  try{
   const result=await request('/preview',{url});const j=result.job;
   submittedUrl=j.url;$('verifiedURL').value=j.url;
-  for(const field of ['company','title','location','category','job_type','posted_date','deadline'])$(field).value=j[field]||'';
+  for(const field of ['company','title','location','category','job_type','industry','posted_date','deadline'])$(field).value=j[field]||'';
   $('review').classList.remove('hidden');$('confirmed').checked=false;
   status(result.extracted?'Review the extracted details below.':'Could not read this page automatically. Please enter the details before publishing.');
   renderCaptcha();$('review').scrollIntoView({behavior:'smooth'});
@@ -86,7 +89,7 @@ $('submitForm').addEventListener('submit',async e=>{
  const token=widget===null?'':window.turnstile?.getResponse(widget)||'';
  if(!token){status('Please complete human verification.','error');return}
  const payload={url:submittedUrl,company:$('company').value,title:$('title').value,location:$('location').value,
- category:$('category').value,job_type:$('job_type').value,posted_date:$('posted_date').value,
+ category:$('category').value,job_type:$('job_type').value,industry:$('industry').value,posted_date:$('posted_date').value,
  deadline:$('deadline').value,confirmed:$('confirmed').checked,turnstileToken:token};
  $('publishButton').disabled=true;status('Publishing…');
  try{await request('/jobs',payload);$('review').classList.add('hidden');$('urlForm').reset();
