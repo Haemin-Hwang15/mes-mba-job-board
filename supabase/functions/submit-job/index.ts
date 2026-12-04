@@ -11,7 +11,7 @@ const industries = new Set([
   "Media, Publishing & Advertising", "Social & Creator Platforms",
   "Other Entertainment & Technology"
 ]);
-const boardHosts = ["greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "smartrecruiters.com"];
+const boardHosts = ["greenhouse.io", "lever.co", "ashbyhq.com", "workable.com", "smartrecruiters.com", "explore.jobs.netflix.net"];
 const cors = (origin: string) => ({
   "Access-Control-Allow-Origin": origins.has(origin) ? origin : "null",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -59,6 +59,22 @@ function fromHTML(html:string,url:string){
   const address=(Array.isArray(job?.jobLocation)?job.jobLocation[0]:job?.jobLocation)?.address;
   const location=address&&typeof address==="object"?
     [address.addressLocality,address.addressRegion,address.addressCountry].filter(Boolean).join(", "):"";
+  // Prefer schema.org/JobPosting. Some career sites instead show
+  // an explicit "Job Posting Date" label in visible page text.
+  const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
+    .replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ")
+    .replace(/\s+/g," ");
+  const explicitDate=visible.match(/\bJob Posting Date\s*[:：]?\s*(\d{1,2}[-\/.]\d{1,2}[-\/.]20\d{2})\b/i);
+  const dateMDY=(value:string)=>{
+    const match=value.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})$/);
+    if(!match)return "";
+    const month=Number(match[1]),day=Number(match[2]),year=Number(match[3]);
+    const valid=new Date(Date.UTC(year,month-1,day));
+    if(valid.getUTCFullYear()!==year||valid.getUTCMonth()+1!==month||valid.getUTCDate()!==day)return "";
+    return year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  };
+  const dateFromLabel=explicitDate?dateMDY(explicitDate[1]):"";
   return {...empty(url),
     company:clean(job?.hiringOrganization?.name||meta("og:site_name"),120),
     title:clean(job?.title||meta("og:title")),

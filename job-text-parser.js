@@ -12,7 +12,24 @@ window.EMSExtractText = function parseJobText(source,url){
     for(let i=0;i<scope.length;i++){const m=scope[i].match(regex);if(m)return clean(m[1]||(scope[i+1]||""))}
     return "";
   };
-  const date=s=>{const m=String(s).match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);return m?m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0"):""};
+  const date=s=>{
+    const v=String(s||"").trim();
+    let m=v.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+    let year,month,day;
+    if(m){year=+m[1];month=+m[2];day=+m[3];}
+    else {
+      m=v.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+      if(m){month=+m[1];day=+m[2];year=+m[3];}
+      else {
+        m=v.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2}),?\s+(20\d{2})\b/i);
+        if(!m)return "";
+        month=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"].indexOf(m[1].slice(0,3).toLowerCase())+1;day=+m[2];year=+m[3];
+      }
+    }
+    const d=new Date(Date.UTC(year,month-1,day));
+    if(d.getUTCFullYear()!==year||d.getUTCMonth()+1!==month||d.getUTCDate()!==day)return "";
+    return year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  };
   const result={url,company:"",title:"",location:"",industry:"",category:"",job_type:"Full-time / Other",posted_date:"",deadline:""};
   const explicitTitle=labeled(/^(?:job title|position title|job position|position|title)\s*[:：-]\s*(.*)$/i,head);
   const explicitCompany=labeled(/^(?:company|employer|organization)\s*[:：-]\s*(.*)$/i,head);
@@ -30,8 +47,8 @@ window.EMSExtractText = function parseJobText(source,url){
   if(!result.company){const ix=head.indexOf(title);const before=ix>0?head[ix-1]:"";const possibleBefore=before&&before.length<90&&!noise.test(before)&&!metric.test(before)&&!mode.test(before)&&!geo.test(before);result.company=possibleBefore?before:(head.slice(Math.max(0,ix+1),Math.max(0,ix+7)).find(x=>x.length>1&&x.length<90&&!geo.test(x)&&!noise.test(x)&&!metric.test(x)&&!mode.test(x)&&x!==title&&!x.includes(" · ")&&!/^\d/.test(x))||"") }
   result.location=explicitLocation||adjacentLocation||head.find(x=>x.length<135&&geo.test(x)&&!metric.test(x)&&x!==combined)||"";
   if(/\b(?:intern|internship|summer associate)\b/i.test(title))result.job_type="Internship";
-  result.posted_date=date(labeled(/^(?:posting date|date posted|posted on|posted date)\s*[:：-]\s*(.*)$/i));
-  result.deadline=date(labeled(/^(?:application deadline|closing date|apply by|deadline)\s*[:：-]\s*(.*)$/i));
+  result.posted_date=date(labeled(/^(?:job posting date|posting date|date posted|posted on|posted date|date of posting)\s*[:：-]?\s*(.*)$/i));
+  result.deadline=date(labeled(/^(?:applications close|application deadline|closing date|apply by|deadline)\s*[:：-]?\s*(.*)$/i));
   for(const key of ["title","company","location"])result[key]=clean(result[key]).slice(0,key==="company"?120:180);
   return result;
 };
