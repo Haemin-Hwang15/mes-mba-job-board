@@ -1,5 +1,5 @@
 {
-  "description": "Curated company directory. Listed does not imply an automated feed is connected.",
+  "description": "Curated employers directly involved in entertainment, media, sports, gaming, music, creator tools, live experiences, and sector-specialist investment; inclusion does not imply automated feed connectivity. General-purpose technology, consulting, foundation AI models, and diversified investment firms are excluded.",
   "companies": [
     {
       "name": "FanDuel",
@@ -171,13 +171,6 @@
     },
     {
       "name": "Whoop",
-      "industry": "Sports & Sports Tech",
-      "subcategory": "Sports Technology",
-      "homepage": "",
-      "careers_url": ""
-    },
-    {
-      "name": "Oura",
       "industry": "Sports & Sports Tech",
       "subcategory": "Sports Technology",
       "homepage": "",
@@ -376,13 +369,6 @@
       "name": "Vimeo",
       "industry": "Media, Publishing & Advertising",
       "subcategory": "Media Technology",
-      "homepage": "",
-      "careers_url": ""
-    },
-    {
-      "name": "Canva",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Creative Media",
       "homepage": "",
       "careers_url": ""
     },
@@ -1192,20 +1178,6 @@
       "careers_url": ""
     },
     {
-      "name": "Bloomberg",
-      "industry": "Media, Publishing & Advertising",
-      "subcategory": "News & Journalism",
-      "homepage": "https://www.bloomberg.com",
-      "careers_url": "https://www.bloomberg.com/company/careers/"
-    },
-    {
-      "name": "Thomson Reuters",
-      "industry": "Media, Publishing & Advertising",
-      "subcategory": "News & Journalism",
-      "homepage": "https://www.thomsonreuters.com",
-      "careers_url": ""
-    },
-    {
       "name": "Associated Press",
       "industry": "Media, Publishing & Advertising",
       "subcategory": "News & Journalism",
@@ -1423,13 +1395,6 @@
       "careers_url": "https://jobs.ashbyhq.com/openart"
     },
     {
-      "name": "Flick",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://flick.art",
-      "careers_url": ""
-    },
-    {
       "name": "Utopai Studios",
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
@@ -1441,13 +1406,6 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
       "homepage": "https://promise.film",
-      "careers_url": ""
-    },
-    {
-      "name": "Chronicle",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://chronicle.com",
       "careers_url": ""
     },
     {
@@ -1479,46 +1437,11 @@
       "careers_url": ""
     },
     {
-      "name": "Lovable",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://lovable.dev",
-      "careers_url": "https://lovable.dev/careers"
-    },
-    {
-      "name": "RedBird Capital Partners",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://redbirdcap.com",
-      "careers_url": ""
-    },
-    {
       "name": "Shamrock Capital",
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
       "homepage": "https://www.shamrock.com",
       "careers_url": "https://www.shamrock.com/careers/"
-    },
-    {
-      "name": "Silver Lake",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.silverlake.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Providence Equity",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.provequity.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Apollo Global Management",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.apollo.com",
-      "careers_url": ""
     },
     {
       "name": "The Chernin Group (TCG)",
@@ -1532,27 +1455,6 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
       "homepage": "https://www.candlemedia.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Eldridge Industries",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://eldridge.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Raine Group / Raine Ventures",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://raine.com",
-      "careers_url": ""
-    },
-    {
-      "name": "LionTree",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.liontree.com",
       "careers_url": ""
     },
     {
@@ -1612,13 +1514,6 @@
       "careers_url": ""
     },
     {
-      "name": "645 Ventures",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://645ventures.com",
-      "careers_url": "https://645ventures.com/careers"
-    },
-    {
       "name": "HIRO Capital",
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
@@ -1668,13 +1563,6 @@
       "careers_url": ""
     },
     {
-      "name": "Ares Sports, Media & Entertainment",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.aresmgmt.com",
-      "careers_url": ""
-    },
-    {
       "name": "Bruin Capital",
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
@@ -1700,237 +1588,6 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
       "homepage": "https://www.elysianpark.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Tifosy Capital & Advisory",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://tifosy.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Sixth Street",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://sixthstreet.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Advent International",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.adventinternational.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Disney Accelerator",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://disneyaccelerator.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Sony Innovation Fund",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.sonyinnovationfund.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Samsung NEXT",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://samsungnext.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Comcast Ventures",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://comcastventures.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Databricks",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.databricks.com",
-      "careers_url": "https://www.databricks.com/company/careers"
-    },
-    {
-      "name": "Snowflake",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.snowflake.com",
-      "careers_url": "https://careers.snowflake.com"
-    },
-    {
-      "name": "NVIDIA",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.nvidia.com",
-      "careers_url": "https://www.nvidia.com/en-us/about-nvidia/careers/"
-    },
-    {
-      "name": "AWS",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://aws.amazon.com",
-      "careers_url": "https://www.amazon.jobs"
-    },
-    {
-      "name": "Google Cloud",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://cloud.google.com",
-      "careers_url": "https://www.google.com/about/careers/applications/"
-    },
-    {
-      "name": "Microsoft Azure",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://azure.microsoft.com",
-      "careers_url": "https://careers.microsoft.com"
-    },
-    {
-      "name": "Adobe",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.adobe.com",
-      "careers_url": "https://careers.adobe.com"
-    },
-    {
-      "name": "Salesforce",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.salesforce.com",
-      "careers_url": "https://careers.salesforce.com"
-    },
-    {
-      "name": "Palantir",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.palantir.com",
-      "careers_url": "https://www.palantir.com/careers/"
-    },
-    {
-      "name": "Samsung Electronics",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.samsung.com",
-      "careers_url": "https://www.samsung.com/us/careers/"
-    },
-    {
-      "name": "LG Electronics",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.lg.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Akamai",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Tech w/ Media Vertical",
-      "homepage": "https://www.akamai.com",
-      "careers_url": ""
-    },
-    {
-      "name": "L.E.K. Consulting",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.lek.com",
-      "careers_url": "https://www.lek.com/careers"
-    },
-    {
-      "name": "Alvarez & Marsal (PEPI)",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.alvarezandmarsal.com",
-      "careers_url": "https://www.alvarezandmarsal.com/careers"
-    },
-    {
-      "name": "OC&C Strategy Consultants",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.occstrategy.com",
-      "careers_url": "https://www.occstrategy.com/en/careers"
-    },
-    {
-      "name": "Altman Solon",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.altmansolon.com",
-      "careers_url": "https://www.altmansolon.com/careers"
-    },
-    {
-      "name": "Bain & Company",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.bain.com",
-      "careers_url": "https://www.bain.com/careers/"
-    },
-    {
-      "name": "Boston Consulting Group",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.bcg.com",
-      "careers_url": "https://careers.bcg.com"
-    },
-    {
-      "name": "McKinsey & Company",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.mckinsey.com",
-      "careers_url": "https://www.mckinsey.com/careers"
-    },
-    {
-      "name": "EY-Parthenon",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.ey.com",
-      "careers_url": "https://www.ey.com/en_us/careers"
-    },
-    {
-      "name": "PwC Strategy&",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.strategyand.pwc.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Deloitte",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www2.deloitte.com",
-      "careers_url": "https://apply.deloitte.com"
-    },
-    {
-      "name": "Analysis Group",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.analysisgroup.com",
-      "careers_url": "https://www.analysisgroup.com/careers/"
-    },
-    {
-      "name": "The Brattle Group",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.brattle.com",
-      "careers_url": "https://www.brattle.com/careers/"
-    },
-    {
-      "name": "Charles River Associates",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://www.crai.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Aream & Co.",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Consulting",
-      "homepage": "https://aream.co",
       "careers_url": ""
     },
     {
@@ -2396,27 +2053,6 @@
       "careers_url": ""
     },
     {
-      "name": "WTSL",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://www.wtsl.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Slow Ventures",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://slow.co",
-      "careers_url": ""
-    },
-    {
-      "name": "Forerunner Ventures",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://forerunnerventures.com",
-      "careers_url": ""
-    },
-    {
       "name": "BDMI (Bertelsmann Digital Media Investments)",
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
@@ -2536,38 +2172,10 @@
       "careers_url": ""
     },
     {
-      "name": "Midjourney",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://www.midjourney.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Black Forest Labs",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://blackforestlabs.ai",
-      "careers_url": ""
-    },
-    {
-      "name": "Stability AI",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://stability.ai",
-      "careers_url": ""
-    },
-    {
       "name": "Leonardo AI (Canva)",
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
       "homepage": "https://leonardo.ai",
-      "careers_url": ""
-    },
-    {
-      "name": "Ideogram",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "AI-Native Media & Tools",
-      "homepage": "https://ideogram.ai",
       "careers_url": ""
     },
     {
@@ -2694,27 +2302,6 @@
       "industry": "Gaming & Esports",
       "subcategory": "Games AI",
       "homepage": "https://volleythat.com",
-      "careers_url": ""
-    },
-    {
-      "name": "OpenAI",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Foundation Labs",
-      "homepage": "https://openai.com",
-      "careers_url": "https://openai.com/careers"
-    },
-    {
-      "name": "Anthropic",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Foundation Labs",
-      "homepage": "https://www.anthropic.com",
-      "careers_url": "https://www.anthropic.com/careers"
-    },
-    {
-      "name": "Google DeepMind",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Foundation Labs",
-      "homepage": "https://deepmind.google",
       "careers_url": ""
     },
     {
@@ -3030,13 +2617,6 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "Investment Firms",
       "homepage": "https://eepcapital.com",
-      "careers_url": ""
-    },
-    {
-      "name": "Princeton Equity Group",
-      "industry": "Other Entertainment & Technology",
-      "subcategory": "Investment Firms",
-      "homepage": "https://princetonequity.com",
       "careers_url": ""
     },
     {

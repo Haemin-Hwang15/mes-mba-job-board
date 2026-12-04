@@ -151,12 +151,6 @@
       "board": "whoop"
     },
     {
-      "name": "Oura",
-      "industry": "Sports Technology",
-      "platform": "auto",
-      "board": "oura"
-    },
-    {
       "name": "Live Nation",
       "industry": "Live Entertainment",
       "platform": "auto",
@@ -326,12 +320,6 @@
       "industry": "Media Technology",
       "platform": "auto",
       "board": "vimeo"
-    },
-    {
-      "name": "Canva",
-      "industry": "Creative Media",
-      "platform": "auto",
-      "board": "canva"
     },
     {
       "name": "Pinterest",
