@@ -21,6 +21,7 @@ def relevant(title):
  t=title.lower()
  if any(x in t for x in EXCLUDE): return False
  if re.search(r'\b(2025|2026|2028|2029)\b',t) and '2027' not in t: return False
+ if '2027' in t and re.search(r'\b(intern|internship|summer associate|graduate)\b',t): return True
  return any(x in t for x in KEYWORDS) or bool(re.search(r'\bmba\b',t))
 
 def get(url):
