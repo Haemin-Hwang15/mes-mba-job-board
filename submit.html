@@ -3,6 +3,7 @@
 <title>Submit a job · EMS Careers</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
 <script src="./manual-api-config.js"></script>
+<script src="./job-text-parser.js"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <style>
 :root{font-family:Inter,system-ui,sans-serif;color:#0F1320;background:#F5F3EE}*{box-sizing:border-box}
@@ -36,7 +37,7 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 <div id="pasteBox" style="margin-top:16px">
 <label for="description">Copy and paste the job description *</label>
 <textarea id="description" rows="12" maxlength="25000" placeholder="Paste the job title, company, location, and description here..." style="width:100%;border:1px solid #d6dce6;border-radius:9px;padding:12px;font:inherit;resize:vertical"></textarea>
-<p class="hint">Copy the title, company, location, and full description. Missing fields will stay blank.</p>
+<p class="hint">For best results copy the job title, company and location along with the job description. Text extraction runs directly in your browser; uncertain fields must be reviewed.</p>
 </div>
 <div style="margin-top:14px"><button id="previewButton" type="submit">Extract &amp; review</button></div></form>
 <p class="hint" id="connection">Checking submission service…</p></section>
@@ -99,7 +100,8 @@ $('urlForm').addEventListener('submit',async e=>{
  try{
    const url=$('url').value.trim();
    const result=$('entryMode').value==='text'?
-     await call('parse-text',{url,description:$('description').value}):
+     {job:window.EMSExtractText($('description').value,url),extracted:true,
+      message:'Extraction complete. Review and correct the fields below; missing values are left blank.'}:
      await call('preview',{url});
    const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
    for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
