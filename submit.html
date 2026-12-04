@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Submit a job · EMS Careers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<script src="./manual-api-config.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#0F1320;background:#F5F3EE}*{box-sizing:border-box}
+body{margin:0}.wrap{max-width:920px;margin:auto;padding:0 18px}
+header{background:#0F1320;color:#F5F3EE;padding-bottom:44px}.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 40px;flex-wrap:wrap}
+.brand{color:#F5F3EE;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px}
+.mark{background:#FF7A45;color:#0F1320;border-radius:10px;font-size:15px;padding:10px}
+.navlinks{display:flex;flex-wrap:wrap;gap:8px}.navlinks a{color:#F5F3EE;text-decoration:none;font-size:14px;padding:11px 15px;border:1px solid #4A5378;border-radius:999px}.navlinks a.active{background:#F5F3EE;color:#0F1320}
+h1{font:800 clamp(34px,6vw,54px)/1.06 'Bricolage Grotesque',sans-serif;margin:0 0 10px}header p{color:#C3C8D8;line-height:1.5}
+main{padding:24px 0 60px}.panel{background:#fff;border:1px solid #E2DED5;border-radius:20px;padding:24px;margin-bottom:16px}
+h2{font-family:'Bricolage Grotesque',sans-serif;margin:0 0 16px}p{line-height:1.6;color:#526078}
+label{display:block;font-size:13px;font-weight:600;color:#526078;margin:0 0 6px}input:not([type=checkbox]),select{width:100%;border:1px solid #d6dce6;border-radius:9px;padding:12px;font-size:15px;background:white}input:focus,select:focus{outline:2px solid #FF7A45;outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wide{grid-column:1/-1}.hidden{display:none}
+button{background:#FF7A45;color:#0F1320;font-weight:700;border:0;border-radius:999px;padding:13px 24px;cursor:pointer;font-size:15px}
+button:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:13px;color:#657084}
+#status{padding:12px 0;font-size:14px;font-weight:600}#status.error{color:#a72d2d}#status.success{color:#167040}
+.confirm{display:flex;gap:10px;align-items:flex-start;padding:14px 0;font-size:14px;color:#344054}
+footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.panel{padding:18px}}
+</style></head><body>
+<header><div class="wrap"><nav class="topnav"><a href="./index.html" class="brand"><span class="mark">EMS</span> EMS Careers</a>
+<div class="navlinks"><a href="./index.html">Job board</a><a href="./about.html">About &amp; coverage</a><a href="./submit.html" class="active" aria-current="page">Submit a job</a></div></nav>
+<h1>Submit a job</h1><p>Share an entertainment, media, or sports opportunity. Review the details and publish without administrator approval.</p></div></header>
+<main class="wrap">
+<section class="panel"><h2>1. Add a job posting URL</h2>
+<p>Paste the job description from LinkedIn or another site, or try reading an employer URL. You will review the fields before publishing.</p>
+<form id="urlForm">
+<label for="entryMode">How would you like to add the posting?</label>
+<select id="entryMode"><option value="text">Paste job description (recommended for LinkedIn)</option><option value="url">Read from a job URL</option></select>
+<div style="margin-top:16px"><label for="url">Original job posting URL *</label><input id="url" type="url" required placeholder="https://www.linkedin.com/jobs/view/..." autocomplete="url"></div>
+<div id="pasteBox" style="margin-top:16px">
+<label for="description">Copy and paste the job description *</label>
+<textarea id="description" rows="12" maxlength="25000" placeholder="Paste the job title, company, location, and description here..." style="width:100%;border:1px solid #d6dce6;border-radius:9px;padding:12px;font:inherit;resize:vertical"></textarea>
+<p class="hint">Copy the title, company, location, and full description. Missing fields will stay blank.</p>
+</div>
+<div style="margin-top:14px"><button id="previewButton" type="submit">Extract &amp; review</button></div></form>
+<p class="hint" id="connection">Checking submission service…</p></section>
+<section id="review" class="panel hidden"><h2>2. Review the details</h2><p>Check every field before publishing. Required fields are marked *.</p>
+<form id="submitForm"><div class="grid">
+<div><label for="company">Company *</label><input id="company" required maxlength="120"></div>
+<div><label for="title">Job title *</label><input id="title" required maxlength="180"></div>
+<div><label for="location">Location</label><input id="location" maxlength="180" placeholder="e.g. Boston, MA"></div>
+<div><label for="job_type">Job type</label><select id="job_type"><option>Internship</option><option>Full-time / Other</option></select></div>
+<div><label for="category">Team / role category</label><input id="category" maxlength="120"></div>
+<div><label for="industry">Industry *</label><select id="industry" required>
+<option value="">Select an industry</option><option>Sports &amp; Sports Tech</option><option>Gaming &amp; Esports</option><option>Film, TV &amp; Streaming</option><option>Music &amp; Audio</option><option>Live Entertainment &amp; Events</option><option>Media, Publishing &amp; Advertising</option><option>Social &amp; Creator Platforms</option><option>Other Entertainment &amp; Technology</option>
+</select></div>
+<div><label for="posted_date">Posting date</label><input id="posted_date" type="date"></div>
+<div><label for="deadline">Application deadline</label><input id="deadline" type="date"></div>
+<div class="wide"><label for="verifiedURL">Source URL</label><input id="verifiedURL" readonly></div></div>
+<label class="confirm"><input type="checkbox" id="confirmed" required> <span>I checked the job details and confirm this is a real, publicly available opportunity relevant to entertainment, media or sports.</span></label>
+<div id="captcha"></div><p class="hint">Human verification is required to prevent automated spam. A posting with the same URL cannot be submitted twice.</p>
+<button type="submit" id="publishButton">Confirm &amp; publish</button>
+</form></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main><footer><div class="wrap">EMS Careers · Community-submitted jobs display a Manual tag</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const endpoint=window.EMS_MANUAL_CONFIG?.apiBase||'';
+let widget=null,sitekey='',configured=false,submittedUrl='';
+function status(message,kind=''){const out=$('status');out.textContent=message;out.className=kind}
+async function call(action,fields={}){
+ if(!endpoint)throw Error('Submission service URL has not been configured.');
+ const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...fields})});
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error||'Request failed');
+ return result;
+}
+function mode(){
+ const paste=$('entryMode').value==='text';
+ $('pasteBox').classList.toggle('hidden',!paste);
+ $('description').required=paste;
+ $('previewButton').textContent=paste?'Extract & review':'Read & review';
+}
+$('entryMode').addEventListener('change',mode);mode();
+async function init(){
+ if(!endpoint){$('connection').textContent='Submission backend has not been configured.';$('previewButton').disabled=true;return;}
+ try{
+   const settings=await call('config');
+   configured=!!settings.enabled&&!!settings.sitekey;sitekey=settings.sitekey||'';
+   $('connection').textContent=configured?'Ready to submit':'Preview available. Publishing requires spam-protection setup.';
+ }catch{
+   $('connection').textContent='Submission service unavailable. Check the Supabase Edge Function deployment.';
+   $('previewButton').disabled=true;
+ }
+}
+function captcha(){
+ if(widget!==null)return;
+ if(!window.turnstile || !sitekey){status('Human verification is not ready yet.','error');return;}
+ widget=window.turnstile.render('#captcha',{sitekey,theme:'light'});
+}
+$('urlForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('previewButton').disabled=true;status('Extracting posting details…');
+ try{
+   const url=$('url').value.trim();
+   const result=$('entryMode').value==='text'?
+     await call('parse-text',{url,description:$('description').value}):
+     await call('preview',{url});
+   const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
+   for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
+   $('job_type').value=job.job_type||'Full-time / Other';
+   $('industry').value=job.industry||'';
+   $('review').classList.remove('hidden');$('confirmed').checked=false;
+   $('publishButton').disabled=!configured;
+   status(result.message||'Review the extracted fields and complete any missing details.');
+   if(configured)captcha();
+   $('review').scrollIntoView({behavior:'smooth'});
+ }catch(err){status(err.message,'error');}
+ finally{$('previewButton').disabled=false;}
+});
+$('submitForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!configured){status('Publishing is disabled until human verification is configured.','error');return;}
+ const token=widget===null?'':window.turnstile?.getResponse(widget)||'';
+ if(!token){status('Complete human verification.','error');return;}
+ const values={url:submittedUrl,company:$('company').value,title:$('title').value,
+  location:$('location').value,category:$('category').value,
+  job_type:$('job_type').value,industry:$('industry').value,
+  posted_date:$('posted_date').value,deadline:$('deadline').value,
+  confirmed:$('confirmed').checked,turnstileToken:token};
+ $('publishButton').disabled=true;status('Publishing…');
+ try{
+   await call('publish',values);
+   $('review').classList.add('hidden');$('urlForm').reset();mode();
+   status('Published! Your listing is on the job board with a Manual sticker.','success');
+   const link=document.createElement('a');link.href='./index.html';link.textContent=' View job board';$('status').append(link);
+ }catch(err){status(err.message,'error');window.turnstile?.reset(widget);}
+ finally{$('publishButton').disabled=!configured;}
+});
+init();
+</script></body></html>

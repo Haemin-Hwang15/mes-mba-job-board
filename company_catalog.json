@@ -6,7 +6,7 @@
       "industry": "Sports & Sports Tech",
       "subcategory": "Sports",
       "homepage": "",
-      "careers_url": ""
+      "careers_url": "https://www.fanduel.careers/"
     },
     {
       "name": "Spotify",
@@ -41,7 +41,7 @@
       "industry": "Social & Creator Platforms",
       "subcategory": "Streaming & Creator Platforms",
       "homepage": "https://www.twitch.tv",
-      "careers_url": ""
+      "careers_url": "https://www.twitch.tv/jobs/"
     },
     {
       "name": "Genius Sports",
@@ -1042,7 +1042,7 @@
       "industry": "Music & Audio",
       "subcategory": "Music",
       "homepage": "https://suno.com",
-      "careers_url": ""
+      "careers_url": "https://jobs.ashbyhq.com/suno"
     },
     {
       "name": "Udio",
@@ -1203,7 +1203,7 @@
       "industry": "Media, Publishing & Advertising",
       "subcategory": "News & Journalism",
       "homepage": "https://www.voxmedia.com",
-      "careers_url": ""
+      "careers_url": "https://job-boards.greenhouse.io/voxmedia"
     },
     {
       "name": "The Atlantic",
@@ -1420,14 +1420,14 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
       "homepage": "https://lumalabs.ai",
-      "careers_url": ""
+      "careers_url": "https://jobs.ashbyhq.com/lumaai"
     },
     {
       "name": "Higgsfield",
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
       "homepage": "https://higgsfield.ai",
-      "careers_url": ""
+      "careers_url": "https://jobs.ashbyhq.com/higgsfieldai"
     },
     {
       "name": "Taan AI",
@@ -2169,7 +2169,7 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
       "homepage": "https://pika.art",
-      "careers_url": ""
+      "careers_url": "https://jobs.ashbyhq.com/pika"
     },
     {
       "name": "Leonardo AI (Canva)",
@@ -2190,7 +2190,7 @@
       "industry": "Other Entertainment & Technology",
       "subcategory": "AI-Native Media & Tools",
       "homepage": "https://www.captions.ai",
-      "careers_url": ""
+      "careers_url": "https://jobs.ashbyhq.com/mirage"
     },
     {
       "name": "Synthesia",
@@ -2246,7 +2246,7 @@
       "industry": "Social & Creator Platforms",
       "subcategory": "Fan Creation Platforms",
       "homepage": "https://character.ai",
-      "careers_url": ""
+      "careers_url": "https://jobs.ashbyhq.com/character"
     },
     {
       "name": "Talkie",
