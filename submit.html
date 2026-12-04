@@ -89,6 +89,18 @@ function mode(){
  $('previewButton').textContent=paste?'Extract & review':'Read & review';
 }
 $('entryMode').addEventListener('change',mode);mode();
+$('company').addEventListener('change',()=>{
+ const detected=window.EMSClassification.industry($('company').value);
+ if(detected && (!$('industry').value || $('industry').value===autoIndustry)) {
+   $('industry').value=detected;autoIndustry=detected;
+ }
+});
+$('title').addEventListener('change',()=>{
+ const detected=window.EMSClassification.role($('title').value);
+ if(!$('category').value || $('category').value===autoRole) {
+   $('category').value=detected;autoRole=detected;
+ }
+});
 async function init(){
  if(!endpoint){$('connection').textContent='Text extraction works locally. Publishing is not configured yet.';return;}
  try{
