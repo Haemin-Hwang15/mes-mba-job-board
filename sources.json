@@ -63,9 +63,10 @@
     },
     {
       "name": "Sportradar",
-      "industry": "Sports",
-      "platform": "auto",
-      "board": "sportradar"
+      "industry": "Sports & Sports Tech",
+      "platform": "smartrecruiters",
+      "board": "Sportradar",
+      "careers_url": "https://jobs.smartrecruiters.com/Sportradar"
     },
     {
       "name": "Hudl",
@@ -87,15 +88,17 @@
     },
     {
       "name": "StubHub",
-      "industry": "Live Events",
-      "platform": "auto",
-      "board": "stubhub"
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "stubhubinc",
+      "careers_url": "https://job-boards.greenhouse.io/stubhubinc"
     },
     {
       "name": "Vivid Seats",
-      "industry": "Live Events",
-      "platform": "auto",
-      "board": "vividseats"
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "vividseatsllc",
+      "careers_url": "https://job-boards.greenhouse.io/vividseatsllc"
     },
     {
       "name": "The Athletic",
@@ -691,6 +694,20 @@
       "platform": "ashby",
       "board": "reservoir",
       "careers_url": "https://jobs.ashbyhq.com/reservoir"
+    },
+    {
+      "name": "Believe",
+      "industry": "Music & Audio",
+      "platform": "smartrecruiters",
+      "board": "Believe",
+      "careers_url": "https://jobs.smartrecruiters.com/Believe"
+    },
+    {
+      "name": "iSpot.tv",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "ispottv",
+      "careers_url": "https://job-boards.greenhouse.io/ispottv"
     }
   ]
 }
