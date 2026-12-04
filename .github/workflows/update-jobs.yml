@@ -6,6 +6,11 @@ on:
     # Every day at 09:17 UTC
     - cron: "17 9 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sources.json"
+      - "collect_jobs.py"
 
 permissions:
   contents: write
