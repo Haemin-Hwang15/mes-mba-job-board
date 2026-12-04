@@ -1,6 +1,7 @@
 // EMS Careers anonymous submission service: Cloudflare Worker + D1 + Turnstile.
 // Deploy instructions in MANUAL_SUBMISSIONS_SETUP.md. Never put secrets in frontend code.
 const allowedOrigin = 'https://haemin-hwang15.github.io';
+const industries=['Sports & Sports Tech','Gaming & Esports','Film, TV & Streaming','Music & Audio','Live Entertainment & Events','Media, Publishing & Advertising','Social & Creator Platforms','Other Entertainment & Technology'];
 const cors = {
   'Access-Control-Allow-Origin':allowedOrigin,
   'Access-Control-Allow-Methods':'GET,POST,OPTIONS',
@@ -51,6 +52,7 @@ function extract(html,url){
   location:textClean(loc||job?.jobLocation?.name||'',180),
   category:textClean(job?.occupationalCategory||'',120),
   job_type:/intern(?:ship)?/i.test(job?.title||'')?'Internship':'Full-time / Other',
+  industry:'Film, TV & Streaming',
   posted_date:/^\d{4}-\d{2}-\d{2}/.test(job?.datePosted||'')?String(job.datePosted).slice(0,10):'',
   deadline:/^\d{4}-\d{2}-\d{2}/.test(job?.validThrough||'')?String(job.validThrough).slice(0,10):'',
   url
@@ -70,6 +72,7 @@ function validate(payload){
  if(String(payload.company).length>120||String(payload.title).length>180||
     String(payload.location||'').length>180||String(payload.category||'').length>120)return 'Field exceeds maximum length.';
  if(!['Internship','Full-time / Other'].includes(payload.job_type))return 'Invalid job type.';
+ if(!industries.includes(payload.industry))return 'Please choose an industry.';
  for(const field of ['posted_date','deadline']){
   if(payload[field]&&(!/^\d{4}-\d{2}-\d{2}$/.test(payload[field])||Number.isNaN(Date.parse(payload[field]))))return 'Invalid date.';
  }
@@ -83,8 +86,8 @@ export default {
   try{
    if(request.method==='GET'&&route==='/config')return json({enabled:!!(env.DB&&env.TURNSTILE_SECRET),sitekey:env.TURNSTILE_SITE_KEY||''});
    if(request.method==='GET'&&route==='/jobs'){
-    const {results}=await env.DB.prepare('SELECT id,company,title,location,category,job_type,posted_date,deadline,apply_url,created_at FROM manual_jobs ORDER BY created_at DESC LIMIT 500').all();
-    return json({jobs:results.map(x=>({...x,industry:'Other Entertainment & Technology',updated_date:x.created_at,visa_sponsorship:'Not specified',company_website:x.apply_url,source:'Manual',manual:true}))});
+    const {results}=await env.DB.prepare('SELECT id,company,title,location,category,job_type,industry,posted_date,deadline,apply_url,created_at FROM manual_jobs ORDER BY created_at DESC LIMIT 500').all();
+    return json({jobs:results.map(x=>({...x,updated_date:x.created_at,visa_sponsorship:'Not specified',company_website:x.apply_url,source:'Manual',manual:true}))});
    }
    if(request.method==='POST'&&route==='/preview'){
     const payload=await request.json();const url=safeJobURL(payload.url);
@@ -110,8 +113,8 @@ export default {
     // Unique URL prevents repeated submissions of the same posting.
     const id='manual-'+crypto.randomUUID();
     try{
-     await env.DB.prepare('INSERT INTO manual_jobs (id, company, title, location, category, job_type, posted_date, deadline, apply_url, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
-      .bind(id,textClean(payload.company,120),textClean(payload.title,180),textClean(payload.location,180),textClean(payload.category,120),payload.job_type,payload.posted_date||null,payload.deadline||null,url,new Date().toISOString()).run();
+     await env.DB.prepare('INSERT INTO manual_jobs (id, company, title, location, category, job_type, industry, posted_date, deadline, apply_url, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(id,textClean(payload.company,120),textClean(payload.title,180),textClean(payload.location,180),textClean(payload.category,120),payload.job_type,payload.industry,payload.posted_date||null,payload.deadline||null,url,new Date().toISOString()).run();
     }catch(e){
      if(/unique/i.test(String(e.message)))return error('This job URL has already been submitted.',409);
      throw e;
