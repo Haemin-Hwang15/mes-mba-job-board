@@ -32,11 +32,13 @@
     main{padding-top:28px}
 
     main{padding:28px 18px 60px}.panel{background:white;border:1px solid #e4e8ef;border-radius:16px;padding:22px;margin-bottom:18px}.controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.controls>div:first-child{grid-column:span 2}.controls>div{min-width:0}input,select{width:100%;padding:12px;border:1px solid #d6dce6;border-radius:9px;background:white;font-size:14px}label{font-size:12px;color:#657084;display:block;margin-bottom:6px;font-weight:600}.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#657084;font-size:13px;margin:18px 0}.job{padding:20px 0;border-bottom:1px solid #e8ebf0;display:flex;justify-content:space-between;gap:16px}.job:last-child{border-bottom:0}.company{font-size:13px;font-weight:700;color:#536785}.job h2{font-size:18px;margin:5px 0}.details{color:#697486;font-size:13px;line-height:1.8}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf0fa;color:#284b7e;font-size:12px;font-weight:600;margin-right:6px}a.apply{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:#234d8d;color:white;padding:10px 15px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:700;height:fit-content}a.apply:hover{background:#173762}.notice{font-size:12px;color:#778195;margin-top:16px}.empty{padding:30px;text-align:center;color:#6b7484}footer{max-width:1080px;margin:0 auto;padding:0 18px 30px;color:#7a8391;font-size:12px}@media(max-width:850px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls>div:first-child{grid-column:span 2}}@media(max-width:650px){.controls{grid-template-columns:1fr}.controls>div:first-child{grid-column:span 1}.job{flex-direction:column}.job h2{font-size:16px}header{padding:32px 18px}}
+    .manual-job{position:relative;padding-bottom:34px}.manual-sticker{position:absolute;right:0;bottom:6px;background:#fff3e9;border:1px solid #ffd6ba;color:#9a4c24;border-radius:6px;font-size:11px;font-weight:700;padding:3px 7px;transform:rotate(-3deg)}
   </style>
+  <script src="./manual-api-config.js"></script>
 </head>
 <body>
 <header class="hero-h"><div class="wrap">
-  <nav class="topnav" aria-label="Main"><a class="brand" href="./index.html"><span class="mark">EMS</span><span>EMS Careers</span></a><div class="navlinks"><a class="active" href="./index.html" aria-current="page">Job board</a><a href="./about.html">About &amp; coverage</a></div></nav>
+  <nav class="topnav" aria-label="Main"><a class="brand" href="./index.html"><span class="mark">EMS</span><span>EMS Careers</span></a><div class="navlinks"><a class="active" href="./index.html" aria-current="page">Job board</a><a href="./about.html">About &amp; coverage</a><a href="./submit.html">Submit a job</a></div></nav>
   <div class="hero">
     <div class="hero-text"><div class="eyebrow">ENTERTAINMENT · MEDIA · SPORTS</div><h1>MBA Career Board</h1><p class="lead">Discover global business internships and full-time opportunities.</p>
       <div class="cta"><a class="btn primary" href="#results">Browse the job board</a><a class="btn ghost" href="./about.html">About &amp; coverage</a></div>
@@ -57,7 +59,7 @@
     <div class="meta"><span id="count">Loading jobs...</span><span>Sorted by posted date (newest first) · <span id="updated"></span></span></div>
   </section>
   <section class="panel" id="results" aria-live="polite"><div class="empty">Loading job postings...</div></section>
-  <p class="notice">Listings are collected automatically from public employer feeds. MBA eligibility, visa sponsorship, deadlines, and availability must be verified on the official application page. “Full-time / Other” may include roles that are not full-time.</p>
+  <p class="notice">Listings are collected automatically from public employer feeds or submitted by community members (marked Manual). MBA eligibility, visa sponsorship, deadlines, and availability must be verified on the official application page. “Full-time / Other” may include roles that are not full-time.</p>
 </main>
 <footer>EMS Careers · Automated daily updates</footer>
 <script>
@@ -104,7 +106,8 @@
   const INDUSTRIES = ["Sports & Sports Tech", "Gaming & Esports", "Film, TV & Streaming", "Music & Audio", "Live Entertainment & Events", "Media, Publishing & Advertising", "Social & Creator Platforms", "Other Entertainment & Technology"];
   const COMPANY_INDUSTRIES = {"FanDuel": "Sports & Sports Tech", "Spotify": "Music & Audio", "Discord": "Gaming & Esports", "Roblox": "Gaming & Esports", "Epic Games": "Gaming & Esports", "Twitch": "Social & Creator Platforms", "Genius Sports": "Sports & Sports Tech", "WPP Media": "Media, Publishing & Advertising", "DraftKings": "Sports & Sports Tech", "Fanatics": "Sports & Sports Tech", "Sportradar": "Sports & Sports Tech", "Hudl": "Sports & Sports Tech", "Teamworks": "Sports & Sports Tech", "SeatGeek": "Live Entertainment & Events", "StubHub": "Live Entertainment & Events", "Vivid Seats": "Live Entertainment & Events", "The Athletic": "Sports & Sports Tech", "Overtime": "Sports & Sports Tech", "Bleacher Report": "Sports & Sports Tech", "DAZN": "Sports & Sports Tech", "FloSports": "Sports & Sports Tech", "OneFootball": "Sports & Sports Tech", "Strava": "Sports & Sports Tech", "Peloton": "Sports & Sports Tech", "Whoop": "Sports & Sports Tech", "Oura": "Sports & Sports Tech", "Live Nation": "Live Entertainment & Events", "Ticketmaster": "Live Entertainment & Events", "AXS": "Live Entertainment & Events", "Eventbrite": "Live Entertainment & Events", "Dice": "Live Entertainment & Events", "SoundCloud": "Music & Audio", "Bandcamp": "Music & Audio", "TIDAL": "Music & Audio", "Deezer": "Music & Audio", "Audiomack": "Music & Audio", "SiriusXM": "Music & Audio", "iHeartMedia": "Music & Audio", "Universal Music Group": "Music & Audio", "Sony Music": "Music & Audio", "Warner Music Group": "Music & Audio", "Riot Games": "Gaming & Esports", "Electronic Arts": "Gaming & Esports", "Take-Two Interactive": "Gaming & Esports", "Zynga": "Gaming & Esports", "Scopely": "Gaming & Esports", "Supercell": "Gaming & Esports", "King": "Gaming & Esports", "Unity": "Gaming & Esports", "Niantic": "Gaming & Esports", "PlayStation": "Gaming & Esports", "Bungie": "Gaming & Esports", "Crunchyroll": "Film, TV & Streaming", "Vimeo": "Media, Publishing & Advertising", "Canva": "Other Entertainment & Technology", "Pinterest": "Social & Creator Platforms", "Reddit": "Social & Creator Platforms", "Snap": "Social & Creator Platforms", "Tubi": "Film, TV & Streaming", "Roku": "Film, TV & Streaming", "Fubo": "Sports & Sports Tech", "Paramount": "Film, TV & Streaming", "Netflix": "Film, TV & Streaming", "Disney": "Film, TV & Streaming", "NBCUniversal": "Film, TV & Streaming", "Warner Bros Discovery": "Film, TV & Streaming", "NBA": "Sports & Sports Tech", "NFL": "Sports & Sports Tech", "MLB": "Sports & Sports Tech", "NHL": "Sports & Sports Tech"};
   function industryFor(j) {
-    return COMPANY_INDUSTRIES[String(j.company || '').trim()] || 'Other Entertainment & Technology';
+    return (j.manual && INDUSTRIES.includes(j.industry)) ? j.industry :
+      COMPANY_INDUSTRIES[String(j.company || '').trim()] || 'Other Entertainment & Technology';
   }
   // Conservative location parsing: do not guess a country from ambiguous city names.
   const COUNTRY_ALIASES = [
@@ -178,6 +181,7 @@
     if (!filtered.length) {results.append(el('div','No matching jobs found.','empty'));return;}
     filtered.forEach(j => {
       const row = el('article',undefined,'job');
+      if (j.manual) row.classList.add('manual-job');
       const info = el('div');
       info.append(el('div',j.company || 'Unknown company','company'));
       info.append(el('h2',j.title || 'Untitled position'));
@@ -191,6 +195,7 @@
       if (typeof j.apply_url === 'string' && /^https:\/\//i.test(j.apply_url)) {
         const a = el('a','Apply ↗','apply');a.href=j.apply_url;a.target='_blank';a.rel='noopener noreferrer';row.append(a);
       }
+      if (j.manual) row.append(el('span','Manual','manual-sticker'));
       results.append(row);
     });
   }
@@ -200,7 +205,17 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       if (!Array.isArray(data.jobs)) throw new Error('Invalid jobs.json format');
-      jobs = data.jobs.sort((a,b) => (Date.parse(b.posted_date)||0)-(Date.parse(a.posted_date)||0));
+      let manualJobs=[];
+      const apiBase=(window.EMS_MANUAL_CONFIG?.apiBase||'').replace(/\/$/,'');
+      if(apiBase) {
+        try {
+          const manualResponse=await fetch(apiBase+'/jobs',{cache:'no-store'});
+          if(manualResponse.ok) manualJobs=(await manualResponse.json()).jobs||[];
+        } catch(err) { console.warn('Manual listings unavailable',err); }
+      }
+      const manualURLs=new Set(manualJobs.map(j=>j.apply_url));
+      jobs=[...manualJobs,...data.jobs.filter(j=>!manualURLs.has(j.apply_url))]
+        .sort((a,b) => (Date.parse(b.posted_date||b.created_at)||0)-(Date.parse(a.posted_date||a.created_at)||0));
       INDUSTRIES.forEach(c => {const option=el('option',c);option.value=c;$('industry').append(option)});
       const companies = [...new Set(jobs.map(j => j.company).filter(Boolean))].sort();
        companies.forEach(c => {const option=el('option',c);option.value=c;$('company').append(option)});
