@@ -61,13 +61,13 @@ function fromHTML(html:string,url:string){
     [address.addressLocality,address.addressRegion,address.addressCountry].filter(Boolean).join(", "):"";
   // Prefer schema.org/JobPosting. Some career sites instead show
   // an explicit "Job Posting Date" label in visible page text.
-  const visible=html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ")
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ")
+  const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
     .replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ")
-    .replace(/\\s+/g," ");
-  const explicitDate=visible.match(/\\bJob Posting Date\\s*[:：]?\\s*(\\d{1,2}[-\\/.]\\d{1,2}[-\\/.]20\\d{2})\\b/i);
+    .replace(/\s+/g," ");
+  const explicitDate=visible.match(/\bJob Posting Date\s*[:：]?\s*(\d{1,2}[-\/.]\d{1,2}[-\/.]20\d{2})\b/i);
   const dateMDY=(value:string)=>{
-    const match=value.match(/^(\\d{1,2})[-\\/.](\\d{1,2})[-\\/.](20\\d{2})$/);
+    const match=value.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d{2})$/);
     if(!match)return "";
     const month=Number(match[1]),day=Number(match[2]),year=Number(match[3]);
     const valid=new Date(Date.UTC(year,month-1,day));
