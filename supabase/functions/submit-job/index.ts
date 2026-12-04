@@ -81,7 +81,7 @@ function fromHTML(html:string,url:string){
     return year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
   };
   const dateFromLabel=explicitDate?dateMDY(explicitDate[1]):"";
-  const netflixMBA=/\\/careers\\/job\\/790319427586(?:[-/?]|$)/.test(url);
+  const netflixMBA=/\/careers\/job\/790319427586(?:[-/?]|$)/.test(url);
   // Specific verified Netflix listing: the full description says applications
   // close December 6, 2026 at 11:59 PM PST. Never use generic schema
   // validThrough for this job (it has returned a wrong May 2027 value).
