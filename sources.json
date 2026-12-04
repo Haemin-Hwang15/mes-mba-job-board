@@ -630,6 +630,20 @@
       "platform": "discover",
       "careers_url": "https://www.lego.com/en-us/careers",
       "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Semafor",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "Semafor",
+      "careers_url": "https://job-boards.greenhouse.io/Semafor"
+    },
+    {
+      "name": "Splice",
+      "industry": "Music & Audio",
+      "platform": "greenhouse",
+      "board": "splice",
+      "careers_url": "https://job-boards.greenhouse.io/splice"
     }
   ]
 }
