@@ -252,12 +252,28 @@
           console.error('Could not load manual job listings:',err);
         }
       }else manualStatus.error='Manual submissions service is not configured';
+      let hiddenAuto=[];
+      if(apiBase){
+        try{
+          const res=await fetch(apiBase,{method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({action:'hidden-auto-list'})});
+          const payload=await res.json();
+          if(!res.ok || !Array.isArray(payload.hidden))throw Error(payload.error||'Invalid hidden list');
+          hiddenAuto=payload.hidden;
+        }catch(err){
+          const msg='Could not check administrator-hidden auto jobs: '+String(err?.message||err);
+          console.error(msg);manualStatus.error=[manualStatus.error,msg].filter(Boolean).join('; ');
+        }
+      }
+      const hiddenIds=new Set(hiddenAuto.map(x=>String(x.job_id)));
+      const hiddenURLs=new Set(hiddenAuto.map(x=>String(x.apply_url)));
       const manualURLs=new Set(manualJobs.map(j=>j.apply_url));
       // Hide expired automatic postings immediately. GitHub Actions also
       // removes them from jobs.json during the next successful collection.
       const todayUTC=new Date().toISOString().slice(0,10);
       const autoCurrent=data.jobs.filter(j=>{
-        if(manualURLs.has(j.apply_url))return false;
+        if(manualURLs.has(j.apply_url)||hiddenIds.has(String(j.id))||hiddenURLs.has(String(j.apply_url)))return false;
         const deadline=typeof j.deadline==='string'?j.deadline.slice(0,10):'';
         return !/^\d{4}-\d{2}-\d{2}$/.test(deadline)||deadline>=todayUTC;
       });
