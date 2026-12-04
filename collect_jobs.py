@@ -7,9 +7,11 @@ from urllib.parse import quote
 
 BASE = Path(__file__).resolve().parent
 KEYWORDS = ('strategy','strategic','finance','financial','business operations','bizops',
- 'business development','marketing','growth','monetization','pricing','corporate development',
+ 'business development','business strategy','marketing','growth','monetization','pricing','corporate development',
  'partnership','product manager','product management','program manager','chief of staff',
- 'commercial','revenue','market research','business analyst','business intelligence')
+ 'commercial','revenue','market research','business analyst','business intelligence',
+ 'operations manager','project manager','creator operations','strategic planning','corporate strategy',
+ 'sales operations','customer success strategy','business transformation')
 EXCLUDE = ('software engineer','data engineer','security engineer','graphic designer',
  'account executive','sales representative','vice president','vp ','head of ',
  'principal','staff engineer')
@@ -19,6 +21,7 @@ def relevant(title):
  t=title.lower()
  if any(x in t for x in EXCLUDE): return False
  if re.search(r'\b(2025|2026|2028|2029)\b',t) and '2027' not in t: return False
+ if '2027' in t and re.search(r'\b(intern|internship|summer associate|graduate)\b',t): return True
  return any(x in t for x in KEYWORDS) or bool(re.search(r'\bmba\b',t))
 
 def get(url):
@@ -46,6 +49,27 @@ def collect(company,platform):
   rows=[(str(j.get('id') or j.get('jobUrl')),j.get('title',''),j.get('location') or '',
    j.get('department') or 'Business',j.get('publishedAt'),None,
    j.get('jobUrl') or j.get('applyUrl')) for j in raw if j.get('isListed',True)]
+ elif platform=='smartrecruiters':
+  # Public SmartRecruiters posting API: no login, pagination capped for politeness.
+  postings=[]
+  for offset in range(0,500,100):
+   page=get(f'https://api.smartrecruiters.com/v1/companies/{board}/postings?limit=100&offset={offset}')
+   batch=page.get('content',[])
+   if not isinstance(batch,list): raise ValueError('Unexpected SmartRecruiters response')
+   postings.extend(batch)
+   if len(batch)<100 or (page.get('totalFound') is not None and offset+len(batch)>=int(page['totalFound'])): break
+  rows=[]
+  for j in postings:
+   loc=j.get('location') or {}
+   if isinstance(loc,dict):
+    location=', '.join(str(loc[k]) for k in ('city','region','country') if loc.get(k))
+   else: location=str(loc)
+   jid=str(j.get('id') or '')
+   if not jid: continue
+   rows.append((jid,j.get('name') or '',location,
+    (j.get('department') or {}).get('label') if isinstance(j.get('department'),dict) else 'Business',
+    j.get('releasedDate') or j.get('postingDate') or j.get('createdOn'),
+    None,j.get('postingUrl') or f'https://jobs.smartrecruiters.com/{board}/{jid}'))
  else: raise ValueError('Unknown platform')
  jobs=[]
  for jid,title,location,category,posted,updated,url in rows:
@@ -140,6 +164,35 @@ def closed_job(job, today):
  try: return datetime.fromisoformat(match.group(1)).date()<today
  except ValueError: return False
 
+def collect_discover(company):
+ """Only follow ATS links actually linked from this employer's official careers page."""
+ root=company.get('careers_url','').strip()
+ if not root or not root.startswith('https://'): raise ValueError('No verified official careers URL')
+ markup=html.unescape(fetch_text(root)).replace('\\/','/')
+ patterns=(
+  ('greenhouse',r'https?://(?:job-boards|boards)\.greenhouse\.io/([a-zA-Z0-9_-]+)'),
+  ('lever',r'https?://jobs\.lever\.co/([a-zA-Z0-9_-]+)'),
+  ('ashby',r'https?://jobs\.ashbyhq\.com/([a-zA-Z0-9_-]+)'),
+  ('smartrecruiters',r'https?://jobs\.smartrecruiters\.com/([a-zA-Z0-9_-]+)'),
+ )
+ discovered=[]
+ for platform,pattern in patterns:
+  for token in re.findall(pattern,markup,re.I):
+   if token.lower() in ('jobs','careers','apply','job','iframe','embed'): continue
+   pair=(platform,token)
+   if pair not in discovered: discovered.append(pair)
+ if not discovered: raise ValueError('No supported public ATS link found on official careers page')
+ # Do not silently attribute jobs from arbitrary third-party aggregators.
+ errors=[]
+ for platform,board in discovered[:5]:
+  try:
+   company_board={**company,'board':board}
+   total,jobs=collect(company_board,platform)
+   return total,jobs
+  except Exception as exc:
+   errors.append(f'{platform}:{type(exc).__name__}')
+ raise ValueError('Discovered ATS endpoints failed: '+', '.join(errors))
+
 def main():
  companies=json.loads((BASE/'sources.json').read_text(encoding='utf-8'))['companies']
  old_path=BASE/'jobs.json'
@@ -158,7 +211,7 @@ def main():
   errors=[]; connected=False
   for platform in platforms:
    try:
-    total,selected=collect_sitemap(company) if platform=='sitemap' else collect(company,platform)
+    total,selected=collect_sitemap(company) if platform=='sitemap' else collect_discover(company) if platform=='discover' else collect(company,platform)
     if platform=='sitemap' and total==0: raise ValueError('No job URLs in public sitemap')
     successes+=1; connected=True;found_companies.append(company['name'])
     for job in selected:

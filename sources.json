@@ -483,6 +483,167 @@
       "industry": "Other Entertainment & Technology",
       "platform": "ashby",
       "board": "mirage"
+    },
+    {
+      "name": "Fever",
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "feverup",
+      "careers_url": "https://job-boards.greenhouse.io/feverup"
+    },
+    {
+      "name": "DoubleVerify",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "doubleverify",
+      "careers_url": "https://job-boards.greenhouse.io/doubleverify"
+    },
+    {
+      "name": "The New York Times",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "thenewyorktimes",
+      "careers_url": "https://job-boards.greenhouse.io/thenewyorktimes"
+    },
+    {
+      "name": "AppLovin",
+      "industry": "Gaming & Esports",
+      "platform": "greenhouse",
+      "board": "applovin",
+      "careers_url": "https://job-boards.greenhouse.io/applovin"
+    },
+    {
+      "name": "Cameo",
+      "industry": "Social & Creator Platforms",
+      "platform": "greenhouse",
+      "board": "cameo",
+      "careers_url": "https://job-boards.greenhouse.io/cameo"
+    },
+    {
+      "name": "Substack",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "substack",
+      "careers_url": "https://jobs.ashbyhq.com/substack"
+    },
+    {
+      "name": "Patreon",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "patreon",
+      "careers_url": "https://jobs.ashbyhq.com/patreon"
+    },
+    {
+      "name": "Synthesia",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "synthesia",
+      "careers_url": "https://jobs.ashbyhq.com/synthesia"
+    },
+    {
+      "name": "Ubisoft",
+      "industry": "Gaming & Esports",
+      "platform": "smartrecruiters",
+      "board": "Ubisoft2",
+      "careers_url": "https://jobs.smartrecruiters.com/Ubisoft2"
+    },
+    {
+      "name": "Nielsen",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "smartrecruiters",
+      "board": "TheNielsenCompany",
+      "careers_url": "https://jobs.smartrecruiters.com/TheNielsenCompany"
+    },
+    {
+      "name": "Sony Group",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://www.sony.com/en/SonyInfo/Jobs/",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Apple",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://jobs.apple.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Amazon (Prime Video / MGM / Amazon Games)",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://www.amazon.jobs",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Microsoft Gaming / Xbox / ABK",
+      "industry": "Gaming & Esports",
+      "platform": "discover",
+      "careers_url": "https://careers.microsoft.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Nintendo of America",
+      "industry": "Gaming & Esports",
+      "platform": "discover",
+      "careers_url": "https://careers.nintendo.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "YouTube (Google)",
+      "industry": "Social & Creator Platforms",
+      "platform": "discover",
+      "careers_url": "https://www.google.com/about/careers/applications/",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "TikTok / ByteDance",
+      "industry": "Social & Creator Platforms",
+      "platform": "discover",
+      "careers_url": "https://careers.tiktok.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Fox Corporation",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://careers.foxcorporation.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Mattel",
+      "industry": "Other Entertainment & Technology",
+      "platform": "discover",
+      "careers_url": "https://jobs.mattel.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Hasbro",
+      "industry": "Other Entertainment & Technology",
+      "platform": "discover",
+      "careers_url": "https://careers.hasbro.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "The LEGO Group",
+      "industry": "Other Entertainment & Technology",
+      "platform": "discover",
+      "careers_url": "https://www.lego.com/en-us/careers",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Semafor",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "Semafor",
+      "careers_url": "https://job-boards.greenhouse.io/Semafor"
+    },
+    {
+      "name": "Splice",
+      "industry": "Music & Audio",
+      "platform": "greenhouse",
+      "board": "splice",
+      "careers_url": "https://job-boards.greenhouse.io/splice"
     }
   ]
 }
