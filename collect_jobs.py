@@ -1,4 +1,4 @@
-"""Bulk MES job collection. No API keys or third-party packages needed."""
+"""Bulk EMS job collection. No API keys or third-party packages needed."""
 import json, re, urllib.request, urllib.error, time, hashlib, xml.etree.ElementTree as ET, html
 from urllib.parse import urlparse, urljoin
 from datetime import datetime, timezone
@@ -22,7 +22,7 @@ def relevant(title):
  return any(x in t for x in KEYWORDS) or bool(re.search(r'\bmba\b',t))
 
 def get(url):
- req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; MESJobBoard/1.0)', 'Accept':'application/json'})
+ req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; EMSJobBoard/1.0)', 'Accept':'application/json'})
  with urllib.request.urlopen(req,timeout=8) as response:
   return json.load(response)
 
@@ -61,7 +61,7 @@ def collect(company,platform):
 # Optional public sitemap + JobPosting structured-data adapter.
 # Only emits jobs when a real job detail page contains schema.org JobPosting.
 def fetch_text(url):
- req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; MESJobBoard/1.1)','Accept':'text/html,application/xml,*/*'})
+ req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; EMSJobBoard/1.1)','Accept':'text/html,application/xml,*/*'})
  with urllib.request.urlopen(req,timeout=12) as response:
   return response.read(2500000).decode('utf-8','replace')
 
@@ -147,6 +147,7 @@ def main():
    print(f'UNAVAILABLE {company["name"]} ({", ".join(errors)}); retained {len(preserved)} prior jobs',flush=True)
  if successes==0: raise RuntimeError('No sources connected. Previous jobs.json preserved.')
  result=dict(last_updated=datetime.now(timezone.utc).isoformat(),sources_checked=successes,
+  sources_connected=sorted(set(found_companies)),
   sources_failed=failed,total_jobs=len(jobs),jobs=sorted(jobs.values(),
   key=lambda j:j.get('posted_date') or '',reverse=True))
  old_path.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
