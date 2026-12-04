@@ -429,6 +429,12 @@
       "platform": "auto",
       "board": "nhl",
       "careers_url": "https://jobs.nhl.com"
+    },
+    {
+      "name": "OpenArt",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "openart"
     }
   ]
 }
