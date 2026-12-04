@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage Manual Jobs · EMS Careers</title>
+<script src="./manual-api-config.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5F3EE;color:#0F1320;font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:#0F1320;color:#F5F3EE;padding:22px 18px 42px}header>div,main{max-width:950px;margin:auto}
+a{color:inherit}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}.logo{padding:9px;background:#FF7A45;color:#0F1320;border-radius:8px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:42px}nav a{margin-left:12px;text-decoration:none}
+h1{font:800 42px/1.1 'Bricolage Grotesque',sans-serif;margin:0}header p{color:#c3c8d8}
+main{padding:24px 18px 64px}section{background:white;border:1px solid #e2ded5;border-radius:18px;padding:22px}
+label{display:block;font-weight:600;font-size:13px;color:#546074;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #cbd2dc;border-radius:8px;font-size:15px}
+button{border:0;background:#FF7A45;color:#0F1320;font-weight:700;cursor:pointer;border-radius:9px;padding:10px 18px}
+button.danger{background:#fff1f0;color:#a61c1c;border:1px solid #ffcccc}
+button:disabled{opacity:.5;cursor:not-allowed}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.item{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #ebedf1;padding:16px 0}
+small{color:#64748b}.title{font-weight:700;margin:4px 0}.notice{color:#536177;font-size:13px}
+#status{min-height:25px;margin:16px 0;color:#a31e1e}
+@media(max-width:600px){.item{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<header><div><nav><a class="brand" href="./index.html"><span class="logo">EMS</span> EMS Careers</a><div><a href="./index.html">Job board</a><a href="./submit.html">Submit a job</a></div></nav>
+<h1>Manage manual jobs</h1><p>Administrator-only removal of community-submitted postings.</p></div></header>
+<main><section><p class="notice">Anyone can view postings, but only someone with the administrator removal token can delete them. Keep this token private. The token is not saved by this page.</p>
+<label for="adminToken">Administrator removal token</label><input id="adminToken" type="password" autocomplete="off" placeholder="Enter the EMS administrator deletion token">
+<div class="controls"><button id="refresh" type="button">Load manual jobs</button><input id="search" type="search" placeholder="Find company or job title..." aria-label="Filter manual jobs" style="flex:1;min-width:220px"></div>
+<div id="status" role="status" aria-live="polite"></div><div id="list"></div>
+</section></main>
+<script>
+const api=window.EMS_MANUAL_CONFIG?.apiBase||'';
+const el=id=>document.getElementById(id);
+let jobs=[];
+async function request(action,fields={}){
+ if(!api)throw Error('The Supabase backend is not configured.');
+ const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...fields})});
+ const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;
+}
+function status(x){el('status').textContent=x}
+function render(){
+ const q=el('search').value.trim().toLowerCase(),target=el('list');target.replaceChildren();
+ for(const j of jobs.filter(x=>((x.company||'')+' '+(x.title||'')).toLowerCase().includes(q))){
+  const article=document.createElement('div');article.className='item';
+  const detail=document.createElement('div'),company=document.createElement('small'),title=document.createElement('div'),link=document.createElement('a');
+  company.textContent=j.company||'Unknown company';title.className='title';title.textContent=j.title||'Untitled';
+  link.href=j.apply_url;link.textContent='Original posting';link.target='_blank';link.rel='noopener noreferrer';
+  detail.append(company,title,link);
+  const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Delete';
+  remove.addEventListener('click',async()=>{
+   const token=el('adminToken').value;
+   if(!token){status('Enter the administrator removal token first.');return;}
+   if(!window.confirm('Permanently delete this manually submitted job?\n'+(j.company||'')+' — '+(j.title||'')))return;
+   remove.disabled=true;status('Deleting…');
+   try{
+    const id=String(j.id||'').replace(/^manual-/,'');
+    await request('delete-manual',{id,adminToken:token});
+    jobs=jobs.filter(x=>x.id!==j.id);render();status('Removed. The job board will no longer show this posting after refresh.');
+   }catch(err){status(err.message);remove.disabled=false}
+  });
+  article.append(detail,remove);target.append(article);
+ }
+ if(!target.childElementCount)target.textContent='No matching manual postings.';
+}
+async function load(){status('Loading…');try{
+ const result=await request('list');jobs=result.jobs||[];render();status(jobs.length+' manual postings found.');
+ }catch(err){status(err.message)}}
+el('refresh').addEventListener('click',load);el('search').addEventListener('input',render);
+load();
+</script></body></html>

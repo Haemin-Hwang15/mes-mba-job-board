@@ -1,7 +1,7 @@
 """Bulk EMS job collection. No API keys or third-party packages needed."""
 import json, re, urllib.request, urllib.error, time, hashlib, xml.etree.ElementTree as ET, html
 from urllib.parse import urlparse, urljoin
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
 
@@ -118,13 +118,41 @@ def collect_sitemap(company):
   except Exception: continue
  return len(links),jobs
 
+# An ATS source that loads successfully is authoritative: disappearing jobs are
+# removed on that run. On temporary source failure, keep last-seen jobs for
+# 14 days to avoid wiping listings during an outage.
+SOURCE_FAILURE_GRACE_DAYS = 14
+
+def parse_timestamp(value):
+ if not value: return None
+ try:
+  parsed=datetime.fromisoformat(str(value).replace('Z','+00:00'))
+  if parsed.tzinfo is None: parsed=parsed.replace(tzinfo=timezone.utc)
+  return parsed.astimezone(timezone.utc)
+ except (ValueError,TypeError,OverflowError): return None
+
+def closed_job(job, today):
+ deadline=job.get('deadline')
+ if not isinstance(deadline,str) or not deadline: return False
+ # A deadline on a calendar date remains valid throughout that day.
+ match=re.match(r'^(\d{4}-\d{2}-\d{2})',deadline)
+ if not match: return False
+ try: return datetime.fromisoformat(match.group(1)).date()<today
+ except ValueError: return False
+
 def main():
  companies=json.loads((BASE/'sources.json').read_text(encoding='utf-8'))['companies']
  old_path=BASE/'jobs.json'
  old=json.loads(old_path.read_text(encoding='utf-8')) if old_path.exists() else {'jobs':[]}
  old_by_company={}
  for job in old.get('jobs',[]): old_by_company.setdefault(job['company'],[]).append(job)
+ now=datetime.now(timezone.utc)
+ now_iso=now.isoformat()
+ today=now.date()
+ cutoff=now-timedelta(days=SOURCE_FAILURE_GRACE_DAYS)
+ old_last_updated=old.get('last_updated')
  jobs={}; failed=[]; successes=0; found_companies=[]
+ skipped_expired=0; skipped_stale=0
  for company in companies:
   platforms=PLATFORMS + (('sitemap',) if company.get('careers_url') else ()) if company.get('platform')=='auto' else (company['platform'],)
   errors=[]; connected=False
@@ -133,7 +161,12 @@ def main():
     total,selected=collect_sitemap(company) if platform=='sitemap' else collect(company,platform)
     if platform=='sitemap' and total==0: raise ValueError('No job URLs in public sitemap')
     successes+=1; connected=True;found_companies.append(company['name'])
-    for job in selected: jobs[job['id']]=job
+    for job in selected:
+     if closed_job(job,today):
+      skipped_expired+=1
+      continue
+     job['last_seen']=now_iso
+     jobs[job['id']]=job
     print(f'OK {company["name"]} [{platform}]: {len(selected)} relevant / {total} total',flush=True)
     break
    except (urllib.error.HTTPError,urllib.error.URLError,TimeoutError,KeyError,ValueError) as exc:
@@ -143,14 +176,26 @@ def main():
   if not connected:
    failed.append(company['name'])
    preserved=old_by_company.get(company['name'],[])
-   for job in preserved: jobs[job['id']]=job
-   print(f'UNAVAILABLE {company["name"]} ({", ".join(errors)}); retained {len(preserved)} prior jobs',flush=True)
+   retained=0
+   for job in preserved:
+    if closed_job(job,today):
+     skipped_expired+=1
+     continue
+    last_seen=job.get('last_seen') or old_last_updated
+    parsed=parse_timestamp(last_seen)
+    if not parsed or parsed<cutoff:
+     skipped_stale+=1
+     continue
+    job['last_seen']=parsed.isoformat()
+    jobs[job['id']]=job
+    retained+=1
+   print(f'UNAVAILABLE {company["name"]} ({", ".join(errors)}); retained {retained}/{len(preserved)} previous jobs',flush=True)
  if successes==0: raise RuntimeError('No sources connected. Previous jobs.json preserved.')
- result=dict(last_updated=datetime.now(timezone.utc).isoformat(),sources_checked=successes,
+ result=dict(last_updated=now_iso,sources_checked=successes,
   sources_connected=sorted(set(found_companies)),
-  sources_failed=failed,total_jobs=len(jobs),jobs=sorted(jobs.values(),
+  sources_failed=failed,expired_removed=skipped_expired,stale_removed=skipped_stale,total_jobs=len(jobs),jobs=sorted(jobs.values(),
   key=lambda j:j.get('posted_date') or '',reverse=True))
  old_path.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
- print(f'FINISHED: {successes}/{len(companies)} connected, {len(jobs)} jobs, {len(failed)} unavailable',flush=True)
+ print(f'FINISHED: {successes}/{len(companies)} connected, {len(jobs)} jobs, {len(failed)} unavailable, {skipped_expired} expired, {skipped_stale} stale',flush=True)
 
 if __name__=='__main__': main()

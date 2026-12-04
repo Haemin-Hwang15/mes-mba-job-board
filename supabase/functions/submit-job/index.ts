@@ -152,6 +152,27 @@ Deno.serve(async req=>{
      if(error)throw error;
      return answer({jobs:(data||[]).map(x=>({...x,id:"manual-"+x.id,manual:true,source:"Manual",visa_sponsorship:"Not specified",updated_date:x.created_at}))},origin);
    }
+   // Admin-only removal. The long random token is stored in Supabase
+   // Edge Function Secrets, never in client JavaScript or GitHub.
+   if(body.action==="delete-manual"){
+     const secret=Deno.env.get("EMS_ADMIN_DELETE_TOKEN")||"";
+     if(secret.length<32)return answer({error:"Admin deletion is not configured."},origin,503);
+     const input=typeof body.adminToken==="string"?body.adminToken:"";
+     if(input.length<32||input.length>512)return answer({error:"Invalid administrator credential."},origin,403);
+     const hash=async (value:string)=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value)));
+     const expected=await hash(secret),actual=await hash(input);
+     let diff=0;
+     for(let k=0;k<expected.length;k++)diff|=expected[k]^actual[k];
+     if(diff!==0)return answer({error:"Invalid administrator credential."},origin,403);
+     const id=typeof body.id==="string"?body.id:"";
+     if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
+       return answer({error:"Invalid manual job ID."},origin,400);
+     const {data,error}=await supabase().from("manual_jobs")
+       .delete().eq("id",id).select("id");
+     if(error)throw error;
+     if(!data?.length)return answer({error:"Posting was not found."},origin,404);
+     return answer({success:true,deleted:id},origin);
+   }
    const url=safeURL(body.url);
    if(!url)return answer({error:"Please provide a valid public HTTPS job URL."},origin,400);
    if(body.action==="parse-text"){
