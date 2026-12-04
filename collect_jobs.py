@@ -135,7 +135,7 @@ def closed_job(job, today):
  deadline=job.get('deadline')
  if not isinstance(deadline,str) or not deadline: return False
  # A deadline on a calendar date remains valid throughout that day.
- match=re.match(r'^(\\d{4}-\\d{2}-\\d{2})',deadline)
+ match=re.match(r'^(\d{4}-\d{2}-\d{2})',deadline)
  if not match: return False
  try: return datetime.fromisoformat(match.group(1)).date()<today
  except ValueError: return False
