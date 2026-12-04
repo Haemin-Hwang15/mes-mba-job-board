@@ -80,14 +80,13 @@ function mode(){
 }
 $('entryMode').addEventListener('change',mode);mode();
 async function init(){
- if(!endpoint){$('connection').textContent='Submission backend has not been configured.';$('previewButton').disabled=true;return;}
+ if(!endpoint){$('connection').textContent='Text extraction works locally. Publishing is not configured yet.';return;}
  try{
    const settings=await call('config');
    configured=!!settings.enabled&&!!settings.sitekey;sitekey=settings.sitekey||'';
    $('connection').textContent=configured?'Ready to submit':'Preview available. Publishing requires spam-protection setup.';
  }catch{
    $('connection').textContent='Submission service unavailable. Check the Supabase Edge Function deployment.';
-   $('previewButton').disabled=true;
  }
 }
 function captcha(){
