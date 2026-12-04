@@ -7,9 +7,11 @@ from urllib.parse import quote
 
 BASE = Path(__file__).resolve().parent
 KEYWORDS = ('strategy','strategic','finance','financial','business operations','bizops',
- 'business development','marketing','growth','monetization','pricing','corporate development',
+ 'business development','business strategy','marketing','growth','monetization','pricing','corporate development',
  'partnership','product manager','product management','program manager','chief of staff',
- 'commercial','revenue','market research','business analyst','business intelligence')
+ 'commercial','revenue','market research','business analyst','business intelligence',
+ 'operations manager','project manager','creator operations','strategic planning','corporate strategy',
+ 'sales operations','customer success strategy','business transformation')
 EXCLUDE = ('software engineer','data engineer','security engineer','graphic designer',
  'account executive','sales representative','vice president','vp ','head of ',
  'principal','staff engineer')
@@ -54,7 +56,7 @@ def collect(company,platform):
    batch=page.get('content',[])
    if not isinstance(batch,list): raise ValueError('Unexpected SmartRecruiters response')
    postings.extend(batch)
-   if len(batch)<100 or offset+len(batch)>=int(page.get('totalFound') or 0): break
+   if len(batch)<100 or (page.get('totalFound') is not None and offset+len(batch)>=int(page['totalFound'])): break
   rows=[]
   for j in postings:
    loc=j.get('location') or {}
