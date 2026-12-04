@@ -253,7 +253,15 @@
         }
       }else manualStatus.error='Manual submissions service is not configured';
       const manualURLs=new Set(manualJobs.map(j=>j.apply_url));
-      jobs=[...manualJobs,...data.jobs.filter(j=>!manualURLs.has(j.apply_url))]
+      // Hide expired automatic postings immediately. GitHub Actions also
+      // removes them from jobs.json during the next successful collection.
+      const todayUTC=new Date().toISOString().slice(0,10);
+      const autoCurrent=data.jobs.filter(j=>{
+        if(manualURLs.has(j.apply_url))return false;
+        const deadline=typeof j.deadline==='string'?j.deadline.slice(0,10):'';
+        return !/^\d{4}-\d{2}-\d{2}$/.test(deadline)||deadline>=todayUTC;
+      });
+      jobs=[...manualJobs,...autoCurrent]
         .sort((a,b) => (Date.parse(b.posted_date||b.created_at)||0)-(Date.parse(a.posted_date||a.created_at)||0));
       INDUSTRIES.forEach(c => {const option=el('option',c);option.value=c;$('industry').append(option)});
       const companies = [...new Set(jobs.map(j => j.company).filter(Boolean))].sort();
