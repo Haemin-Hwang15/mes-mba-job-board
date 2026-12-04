@@ -435,6 +435,66 @@
       "industry": "Other Entertainment & Technology",
       "platform": "ashby",
       "board": "openart"
+    },
+    {
+      "name": "ElevenLabs",
+      "industry": "Music & Audio",
+      "platform": "ashby",
+      "board": "elevenlabs"
+    },
+    {
+      "name": "Runway",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "runway-ml"
+    },
+    {
+      "name": "Pika",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "pika"
+    },
+    {
+      "name": "Suno",
+      "industry": "Music & Audio",
+      "platform": "ashby",
+      "board": "suno"
+    },
+    {
+      "name": "Higgsfield",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "higgsfieldai"
+    },
+    {
+      "name": "The Trade Desk",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "thetradedesk"
+    },
+    {
+      "name": "Vox Media",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "voxmedia"
+    },
+    {
+      "name": "Character.AI",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "character"
+    },
+    {
+      "name": "Luma AI",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "lumaai"
+    },
+    {
+      "name": "Captions",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "mirage"
     }
   ]
 }
