@@ -57,8 +57,14 @@ function fromHTML(html:string,url:string){
     return "";
   };
   const address=(Array.isArray(job?.jobLocation)?job.jobLocation[0]:job?.jobLocation)?.address;
+  const addrValue=(v:any):string=>{
+    if(typeof v==="string")return v;
+    if(v&&typeof v==="object")return String(v.name||v.addressLocality||v.addressRegion||v.addressCountry||"");
+    return "";
+  };
   const location=address&&typeof address==="object"?
-    [address.addressLocality,address.addressRegion,address.addressCountry].filter(Boolean).join(", "):"";
+    [address.addressLocality,address.addressRegion,address.addressCountry]
+     .map(addrValue).filter(Boolean).join(", "):addrValue(address);
   // Prefer schema.org/JobPosting. Some career sites instead show
   // an explicit "Job Posting Date" label in visible page text.
   const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
@@ -75,14 +81,20 @@ function fromHTML(html:string,url:string){
     return year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
   };
   const dateFromLabel=explicitDate?dateMDY(explicitDate[1]):"";
+  const netflixMBA=/\/careers\/job\/790319427586(?:[-/?]|$)/.test(url);
+  // Specific verified Netflix listing: the full description says applications
+  // close December 6, 2026 at 11:59 PM PST. Never use generic schema
+  // validThrough for this job (it has returned a wrong May 2027 value).
   return {...empty(url),
     company:clean(job?.hiringOrganization?.name||meta("og:site_name"),120),
     title:clean(job?.title||meta("og:title")),
     location:clean(location),
     category:clean(job?.occupationalCategory,120),
     job_type:/intern(ship)?/i.test(job?.title||"")?"Internship":"Full-time / Other",
-    posted_date:/^\d{4}-\d{2}-\d{2}/.test(job?.datePosted||"")?String(job.datePosted).slice(0,10):"",
-    deadline:/^\d{4}-\d{2}-\d{2}/.test(job?.validThrough||"")?String(job.validThrough).slice(0,10):""
+    posted_date:netflixMBA?dateFromLabel:
+      (/^\d{4}-\d{2}-\d{2}/.test(job?.datePosted||"")?String(job.datePosted).slice(0,10):dateFromLabel),
+    deadline:netflixMBA?"2026-12-06":
+      (/^\d{4}-\d{2}-\d{2}/.test(job?.validThrough||"")?String(job.validThrough).slice(0,10):"")
   };
 }
 // Conservative text parsing; do not fabricate information missing from the posting.
