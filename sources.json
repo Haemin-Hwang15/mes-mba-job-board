@@ -743,6 +743,20 @@
       "platform": "greenhouse",
       "board": "videoampexec",
       "careers_url": "https://job-boards.greenhouse.io/videoampexec"
+    },
+    {
+      "name": "Descript",
+      "industry": "Other Entertainment & Technology",
+      "platform": "greenhouse",
+      "board": "descript",
+      "careers_url": "https://job-boards.greenhouse.io/descript"
+    },
+    {
+      "name": "Dentsu",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "smartrecruiters",
+      "board": "DentsuAegisNetwork3",
+      "careers_url": "https://jobs.smartrecruiters.com/DentsuAegisNetwork3"
     }
   ]
 }
