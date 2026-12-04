@@ -28,8 +28,17 @@ footer{background:#0F1320;color:#B6BCCF;padding:24px 0;font-size:13px}
 <h1>Submit a job</h1><p>Share an entertainment, media, or sports opportunity. Review the details and publish without administrator approval.</p></div></header>
 <main class="wrap">
 <section class="panel"><h2>1. Add a job posting URL</h2>
-<p>Paste a public LinkedIn or employer job link. We'll try to extract the details. Sites that block automated access can be entered manually.</p>
-<form id="urlForm"><label for="url">Job posting URL</label><input id="url" type="url" required placeholder="https://..." autocomplete="url"><div style="margin-top:14px"><button id="previewButton" type="submit">Read job posting</button></div></form>
+<p>Paste the job description from LinkedIn or another site, or try reading an employer URL. You will review the fields before publishing.</p>
+<form id="urlForm">
+<label for="entryMode">How would you like to add the posting?</label>
+<select id="entryMode"><option value="text">Paste job description (recommended for LinkedIn)</option><option value="url">Read from a job URL</option></select>
+<div style="margin-top:16px"><label for="url">Original job posting URL *</label><input id="url" type="url" required placeholder="https://www.linkedin.com/jobs/view/..." autocomplete="url"></div>
+<div id="pasteBox" style="margin-top:16px">
+<label for="description">Copy and paste the job description *</label>
+<textarea id="description" rows="12" maxlength="25000" placeholder="Paste the job title, company, location, and description here..." style="width:100%;border:1px solid #d6dce6;border-radius:9px;padding:12px;font:inherit;resize:vertical"></textarea>
+<p class="hint">Copy the title, company, location, and full description. Missing fields will stay blank.</p>
+</div>
+<div style="margin-top:14px"><button id="previewButton" type="submit">Extract &amp; review</button></div></form>
 <p class="hint" id="connection">Checking submission service…</p></section>
 <section id="review" class="panel hidden"><h2>2. Review the details</h2><p>Check every field before publishing. Required fields are marked *.</p>
 <form id="submitForm"><div class="grid">
