@@ -15,7 +15,7 @@ KEYWORDS = ('strategy','strategic','finance','financial','business operations','
 EXCLUDE = ('software engineer','data engineer','security engineer','graphic designer',
  'account executive','sales representative','vice president','vp ','head of ',
  'principal','staff engineer')
-PLATFORMS = ('greenhouse','lever','ashby','smartrecruiters')
+PLATFORMS = ('greenhouse','lever','ashby')
 
 def relevant(title):
  t=title.lower()
