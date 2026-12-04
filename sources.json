@@ -56,9 +56,10 @@
     },
     {
       "name": "Fanatics",
-      "industry": "Sports",
-      "platform": "auto",
-      "board": "fanatics"
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "fanaticsinc",
+      "careers_url": "https://job-boards.greenhouse.io/fanaticsinc"
     },
     {
       "name": "Sportradar",
@@ -171,9 +172,10 @@
     },
     {
       "name": "Eventbrite",
-      "industry": "Live Entertainment",
-      "platform": "auto",
-      "board": "eventbrite"
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "eventbriteinc",
+      "careers_url": "https://job-boards.greenhouse.io/eventbriteinc"
     },
     {
       "name": "Dice",
@@ -184,8 +186,9 @@
     {
       "name": "SoundCloud",
       "industry": "Music & Audio",
-      "platform": "auto",
-      "board": "soundcloud"
+      "platform": "greenhouse",
+      "board": "soundcloud71",
+      "careers_url": "https://job-boards.greenhouse.io/soundcloud71"
     },
     {
       "name": "Bandcamp",
@@ -263,9 +266,10 @@
     },
     {
       "name": "Zynga",
-      "industry": "Gaming",
-      "platform": "auto",
-      "board": "zynga"
+      "industry": "Gaming & Esports",
+      "platform": "greenhouse",
+      "board": "zyngacareers",
+      "careers_url": "https://job-boards.greenhouse.io/zyngacareers"
     },
     {
       "name": "Scopely",
@@ -644,6 +648,41 @@
       "platform": "greenhouse",
       "board": "splice",
       "careers_url": "https://job-boards.greenhouse.io/splice"
+    },
+    {
+      "name": "A24",
+      "industry": "Film, TV & Streaming",
+      "platform": "greenhouse",
+      "board": "a24",
+      "careers_url": "https://job-boards.greenhouse.io/a24"
+    },
+    {
+      "name": "HeyGen",
+      "industry": "Other Entertainment & Technology",
+      "platform": "greenhouse",
+      "board": "heygen",
+      "careers_url": "https://job-boards.greenhouse.io/heygen"
+    },
+    {
+      "name": "DistroKid",
+      "industry": "Music & Audio",
+      "platform": "greenhouse",
+      "board": "distrokid",
+      "careers_url": "https://job-boards.greenhouse.io/distrokid"
+    },
+    {
+      "name": "Inworld AI",
+      "industry": "Gaming & Esports",
+      "platform": "ashby",
+      "board": "inworld-ai",
+      "careers_url": "https://jobs.ashbyhq.com/inworld-ai"
+    },
+    {
+      "name": "Moonvalley",
+      "industry": "Other Entertainment & Technology",
+      "platform": "ashby",
+      "board": "moonvalley-ai",
+      "careers_url": "https://jobs.ashbyhq.com/moonvalley-ai"
     }
   ]
 }
