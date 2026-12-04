@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS manual_jobs (
   location TEXT NOT NULL DEFAULT '',
   category TEXT NOT NULL DEFAULT '',
   job_type TEXT NOT NULL,
+  industry TEXT NOT NULL,
   posted_date TEXT,
   deadline TEXT,
   apply_url TEXT NOT NULL UNIQUE,
