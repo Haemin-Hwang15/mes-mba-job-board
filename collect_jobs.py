@@ -169,10 +169,10 @@ def collect_discover(company):
  if not root or not root.startswith('https://'): raise ValueError('No verified official careers URL')
  markup=html.unescape(fetch_text(root)).replace('\\/','/')
  patterns=(
-  ('greenhouse',r'https?://(?:job-boards|boards)\\.greenhouse\\.io/([a-zA-Z0-9_-]+)'),
-  ('lever',r'https?://jobs\\.lever\\.co/([a-zA-Z0-9_-]+)'),
-  ('ashby',r'https?://jobs\\.ashbyhq\\.com/([a-zA-Z0-9_-]+)'),
-  ('smartrecruiters',r'https?://jobs\\.smartrecruiters\\.com/([a-zA-Z0-9_-]+)'),
+  ('greenhouse',r'https?://(?:job-boards|boards)\.greenhouse\.io/([a-zA-Z0-9_-]+)'),
+  ('lever',r'https?://jobs\.lever\.co/([a-zA-Z0-9_-]+)'),
+  ('ashby',r'https?://jobs\.ashbyhq\.com/([a-zA-Z0-9_-]+)'),
+  ('smartrecruiters',r'https?://jobs\.smartrecruiters\.com/([a-zA-Z0-9_-]+)'),
  )
  discovered=[]
  for platform,pattern in patterns:
