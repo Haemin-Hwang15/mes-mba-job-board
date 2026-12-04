@@ -158,6 +158,42 @@ Deno.serve(async req=>{
      if(error)throw error;
      return answer({hidden:data||[]},origin);
    }
+   // Batch management shares the same server-side admin token as single deletion.
+   // A maximum of 100 postings per request limits accidental bulk modifications.
+   if(body.action==="bulk-hide-auto"||body.action==="bulk-delete-manual"){
+     const secret=Deno.env.get("EMS_ADMIN_DELETE_TOKEN")||"";
+     const token=typeof body.adminToken==="string"?body.adminToken:"";
+     if(secret.length<32)return answer({error:"Admin management is not configured."},origin,503);
+     if(token.length<32||token.length>512)return answer({error:"Invalid administrator credential."},origin,403);
+     const digest=async (v:string)=>new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+     const a=await digest(secret),b=await digest(token);
+     let mismatch=0;for(let i=0;i<a.length;i++)mismatch|=a[i]^b[i];
+     if(mismatch!==0)return answer({error:"Invalid administrator credential."},origin,403);
+     if(!Array.isArray(body.jobs)||body.jobs.length<1||body.jobs.length>100)
+       return answer({error:"Select between 1 and 100 jobs per batch."},origin,400);
+     if(body.action==="bulk-hide-auto"){
+       const rows:any[]=[];
+       const ids=new Set();
+       for(const job of body.jobs){
+         const id=typeof job?.id==="string"?job.id.trim():"";
+         const url=safeURL(job?.apply_url);
+         if(!id||id.length>400||!/^[-a-zA-Z0-9_:.]+$/.test(id)||!url||ids.has(id))
+           return answer({error:"Invalid or duplicate automatic job in selection."},origin,400);
+         ids.add(id);
+         rows.push({job_id:id,apply_url:url,company:clean(job.company,120),title:clean(job.title,180)});
+       }
+       const {error}=await supabase().from("hidden_auto_jobs").upsert(rows,{onConflict:"job_id"});
+       if(error)throw error;
+       return answer({success:true,affected:rows.length},origin);
+     }
+     const ids:string[]=body.jobs.map((j:any)=>typeof j?.id==="string"?j.id:"");
+     const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+     if(new Set(ids).size!==ids.length||ids.some(id=>!uuid.test(id)))
+       return answer({error:"Invalid or duplicate manual job ID."},origin,400);
+     const {data,error}=await supabase().from("manual_jobs").delete().in("id",ids).select("id");
+     if(error)throw error;
+     return answer({success:true,affected:data?.length||0},origin);
+   }
    // Admin-only removal. The long random token is stored in Supabase
    // Edge Function Secrets, never in client JavaScript or GitHub.
    if(body.action==="hide-auto"||body.action==="unhide-auto"){
