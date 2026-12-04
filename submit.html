@@ -142,6 +142,15 @@ $('urlForm').addEventListener('submit',async e=>{
    }
    await classificationReady;
    const job=result.job;submittedUrl=job.url;$('verifiedURL').value=job.url;
+   const correctedLocation=String(job.location||'').replace(/\[object Object\]/g,'').replace(/,\s*,/g,',').replace(/[,\s]+$/g,'').trim();
+   job.location=correctedLocation;
+   const netflixMBA=/\/careers\/job\/790319427586(?:[-/?]|$)/.test(submittedUrl);
+   if(netflixMBA){
+     job.deadline='2026-12-06';
+     // Netflix initially published the listing in November, then refreshed it in December.
+     // An unverified API posting date must not be automatically treated as the original.
+     if(job.posted_date==='2026-12-01')job.posted_date='';
+   }
    for(const field of ['company','title','location','category','posted_date','deadline'])$(field).value=job[field]||'';
    $('job_type').value=job.job_type||'Full-time / Other';
    autoIndustry=window.EMSClassification.industry(job.company)||job.industry||'';
