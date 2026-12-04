@@ -553,6 +553,83 @@
       "platform": "smartrecruiters",
       "board": "TheNielsenCompany",
       "careers_url": "https://jobs.smartrecruiters.com/TheNielsenCompany"
+    },
+    {
+      "name": "Sony Group",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://www.sony.com/en/SonyInfo/Jobs/",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Apple",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://jobs.apple.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Amazon (Prime Video / MGM / Amazon Games)",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://www.amazon.jobs",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Microsoft Gaming / Xbox / ABK",
+      "industry": "Gaming & Esports",
+      "platform": "discover",
+      "careers_url": "https://careers.microsoft.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Nintendo of America",
+      "industry": "Gaming & Esports",
+      "platform": "discover",
+      "careers_url": "https://careers.nintendo.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "YouTube (Google)",
+      "industry": "Social & Creator Platforms",
+      "platform": "discover",
+      "careers_url": "https://www.google.com/about/careers/applications/",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "TikTok / ByteDance",
+      "industry": "Social & Creator Platforms",
+      "platform": "discover",
+      "careers_url": "https://careers.tiktok.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Fox Corporation",
+      "industry": "Film, TV & Streaming",
+      "platform": "discover",
+      "careers_url": "https://careers.foxcorporation.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Mattel",
+      "industry": "Other Entertainment & Technology",
+      "platform": "discover",
+      "careers_url": "https://jobs.mattel.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "Hasbro",
+      "industry": "Other Entertainment & Technology",
+      "platform": "discover",
+      "careers_url": "https://careers.hasbro.com",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
+    },
+    {
+      "name": "The LEGO Group",
+      "industry": "Other Entertainment & Technology",
+      "platform": "discover",
+      "careers_url": "https://www.lego.com/en-us/careers",
+      "discovery_status": "Official careers ATS link probe; not yet verified"
     }
   ]
 }
