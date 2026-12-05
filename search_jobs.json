@@ -1,0 +1,57 @@
+{
+  "last_search": "2026-12-04",
+  "method": "One-time manual test: web search, official job pages, not scheduled",
+  "jobs": [
+    {
+      "id": "search-netflix-790319427586",
+      "company": "Netflix",
+      "industry": "Film, TV & Streaming",
+      "title": "Strategy MBA Internship, Summer 2027",
+      "location": "Los Angeles, CA, United States",
+      "category": "Strategy",
+      "job_type": "Internship",
+      "posted_date": "2026-11-12",
+      "updated_date": null,
+      "deadline": null,
+      "visa_sponsorship": "Not specified",
+      "company_website": "https://explore.jobs.netflix.net/careers",
+      "apply_url": "https://explore.jobs.netflix.net/careers?pid=790319427586",
+      "source": "Official careers page (web search)",
+      "search_verified_on": "2026-12-04"
+    },
+    {
+      "id": "search-amazon-10492198",
+      "company": "Amazon (Prime Video / MGM / Amazon Games)",
+      "industry": "Film, TV & Streaming",
+      "title": "2027 MBA Finance Leadership Development Program (FLDP) Internship",
+      "location": "United States",
+      "category": "Finance",
+      "job_type": "Internship",
+      "posted_date": null,
+      "updated_date": null,
+      "deadline": null,
+      "visa_sponsorship": "Not specified",
+      "company_website": "https://amazon.jobs",
+      "apply_url": "https://amazon.jobs/en/jobs/10492198/2027-mba-finance-leadership-development-program-fldp-internship",
+      "source": "Official careers page (web search)",
+      "search_verified_on": "2026-12-04"
+    },
+    {
+      "id": "search-amazon-10491075",
+      "company": "Amazon (Prime Video / MGM / Amazon Games)",
+      "industry": "Film, TV & Streaming",
+      "title": "Pathways Operations Manager Intern – Summer 2027 (Nationwide Opportunities)",
+      "location": "United States (nationwide)",
+      "category": "Operations",
+      "job_type": "Internship",
+      "posted_date": null,
+      "updated_date": null,
+      "deadline": null,
+      "visa_sponsorship": "Not specified",
+      "company_website": "https://www.amazon.jobs",
+      "apply_url": "https://www.amazon.jobs/en/jobs/10491075/pathways-operations-manager-intern-summer-2027-nationwide-opportunities",
+      "source": "Official careers page (web search)",
+      "search_verified_on": "2026-12-04"
+    }
+  ]
+}
