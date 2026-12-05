@@ -165,6 +165,55 @@ def closed_job(job, today):
  try: return datetime.fromisoformat(match.group(1)).date()<today
  except ValueError: return False
 
+
+def collect_successfactors(company):
+ """Read public SAP SuccessFactors hosted listing pages, never guess job URLs."""
+ from html.parser import HTMLParser
+ class JobLinks(HTMLParser):
+  def __init__(self):
+   super().__init__();self.href=None;self.buffer=[];self.jobs=[]
+  def handle_starttag(self,tag,attrs):
+   if tag=='a':
+    href=dict(attrs).get('href','')
+    self.href=href if re.search(r'/job/[^"?#]+/\\d+/?',href,re.I) else None
+    self.buffer=[]
+  def handle_data(self,data):
+   if self.href: self.buffer.append(data)
+  def handle_endtag(self,tag):
+   if tag=='a' and self.href:
+    title=html.unescape(' '.join(self.buffer)).strip()
+    title=re.sub(r'\\s+',' ',title)
+    if title and len(title)>3:
+     self.jobs.append((self.href,title))
+    self.href=None;self.buffer=[]
+ base=company.get('careers_url','')
+ if not base.startswith('https://'): raise ValueError('Missing official SuccessFactors careers URL')
+ entries={}; fetched=0
+ for offset in range(0,250,25):
+  url=base.rstrip('/')+'/' + (str(offset)+'/' if offset else '')
+  page=fetch_text(url)
+  parser=JobLinks();parser.feed(page)
+  if not parser.jobs:
+   if offset==0: raise ValueError('No job links parsed on official listing')
+   break
+  new=0
+  for href,title in parser.jobs:
+   absolute=urljoin(base,href)
+   if urlparse(absolute).netloc != urlparse(base).netloc: continue
+   if absolute not in entries: entries[absolute]=title;new+=1
+  fetched+=1
+  if new==0 or len(parser.jobs)<25: break
+ rows=[]
+ for url,title in entries.items():
+  if not relevant(title): continue
+  jid=hashlib.sha256(url.encode()).hexdigest()[:20]
+  rows.append(dict(id=f'successfactors-{jid}',company=company['name'],
+   industry=company['industry'],title=title,location='',category='Business',
+   job_type='Internship' if re.search(r'\\b(intern|internship)\\b',title,re.I) else 'Full-time / Other',
+   posted_date=None,updated_date=None,deadline=None,visa_sponsorship='Not specified',
+   company_website=base,apply_url=url,source='Official careers page'))
+ return len(entries),rows
+
 def collect_discover(company):
  """Only follow ATS links actually linked from this employer's official careers page."""
  root=company.get('careers_url','').strip()
@@ -200,7 +249,7 @@ def collect_one(company, old_by_company, today, now_iso, cutoff, old_last_update
  errors=[]
  for platform in platforms:
   try:
-   total,selected=collect_sitemap(company) if platform=='sitemap' else collect_discover(company) if platform=='discover' else collect(company,platform)
+   total,selected=collect_sitemap(company) if platform=='sitemap' else collect_successfactors(company) if platform=='successfactors' else collect_discover(company) if platform=='discover' else collect(company,platform)
    if platform=='sitemap' and total==0: raise ValueError('No job URLs in public sitemap')
    expired=0
    valid=[]
