@@ -246,8 +246,9 @@
     {
       "name": "Warner Music Group",
       "industry": "Music",
-      "platform": "auto",
-      "board": "warnermusicgroup"
+      "platform": "lever",
+      "board": "wmg",
+      "careers_url": "https://jobs.lever.co/wmg"
     },
     {
       "name": "Riot Games",
@@ -368,9 +369,9 @@
     {
       "name": "Paramount",
       "industry": "Entertainment",
-      "platform": "auto",
+      "platform": "successfactors",
       "board": "paramount",
-      "careers_url": "https://careers.paramount.com"
+      "careers_url": "https://careers.paramount.com/go/All-Current-Job-Opportunities/8710000/"
     },
     {
       "name": "Netflix",
@@ -877,6 +878,18 @@
       "industry": "Gaming & Esports",
       "platform": "greenhouse",
       "board": "rushstreetinteractive"
+    },
+    {
+      "name": "Lionsgate",
+      "industry": "Film, TV & Streaming",
+      "platform": "successfactors",
+      "careers_url": "https://jobs.lionsgate.com/go/View-All-Openings/8023300/"
+    },
+    {
+      "name": "Skydance",
+      "industry": "Film, TV & Streaming",
+      "platform": "successfactors",
+      "careers_url": "https://careers.paramount.com/go/Skydance/8950200/"
     }
   ]
 }
