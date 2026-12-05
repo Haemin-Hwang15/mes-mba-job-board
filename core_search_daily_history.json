@@ -641,6 +641,648 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "status": "partial_or_blocked",
+      "queries": 120,
+      "results": 0,
+      "verified": 0,
+      "new": 0,
+      "blocked": 107,
+      "failed_companies": 30,
+      "failures": [
+        {
+          "company": "Netflix",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "no_parseable_results"
+            }
+          ]
+        },
+        {
+          "company": "Disney",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "no_parseable_results"
+            }
+          ]
+        },
+        {
+          "company": "NBCUniversal",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "no_parseable_results"
+            }
+          ]
+        },
+        {
+          "company": "Warner Bros Discovery",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "no_parseable_results"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Paramount",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Roku",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Tubi",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Sony Group",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Apple",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Amazon (Prime Video / MGM / Amazon Games)",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Lionsgate",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Skydance",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "A24",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Spotify",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Universal Music Group",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Sony Music",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Warner Music Group",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "SiriusXM",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "HYBE",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Epic Games",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Roblox",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Riot Games",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Electronic Arts",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Take-Two Interactive",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Microsoft Gaming / Xbox / ABK",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Nintendo of America",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Ubisoft",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Scopely",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Discord",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        },
+        {
+          "company": "Unity",
+          "failures": [
+            {
+              "family": "MBA Internship",
+              "cause": "http_429"
+            },
+            {
+              "family": "Strategy Finance",
+              "cause": "http_429"
+            },
+            {
+              "family": "Operations GTM",
+              "cause": "http_429"
+            },
+            {
+              "family": "Marketing Product",
+              "cause": "http_429"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,37 +1,25 @@
 {
-  "checked_at": "2026-12-05T03:51:00.882256+00:00",
-  "attempted": 119,
-  "new_sources": [
-    "Webtoon Entertainment",
-    "Epidemic Sound",
-    "United Talent Agency (UTA)"
-  ],
-  "repaired_sources": [
-    "Hasbro"
-  ],
+  "checked_at": "2026-12-05T20:40:05.570490+00:00",
+  "attempted": 111,
+  "new_sources": [],
+  "repaired_sources": [],
   "tier_summary": {
     "1": {
-      "attempted": 28,
-      "verified": 1
+      "attempted": 24,
+      "verified": 0
     },
     "2": {
-      "attempted": 49,
-      "verified": 3
+      "attempted": 46,
+      "verified": 0
     },
     "3": {
-      "attempted": 42,
-      "verified": 1
+      "attempted": 41,
+      "verified": 0
     }
   },
   "results": [
     {
       "name": "Netflix",
-      "status": "no_verified_feed",
-      "candidate_feeds": 0,
-      "pages_checked": 2
-    },
-    {
-      "name": "Paramount",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
       "pages_checked": 2
@@ -55,28 +43,10 @@
       "pages_checked": 3
     },
     {
-      "name": "Lionsgate",
-      "status": "no_verified_feed",
-      "candidate_feeds": 0,
-      "pages_checked": 1
-    },
-    {
-      "name": "Skydance",
-      "status": "no_verified_feed",
-      "candidate_feeds": 0,
-      "pages_checked": 0
-    },
-    {
       "name": "Universal Music Group",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
       "pages_checked": 4
-    },
-    {
-      "name": "Warner Music Group",
-      "status": "verified",
-      "platform": "lever",
-      "board": "wmg"
     },
     {
       "name": "SiriusXM",
@@ -146,7 +116,9 @@
     },
     {
       "name": "Ticketmaster",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "AEG",
@@ -168,7 +140,9 @@
     },
     {
       "name": "Snap",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "Omnicom / Interpublic",
@@ -190,7 +164,9 @@
     },
     {
       "name": "Fubo",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "AMC Networks",
@@ -229,12 +205,6 @@
       "pages_checked": 1
     },
     {
-      "name": "Webtoon Entertainment",
-      "status": "verified",
-      "platform": "lever",
-      "board": "wattpad"
-    },
-    {
       "name": "BMG / Concord",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
@@ -265,12 +235,6 @@
       "pages_checked": 1
     },
     {
-      "name": "Epidemic Sound",
-      "status": "verified",
-      "platform": "ashby",
-      "board": "epidemic-sound"
-    },
-    {
       "name": "Wondery (Amazon)",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
@@ -278,7 +242,9 @@
     },
     {
       "name": "King",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "PlayStation",
@@ -353,12 +319,6 @@
       "pages_checked": 2
     },
     {
-      "name": "United Talent Agency (UTA)",
-      "status": "verified",
-      "platform": "ashby",
-      "board": "united-talent-agency"
-    },
-    {
       "name": "Madison Square Garden Sports",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
@@ -390,7 +350,9 @@
     },
     {
       "name": "DAZN",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "Merlin Entertainments",
@@ -420,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "Integral Ad Science",
@@ -495,12 +457,6 @@
       "pages_checked": 2
     },
     {
-      "name": "Hasbro",
-      "status": "verified",
-      "platform": "greenhouse",
-      "board": "hasbro"
-    },
-    {
       "name": "The LEGO Group",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
@@ -514,11 +470,15 @@
     },
     {
       "name": "Bleacher Report",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "OneFootball",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "Bandcamp",
@@ -528,19 +488,27 @@
     },
     {
       "name": "TIDAL",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "Deezer",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "Audiomack",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
     },
     {
       "name": "Vimeo",
-      "status": "no_official_url"
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
     },
     {
       "name": "Fenway Sports Group",

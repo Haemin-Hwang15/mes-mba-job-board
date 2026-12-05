@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T03:51:00.985523+00:00",
+  "checked_at": "2026-12-05T20:40:05.654731+00:00",
   "scope": "Core top 30",
   "mode": "initial_backfill",
   "lookback": null,
@@ -7,7 +7,7 @@
   "results": 0,
   "verified": 0,
   "new": 0,
-  "blocked_queries": 100,
+  "blocked_queries": 107,
   "errors": [
     {
       "company": "Netflix",
@@ -81,15 +81,15 @@
         },
         {
           "family": "Strategy Finance",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Operations GTM",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Marketing Product",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         }
       ]
     },
@@ -98,19 +98,19 @@
       "failures": [
         {
           "family": "MBA Internship",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Strategy Finance",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Operations GTM",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Marketing Product",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         }
       ]
     },
@@ -725,15 +725,15 @@
         },
         {
           "family": "Strategy Finance",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Operations GTM",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Marketing Product",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         }
       ]
     },
@@ -745,19 +745,19 @@
       "failures": [
         {
           "family": "MBA Internship",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Strategy Finance",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Operations GTM",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Marketing Product",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         }
       ]
     },
