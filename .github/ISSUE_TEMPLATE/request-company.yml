@@ -1,0 +1,48 @@
+name: Request a company
+description: Suggest an employer for the EMS Careers directory.
+title: "[Company request] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve EMS Careers! This is a request for review, not an automatic addition. Please avoid sharing personal information.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+      description: Which company should we add?
+      placeholder: e.g., Example Entertainment
+    validations:
+      required: true
+  - type: input
+    id: careers
+    attributes:
+      label: Careers page or company website
+      description: Share an official URL if you have one.
+      placeholder: https://example.com/careers
+    validations:
+      required: false
+  - type: dropdown
+    id: industry
+    attributes:
+      label: Industry
+      options:
+        - Sports & Sports Tech
+        - Gaming & Esports
+        - Film, TV & Streaming
+        - Music & Audio
+        - Live Entertainment & Events
+        - Media, Publishing & Advertising
+        - Social & Creator Platforms
+        - Other Entertainment & Technology
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why should this company be included?
+      description: Optional details about MBA-relevant roles or hiring opportunities.
+      placeholder: Brief explanation (optional)
+    validations:
+      required: false
