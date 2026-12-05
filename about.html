@@ -28,7 +28,15 @@ let targets=[],counts={},connected=new Set(),failed=new Set(),configured=new Set
 const $=id=>document.getElementById(id);
 const INDUSTRIES=['Sports & Sports Tech','Gaming & Esports','Film, TV & Streaming','Music & Audio','Live Entertainment & Events','Media, Publishing & Advertising','Social & Creator Platforms','Other Entertainment & Technology'];
 function option(select,value,label){const node=document.createElement('option');node.value=value;node.textContent=label;select.append(node)}
-function link(url,label){if(!/^https:\/\/[^\\s<>"']+$/i.test(url||''))return document.createTextNode('—');const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;return a}
+function link(url,label){
+ try{
+  const parsed=new URL(String(url||''));
+  if(parsed.protocol!=='https:'||!parsed.hostname)return document.createTextNode('—');
+  const a=document.createElement('a');
+  a.href=parsed.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;
+  return a;
+ }catch(_){return document.createTextNode('—')}
+}
 function statusOf(c){
  if(!configured.has(c.name))return 'Not connected';
  if(hasDetailedStatus)return connected.has(c.name)?'Connected':failed.has(c.name)?'Not connected':'Pending verification';
