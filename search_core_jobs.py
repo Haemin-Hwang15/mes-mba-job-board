@@ -11,8 +11,15 @@ ROOT=Path(__file__).resolve().parent
 NOW=datetime.now(timezone.utc)
 KEY=os.getenv("SERPER_API_KEY","").strip()
 LOCAL_DATE=NOW.astimezone(ZoneInfo("America/New_York")).date()
-# Once-only initial sweep on December 5, 2026; a flag supports an explicit rerun.
-BACKFILL=LOCAL_DATE.isoformat()=="2026-12-05" or os.getenv("CORE_SEARCH_BACKFILL")=="1"
+# Full backfill on December 5, or on the first authenticated run if the
+# search key was not ready that day. Explicit override can force another backfill.
+previous_report_path=ROOT/"core_search_status.json"
+try:
+ previous_report=json.loads(previous_report_path.read_text(encoding="utf-8"))
+except (OSError,ValueError):
+ previous_report={}
+backfill_done=bool(previous_report.get("initial_backfill_completed"))
+BACKFILL=os.getenv("CORE_SEARCH_BACKFILL")=="1" or (not backfill_done)
 # On Sundays, search the last seven days to catch late Google indexing.
 WEEKLY_CATCHUP=LOCAL_DATE.weekday()==6
 LOOKBACK=None if BACKFILL else ("w" if WEEKLY_CATCHUP else "d")
@@ -84,7 +91,7 @@ def verified(company,url):
 def main():
  previous=json.loads(OUT.read_text()) if OUT.exists() else {"jobs":[]}
  report={"checked_at":NOW.isoformat(),"scope":"Core top 30","status":"not_configured" if not KEY else "running",
-  "queries":0,"results":0,"verified":0,"new":0,"errors":[],"companies":[],"mode":"initial_backfill" if BACKFILL else ("weekly_catchup" if WEEKLY_CATCHUP else "daily"),"lookback":LOOKBACK}
+  "queries":0,"results":0,"verified":0,"new":0,"errors":[],"companies":[],"mode":"initial_backfill" if BACKFILL else ("weekly_catchup" if WEEKLY_CATCHUP else "daily"),"lookback":LOOKBACK,"initial_backfill_completed":backfill_done}
  if not KEY:
   REPORT.write_text(json.dumps(report,indent=2)+"\n")
   print("CORE SEARCH SKIPPED: SERPER_API_KEY GitHub Actions secret not configured")
@@ -125,6 +132,8 @@ def main():
   if re.match(r"^\d{4}-\d{2}-\d{2}",deadline) and deadline[:10]<NOW.date().isoformat():continue
   kept.append(row)
  report["status"]="completed" if not report["errors"] else "partial";report["retained"]=len(kept)
+ # Only mark the initial baseline complete after all 30 employer searches ran.
+ report["initial_backfill_completed"]=backfill_done or (BACKFILL and report["queries"]==len(CORE)*len(SEARCH_FAMILIES) and not report["errors"])
  OUT.write_text(json.dumps({"last_search":NOW.isoformat(),"method":"Serper Google results + employer JSON-LD verification","jobs":kept},ensure_ascii=False,indent=2)+"\n")
  REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
  print("CORE SEARCH:",report["queries"],"queries,",report["verified"],"verified,",report["new"],"new")
