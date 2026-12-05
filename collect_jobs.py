@@ -175,14 +175,14 @@ def collect_successfactors(company):
   def handle_starttag(self,tag,attrs):
    if tag=='a':
     href=dict(attrs).get('href','')
-    self.href=href if re.search(r'/job/[^"?#]+/\\d+/?',href,re.I) else None
+    self.href=href if re.search(r'/job/[^"?#]+/\d+/?',href,re.I) else None
     self.buffer=[]
   def handle_data(self,data):
    if self.href: self.buffer.append(data)
   def handle_endtag(self,tag):
    if tag=='a' and self.href:
     title=html.unescape(' '.join(self.buffer)).strip()
-    title=re.sub(r'\\s+',' ',title)
+    title=re.sub(r'\s+',' ',title)
     if title and len(title)>3:
      self.jobs.append((self.href,title))
     self.href=None;self.buffer=[]
@@ -209,7 +209,7 @@ def collect_successfactors(company):
   jid=hashlib.sha256(url.encode()).hexdigest()[:20]
   rows.append(dict(id=f'successfactors-{jid}',company=company['name'],
    industry=company['industry'],title=title,location='',category='Business',
-   job_type='Internship' if re.search(r'\\b(intern|internship)\\b',title,re.I) else 'Full-time / Other',
+   job_type='Internship' if re.search(r'\b(intern|internship)\b',title,re.I) else 'Full-time / Other',
    posted_date=None,updated_date=None,deadline=None,visa_sponsorship='Not specified',
    company_website=base,apply_url=url,source='Official careers page'))
  return len(entries),rows
