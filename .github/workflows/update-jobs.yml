@@ -12,6 +12,7 @@ on:
       - "sources.json"
       - "collect_jobs.py"
       - "expand_sources.py"
+      - "search_core_jobs.py"
       - "company_catalog.json"
 
 permissions:
@@ -37,6 +38,11 @@ jobs:
       - name: Discover and verify new public ATS feeds
         run: python expand_sources.py
 
+      - name: Search Google results for Core 30 jobs
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+        run: python search_core_jobs.py
+
       - name: Collect job postings
         run: python collect_jobs.py
 
@@ -45,7 +51,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add jobs.json sources.json feed_discovery_status.json
+          git add jobs.json sources.json feed_discovery_status.json search_jobs.json core_search_status.json
 
           if git diff --cached --quiet; then
             echo "No changes to commit"
