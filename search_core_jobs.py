@@ -1,6 +1,6 @@
-"""Core top-30 Google discovery, via the Serper API (requires SERPER_API_KEY).
-Only publishes results verified on official employer pages with JobPosting JSON-LD.
-No direct Google or LinkedIn scraping. Existing ATS collection is independent.
+"""One-week no-key experiment: read ordinary Google HTML search results.
+Do not bypass CAPTCHA, consent pages, throttling, or robots restrictions.
+Only publish official employer pages with JobPosting metadata.
 """
 import os,json,re,html,hashlib,urllib.request,urllib.error
 from pathlib import Path
@@ -9,7 +9,10 @@ from zoneinfo import ZoneInfo
 from urllib.parse import urlparse,urlsplit,urlunsplit,parse_qsl,urlencode
 ROOT=Path(__file__).resolve().parent
 NOW=datetime.now(timezone.utc)
-KEY=os.getenv("SERPER_API_KEY","").strip()
+KEY=""  # No third-party search API key required.
+from html.parser import HTMLParser
+from urllib.parse import parse_qs,unquote
+from urllib.error import HTTPError
 LOCAL_DATE=NOW.astimezone(ZoneInfo("America/New_York")).date()
 # Full backfill on December 5, or on the first authenticated run if the
 # search key was not ready that day. Explicit override can force another backfill.
@@ -23,6 +26,8 @@ BACKFILL=os.getenv("CORE_SEARCH_BACKFILL")=="1" or (not backfill_done)
 # On Sundays, search the last seven days to catch late Google indexing.
 WEEKLY_CATCHUP=LOCAL_DATE.weekday()==6
 LOOKBACK=None if BACKFILL else ("w" if WEEKLY_CATCHUP else "d")
+EXPERIMENT_END="2026-12-12"
+HISTORY=ROOT/"core_search_daily_history.json"
 CORE=sorted(json.loads((ROOT/"company_catalog.json").read_text())["companies"],key=lambda x:x.get("priority_rank",999))[:30]
 OUT=ROOT/"search_jobs.json"
 REPORT=ROOT/"core_search_status.json"
@@ -47,13 +52,40 @@ def valid_host(url,company):
 def canonical(url):
  p=urlsplit(url);q=[(k,v) for k,v in parse_qsl(p.query) if k.lower() not in TRACK and not k.lower().startswith("utm_")]
  return urlunsplit((p.scheme,p.netloc.lower(),p.path.rstrip("/") or "/",urlencode(q),""))
-def fetch(url,body=None):
- headers={"User-Agent":"Mozilla/5.0 (compatible; EMS-Careers/1.0)","Accept":"text/html,application/json"}
- if body is not None:
-  headers.update({"X-API-KEY":KEY,"Content-Type":"application/json"})
- data=json.dumps(body).encode() if body is not None else None
- with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=headers),timeout=10) as response:
+def fetch(url):
+ headers={"User-Agent":"EMS-Careers-Research/1.0","Accept":"text/html,application/xhtml+xml"}
+ with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=10) as response:
   return response.geturl(),response.read(1500000).decode("utf-8","replace")
+
+class GoogleLinks(HTMLParser):
+ def __init__(self):
+  super().__init__();self.links=[]
+ def handle_starttag(self,tag,attrs):
+  if tag!="a":return
+  href=dict(attrs).get("href","")
+  if href:self.links.append(html.unescape(href))
+
+def google_results(query,lookback):
+ params={"q":query,"num":"10","hl":"en","gl":"us"}
+ if lookback:params["tbs"]="qdr:"+lookback
+ url="https://www.google.com/search?"+urlencode(params)
+ _,page=fetch(url)
+ low=page.lower()
+ if "unusual traffic" in low or "our systems have detected" in low or "/sorry/" in low or "recaptcha" in low:
+  raise RuntimeError("google_challenge")
+ parser=GoogleLinks();parser.feed(page)
+ results=[]
+ for href in parser.links:
+  if href.startswith("/url?"):
+   candidate=parse_qs(urlparse(href).query).get("q",[""])[0]
+  elif href.startswith("https://"):
+   candidate=href
+  else:continue
+  if not candidate.startswith("https://"):continue
+  if host(candidate).endswith(("google.com","googleusercontent.com")):continue
+  if candidate not in results:results.append(candidate)
+ return results[:20]
+
 def job_objects(obj):
  if isinstance(obj,list):
   for x in obj:yield from job_objects(x)
@@ -89,36 +121,38 @@ def verified(company,url):
    "source":"Official careers page (Google discovery)","search_verified_on":NOW.date().isoformat(),"last_seen":NOW.isoformat()}
  return None
 def main():
- previous=json.loads(OUT.read_text()) if OUT.exists() else {"jobs":[]}
- report={"checked_at":NOW.isoformat(),"scope":"Core top 30","status":"not_configured" if not KEY else "running",
-  "queries":0,"results":0,"verified":0,"new":0,"errors":[],"companies":[],"mode":"initial_backfill" if BACKFILL else ("weekly_catchup" if WEEKLY_CATCHUP else "daily"),"lookback":LOOKBACK,"initial_backfill_completed":backfill_done}
- if not KEY:
-  REPORT.write_text(json.dumps(report,indent=2)+"\n")
-  print("CORE SEARCH SKIPPED: SERPER_API_KEY GitHub Actions secret not configured")
-  return
- known={canonical(x["apply_url"]):x for x in previous.get("jobs",[]) if x.get("apply_url")}
+ report={"checked_at":NOW.isoformat(),"scope":"Core top 30",
+         "mode":"initial_backfill" if BACKFILL else ("weekly_catchup" if WEEKLY_CATCHUP else "daily"),
+         "lookback":LOOKBACK,"queries":0,"results":0,"verified":0,"new":0,
+         "blocked_queries":0,"errors":[],"companies":[],"status":"running",
+         "initial_backfill_completed":backfill_done}
+ previous=json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"jobs":[]}
+ known={canonical(j["apply_url"]):j for j in previous.get("jobs",[]) if j.get("apply_url")}
  for company in CORE:
-  details={"company":company["name"],"found":0,"verified":0}
-  try:
-   # Initial backfill: no date filter; daily: past day; Sunday: past week.
-   # Search is discovery only: official structured JobPosting + deadline verification
-   # determines what is published. Do not claim Google's "past day" equals posted date.
-   for family,keywords in SEARCH_FAMILIES:
-    q='"'+company["name"]+'" '+keywords+' jobs careers'
-    payload={"q":q,"gl":"us","hl":"en","num":10}
-    if LOOKBACK: payload["tbs"]="qdr:"+LOOKBACK
-    _,raw=fetch("https://google.serper.dev/search",payload)
-    organic=json.loads(raw).get("organic",[])
-    report["queries"]+=1;report["results"]+=len(organic);details["found"]+=len(organic)
-    for item in organic[:10]:
-     job=verified(company,item.get("link",""))
+  details={"company":company["name"],"queries":0,"results":0,"verified":0,"failures":[]}
+  for family,keywords in SEARCH_FAMILIES:
+   q='"'+company["name"]+'" '+keywords+' jobs careers'
+   report["queries"]+=1;details["queries"]+=1
+   try:
+    links=google_results(q,LOOKBACK)
+    report["results"]+=len(links);details["results"]+=len(links)
+    if not links:details["failures"].append({"family":family,"cause":"no_parseable_results"})
+    for link in links:
+     job=verified(company,link)
      if job is None:continue
      details["verified"]+=1;report["verified"]+=1
-     url=canonical(job["apply_url"])
-     if url not in known:report["new"]+=1
-     known[url]=job
-  except Exception as error:
-   report["errors"].append({"company":company["name"],"type":type(error).__name__})
+     canonical_url=canonical(job["apply_url"])
+     if canonical_url not in known:report["new"]+=1
+     known[canonical_url]=job
+   except HTTPError as error:
+    cause="http_"+str(error.code)
+    if error.code in (403,429):report["blocked_queries"]+=1
+    details["failures"].append({"family":family,"cause":cause})
+   except Exception as error:
+    cause=str(error) if str(error)=="google_challenge" else type(error).__name__
+    if cause=="google_challenge":report["blocked_queries"]+=1
+    details["failures"].append({"family":family,"cause":cause})
+  if details["failures"]:report["errors"].append({"company":company["name"],"failures":details["failures"]})
   report["companies"].append(details)
  cutoff=NOW-timedelta(days=14);kept=[]
  for row in known.values():
@@ -131,10 +165,19 @@ def main():
   deadline=str(row.get("deadline") or "")
   if re.match(r"^\d{4}-\d{2}-\d{2}",deadline) and deadline[:10]<NOW.date().isoformat():continue
   kept.append(row)
- report["status"]="completed" if not report["errors"] else "partial";report["retained"]=len(kept)
- # Only mark the initial baseline complete after all 30 employer searches ran.
- report["initial_backfill_completed"]=backfill_done or (BACKFILL and report["queries"]==len(CORE)*len(SEARCH_FAMILIES) and not report["errors"])
- OUT.write_text(json.dumps({"last_search":NOW.isoformat(),"method":"Serper Google results + employer JSON-LD verification","jobs":kept},ensure_ascii=False,indent=2)+"\n")
- REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
- print("CORE SEARCH:",report["queries"],"queries,",report["verified"],"verified,",report["new"],"new")
+ # An empty response or block must never wipe jobs preserved from earlier runs.
+ all_queries_ok=not report["errors"] and report["results"]>0
+ report["initial_backfill_completed"]=backfill_done or (BACKFILL and all_queries_ok)
+ report["retained"]=len(kept)
+ report["status"]="completed" if all_queries_ok else "partial_or_blocked"
+ OUT.write_text(json.dumps({"last_search":NOW.isoformat(),"method":"Google HTML experiment, official JobPosting verification","jobs":kept},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ try:history=json.loads(HISTORY.read_text(encoding="utf-8"))
+ except (OSError,ValueError):history={"runs":[]}
+ history["runs"]=[r for r in history.get("runs",[]) if r.get("date")!=LOCAL_DATE.isoformat()]
+ history["runs"].append({"date":LOCAL_DATE.isoformat(),"status":report["status"],"queries":report["queries"],"results":report["results"],
+                         "verified":report["verified"],"new":report["new"],"blocked":report["blocked_queries"],
+                         "failed_companies":len(report["errors"]),"failures":report["errors"]})
+ HISTORY.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+ print("GOOGLE HTML EXPERIMENT:",report["status"],report["queries"],"queries,",report["results"],"results,",report["verified"],"verified,",report["blocked_queries"],"blocked")
 if __name__=="__main__":main()
