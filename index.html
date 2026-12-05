@@ -272,13 +272,30 @@
       // Hide expired automatic postings immediately. GitHub Actions also
       // removes them from jobs.json during the next successful collection.
       const todayUTC=new Date().toISOString().slice(0,10);
+      // Core-employer search findings are stored separately from the ATS cache.
+      // A missing search file must never prevent ordinary listings from loading.
+      let searchJobs=[];
+      try {
+        const searchResponse=await fetch('./search_jobs.json',{cache:'no-store'});
+        if(searchResponse.ok){
+          const searchData=await searchResponse.json();
+          if(Array.isArray(searchData.jobs)) searchJobs=searchData.jobs;
+        }
+      }catch(err){console.warn('Core search findings unavailable:',err);}
       const autoCurrent=data.jobs.filter(j=>{
         if(manualURLs.has(j.apply_url)||hiddenIds.has(String(j.id))||hiddenURLs.has(String(j.apply_url)))return false;
         const deadline=typeof j.deadline==='string'?j.deadline.slice(0,10):'';
         return !/^\d{4}-\d{2}-\d{2}$/.test(deadline)||deadline>=todayUTC;
       });
-      jobs=[...manualJobs,...autoCurrent]
-        .sort((a,b) => (Date.parse(b.posted_date||b.created_at)||0)-(Date.parse(a.posted_date||a.created_at)||0));
+      const allSources=[...manualJobs,...autoCurrent,...searchJobs];
+      const knownUrls=new Set();
+      jobs=allSources.filter(j=>{
+        const url=String(j.apply_url||'').replace(/\/$/,'');
+        if(!url||knownUrls.has(url)||hiddenIds.has(String(j.id))||hiddenURLs.has(String(j.apply_url)))return false;
+        const deadline=typeof j.deadline==='string'?j.deadline.slice(0,10):'';
+        if(/^\d{4}-\d{2}-\d{2}$/.test(deadline)&&deadline<todayUTC)return false;
+        knownUrls.add(url);return true;
+      }).sort((a,b) => (Date.parse(b.posted_date||b.created_at)||0)-(Date.parse(a.posted_date||a.created_at)||0));
       INDUSTRIES.forEach(c => {const option=el('option',c);option.value=c;$('industry').append(option)});
       const companies = [...new Set(jobs.map(j => j.company).filter(Boolean))].sort();
        companies.forEach(c => {const option=el('option',c);option.value=c;$('company').append(option)});
