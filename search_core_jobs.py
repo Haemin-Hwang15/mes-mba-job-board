@@ -26,7 +26,7 @@ BACKFILL=os.getenv("CORE_SEARCH_BACKFILL")=="1" or (not backfill_done)
 # On Sundays, search the last seven days to catch late Google indexing.
 WEEKLY_CATCHUP=LOCAL_DATE.weekday()==6
 LOOKBACK=None if BACKFILL else ("w" if WEEKLY_CATCHUP else "d")
-EXPERIMENT_END="2026-12-12"
+EXPERIMENT_END="2026-12-12"  # exclusive: run December 5–11, then stop
 HISTORY=ROOT/"core_search_daily_history.json"
 CORE=sorted(json.loads((ROOT/"company_catalog.json").read_text())["companies"],key=lambda x:x.get("priority_rank",999))[:30]
 OUT=ROOT/"search_jobs.json"
@@ -121,6 +121,9 @@ def verified(company,url):
    "source":"Official careers page (Google discovery)","search_verified_on":NOW.date().isoformat(),"last_seen":NOW.isoformat()}
  return None
 def main():
+ if LOCAL_DATE.isoformat()>=EXPERIMENT_END:
+  print("GOOGLE HTML EXPERIMENT FINISHED; regular ATS updates continue.")
+  return
  report={"checked_at":NOW.isoformat(),"scope":"Core top 30",
          "mode":"initial_backfill" if BACKFILL else ("weekly_catchup" if WEEKLY_CATCHUP else "daily"),
          "lookback":LOOKBACK,"queries":0,"results":0,"verified":0,"new":0,
