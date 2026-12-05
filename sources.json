@@ -629,9 +629,10 @@
     {
       "name": "Hasbro",
       "industry": "Other Entertainment & Technology",
-      "platform": "discover",
+      "platform": "greenhouse",
       "careers_url": "https://careers.hasbro.com",
-      "discovery_status": "Official careers ATS link probe; not yet verified"
+      "discovery_status": "Official careers ATS link probe; not yet verified",
+      "board": "hasbro"
     },
     {
       "name": "The LEGO Group",
@@ -890,6 +891,27 @@
       "industry": "Film, TV & Streaming",
       "platform": "successfactors",
       "careers_url": "https://careers.paramount.com/go/Skydance/8950200/"
+    },
+    {
+      "name": "Webtoon Entertainment",
+      "industry": "Film, TV & Streaming",
+      "platform": "lever",
+      "board": "wattpad",
+      "careers_url": "https://www.webtoon.com"
+    },
+    {
+      "name": "Epidemic Sound",
+      "industry": "Music & Audio",
+      "platform": "ashby",
+      "board": "epidemic-sound",
+      "careers_url": "https://www.epidemicsound.com"
+    },
+    {
+      "name": "United Talent Agency (UTA)",
+      "industry": "Sports & Sports Tech",
+      "platform": "ashby",
+      "board": "united-talent-agency",
+      "careers_url": "https://www.unitedtalent.com"
     }
   ]
 }

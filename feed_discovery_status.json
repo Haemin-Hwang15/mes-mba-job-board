@@ -1,0 +1,720 @@
+{
+  "checked_at": "2026-12-05T03:51:00.882256+00:00",
+  "attempted": 119,
+  "new_sources": [
+    "Webtoon Entertainment",
+    "Epidemic Sound",
+    "United Talent Agency (UTA)"
+  ],
+  "repaired_sources": [
+    "Hasbro"
+  ],
+  "tier_summary": {
+    "1": {
+      "attempted": 28,
+      "verified": 1
+    },
+    "2": {
+      "attempted": 49,
+      "verified": 3
+    },
+    "3": {
+      "attempted": 42,
+      "verified": 1
+    }
+  },
+  "results": [
+    {
+      "name": "Netflix",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Paramount",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Sony Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Apple",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 4
+    },
+    {
+      "name": "Amazon (Prime Video / MGM / Amazon Games)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "Lionsgate",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Skydance",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Universal Music Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 4
+    },
+    {
+      "name": "Warner Music Group",
+      "status": "verified",
+      "platform": "lever",
+      "board": "wmg"
+    },
+    {
+      "name": "SiriusXM",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "HYBE",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Electronic Arts",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 4
+    },
+    {
+      "name": "Microsoft Gaming / Xbox / ABK",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Nintendo of America",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "Unity",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "NHL",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "DraftKings",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "UFC / TKO Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Endeavor / IMG / WME",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Live Nation",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Ticketmaster",
+      "status": "no_official_url"
+    },
+    {
+      "name": "AEG",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "YouTube (Google)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "TikTok / ByteDance",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 3
+    },
+    {
+      "name": "Snap",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Omnicom / Interpublic",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Publicis Groupe",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "News Corp / Dow Jones",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Fubo",
+      "status": "no_official_url"
+    },
+    {
+      "name": "AMC Networks",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Fox Corporation",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Starz",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Legendary Entertainment",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Blumhouse / Blumhouse Games",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Pluto TV (Skydance)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Webtoon Entertainment",
+      "status": "verified",
+      "platform": "lever",
+      "board": "wattpad"
+    },
+    {
+      "name": "BMG / Concord",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "iHeartMedia",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 4
+    },
+    {
+      "name": "Kakao Entertainment",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Kobalt Music Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Create Music Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Epidemic Sound",
+      "status": "verified",
+      "platform": "ashby",
+      "board": "epidemic-sound"
+    },
+    {
+      "name": "Wondery (Amazon)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "King",
+      "status": "no_official_url"
+    },
+    {
+      "name": "PlayStation",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Square Enix",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Bandai Namco",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Nexon",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Playtika",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Valve",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Dream Games",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "MLS",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "WNBA",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "NASCAR",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Liberty Media",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Creative Artists Agency (CAA)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "United Talent Agency (UTA)",
+      "status": "verified",
+      "platform": "ashby",
+      "board": "united-talent-agency"
+    },
+    {
+      "name": "Madison Square Garden Sports",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Sphere Entertainment",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Stats Perform",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Wasserman",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "PGA Tour",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "DAZN",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Merlin Entertainments",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Universal Destinations & Experiences",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "IMAX",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Studio71",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Accenture Song",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Integral Ad Science",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Magnite",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "PubMatic",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Criteo",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Horizon Media",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Associated Press",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Axel Springer (Politico, Business Insider)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Penske Media (Variety, Rolling Stone, Luminate)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Comscore",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Kantar",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Sensor Tower",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Mattel",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Hasbro",
+      "status": "verified",
+      "platform": "greenhouse",
+      "board": "hasbro"
+    },
+    {
+      "name": "The LEGO Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Overtime",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Bleacher Report",
+      "status": "no_official_url"
+    },
+    {
+      "name": "OneFootball",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Bandcamp",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "TIDAL",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Deezer",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Audiomack",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Vimeo",
+      "status": "no_official_url"
+    },
+    {
+      "name": "Fenway Sports Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Oak View Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Artlist",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Merlin",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Audacy",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "SEGA",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Konami",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Capcom",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "NCSoft",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "ESL FACEIT Group",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Spotter",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Jellysmack",
+      "status": "no_verified_feed",
+      "candidate_feeds": 1,
+      "pages_checked": 1
+    },
+    {
+      "name": "Wattpad (Naver)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Samba TV",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "The Atlantic",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Puck",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "The Information",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Cirque du Soleil",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Topgolf Callaway",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Meow Wolf",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Six Flags Entertainment",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "United Parks & Resorts (SeaWorld)",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "AMC Theatres",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 0
+    },
+    {
+      "name": "Toei Animation",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Respeecher",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Funko",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    },
+    {
+      "name": "Moonvalley",
+      "status": "no_verified_feed",
+      "candidate_feeds": 1,
+      "pages_checked": 2
+    },
+    {
+      "name": "Flawless AI",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 1
+    },
+    {
+      "name": "Deepdub",
+      "status": "no_verified_feed",
+      "candidate_feeds": 0,
+      "pages_checked": 2
+    }
+  ]
+}
