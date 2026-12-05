@@ -757,6 +757,126 @@
       "platform": "smartrecruiters",
       "board": "DentsuAegisNetwork3",
       "careers_url": "https://jobs.smartrecruiters.com/DentsuAegisNetwork3"
+    },
+    {
+      "name": "Kyra",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "kyra"
+    },
+    {
+      "name": "Topsort",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "topsort"
+    },
+    {
+      "name": "BerlinRosen",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "berlinrosen"
+    },
+    {
+      "name": "Swell Media",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "swellmedia"
+    },
+    {
+      "name": "RCX Sports",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "rcxsports"
+    },
+    {
+      "name": "PlayOn! Sports",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "playonsports"
+    },
+    {
+      "name": "BDA",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "bdainc"
+    },
+    {
+      "name": "2K",
+      "industry": "Gaming & Esports",
+      "platform": "greenhouse",
+      "board": "2k"
+    },
+    {
+      "name": "Attain Sports",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "attainsports"
+    },
+    {
+      "name": "Excel Sports Management",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "excelsportsmanagement"
+    },
+    {
+      "name": "Flowcode",
+      "industry": "Social & Creator Platforms",
+      "platform": "greenhouse",
+      "board": "flowcode"
+    },
+    {
+      "name": "Best Version Media",
+      "industry": "Media, Publishing & Advertising",
+      "platform": "greenhouse",
+      "board": "bestversionmedia"
+    },
+    {
+      "name": "LiveScore Group",
+      "industry": "Sports & Sports Tech",
+      "platform": "greenhouse",
+      "board": "livescore9"
+    },
+    {
+      "name": "AWAL",
+      "industry": "Music & Audio",
+      "platform": "greenhouse",
+      "board": "awalsme"
+    },
+    {
+      "name": "Mechanical Licensing Collective",
+      "industry": "Music & Audio",
+      "platform": "greenhouse",
+      "board": "mechanicallicensingcollective"
+    },
+    {
+      "name": "Yousician",
+      "industry": "Music & Audio",
+      "platform": "greenhouse",
+      "board": "yousician"
+    },
+    {
+      "name": "Vegas.com",
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "vdc"
+    },
+    {
+      "name": "CAMP",
+      "industry": "Live Entertainment & Events",
+      "platform": "greenhouse",
+      "board": "camp"
+    },
+    {
+      "name": "CreatorIQ",
+      "industry": "Social & Creator Platforms",
+      "platform": "ashby",
+      "board": "creatoriq"
+    },
+    {
+      "name": "Rush Street Interactive",
+      "industry": "Gaming & Esports",
+      "platform": "greenhouse",
+      "board": "rushstreetinteractive"
     }
   ]
 }
