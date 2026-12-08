@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T20:41:18.197468+00:00",
+  "checked_at": "2026-12-08T02:16:19.250378+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -22,7 +22,7 @@
       "name": "Netflix",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 2
     },
     {
       "name": "Sony Group",
@@ -382,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "Integral Ad Science",
