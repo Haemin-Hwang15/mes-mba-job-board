@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T02:16:19.250378+00:00",
+  "checked_at": "2026-12-08T23:38:01.961806+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -40,7 +40,7 @@
       "name": "Amazon (Prime Video / MGM / Amazon Games)",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 3
+      "pages_checked": 2
     },
     {
       "name": "Universal Music Group",
@@ -292,7 +292,7 @@
       "name": "MLS",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 2
     },
     {
       "name": "WNBA",
@@ -382,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 2
     },
     {
       "name": "Integral Ad Science",
