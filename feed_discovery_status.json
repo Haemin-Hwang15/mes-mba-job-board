@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T23:38:01.961806+00:00",
+  "checked_at": "2026-12-10T03:17:50.838376+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -358,7 +358,7 @@
       "name": "Merlin Entertainments",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 0
     },
     {
       "name": "Universal Destinations & Experiences",
@@ -382,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "Integral Ad Science",
@@ -622,7 +622,7 @@
       "name": "Topgolf Callaway",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 1
     },
     {
       "name": "Meow Wolf",
