@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T03:17:50.953765+00:00",
+  "checked_at": "2026-12-11T05:58:09.707791+00:00",
   "scope": "Core top 30",
   "mode": "initial_backfill",
   "lookback": null,
@@ -7,7 +7,7 @@
   "results": 0,
   "verified": 0,
   "new": 0,
-  "blocked_queries": 99,
+  "blocked_queries": 101,
   "errors": [
     {
       "company": "Netflix",
@@ -110,7 +110,7 @@
         },
         {
           "family": "Marketing Product",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         }
       ]
     },
@@ -119,7 +119,7 @@
       "failures": [
         {
           "family": "MBA Internship",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Strategy Finance",
@@ -757,7 +757,7 @@
         },
         {
           "family": "Marketing Product",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         }
       ]
     },
@@ -769,7 +769,7 @@
       "failures": [
         {
           "family": "MBA Internship",
-          "cause": "no_parseable_results"
+          "cause": "http_429"
         },
         {
           "family": "Strategy Finance",
