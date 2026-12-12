@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T05:58:09.604775+00:00",
+  "checked_at": "2026-12-12T05:57:26.968216+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -28,7 +28,7 @@
       "name": "Sony Group",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 2
     },
     {
       "name": "Apple",
@@ -292,7 +292,7 @@
       "name": "MLS",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "WNBA",
@@ -334,7 +334,7 @@
       "name": "Stats Perform",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 2
     },
     {
       "name": "Wasserman",
@@ -622,7 +622,7 @@
       "name": "Topgolf Callaway",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 1
     },
     {
       "name": "Meow Wolf",
