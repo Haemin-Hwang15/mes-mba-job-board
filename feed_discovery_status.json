@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T03:51:30.952196+00:00",
+  "checked_at": "2026-12-15T10:09:09.954311+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -202,7 +202,7 @@
       "name": "Pluto TV (Skydance)",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 1
     },
     {
       "name": "BMG / Concord",
@@ -400,7 +400,7 @@
       "name": "PubMatic",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 0
     },
     {
       "name": "Criteo",
