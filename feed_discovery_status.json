@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-16T05:59:56.228289+00:00",
-  "attempted": 112,
+  "checked_at": "2026-12-16T21:12:37.455840+00:00",
+  "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
   "tier_summary": {
     "1": {
-      "attempted": 25,
-      "verified": 1
+      "attempted": 24,
+      "verified": 0
     },
     "2": {
       "attempted": 46,
@@ -47,12 +47,6 @@
       "status": "no_verified_feed",
       "candidate_feeds": 0,
       "pages_checked": 4
-    },
-    {
-      "name": "Warner Music Group",
-      "status": "verified",
-      "platform": "lever",
-      "board": "wmg"
     },
     {
       "name": "SiriusXM",
@@ -142,7 +136,7 @@
       "name": "TikTok / ByteDance",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 3
+      "pages_checked": 1
     },
     {
       "name": "Snap",
@@ -406,7 +400,7 @@
       "name": "PubMatic",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 2
     },
     {
       "name": "Criteo",
