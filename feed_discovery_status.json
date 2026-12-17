@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T21:12:37.455840+00:00",
+  "checked_at": "2026-12-17T17:57:35.985284+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -52,7 +52,7 @@
       "name": "SiriusXM",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 3
+      "pages_checked": 1
     },
     {
       "name": "HYBE",
@@ -136,7 +136,7 @@
       "name": "TikTok / ByteDance",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 3
     },
     {
       "name": "Snap",
@@ -382,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 2
     },
     {
       "name": "Integral Ad Science",
