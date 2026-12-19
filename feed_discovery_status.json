@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T17:45:33.708532+00:00",
+  "checked_at": "2026-12-19T17:11:30.323452+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -220,7 +220,7 @@
       "name": "Kakao Entertainment",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 1
     },
     {
       "name": "Kobalt Music Group",
@@ -292,7 +292,7 @@
       "name": "MLS",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "WNBA",
@@ -358,7 +358,7 @@
       "name": "Merlin Entertainments",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 2
     },
     {
       "name": "Universal Destinations & Experiences",
