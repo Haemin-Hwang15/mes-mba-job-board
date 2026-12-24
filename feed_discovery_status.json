@@ -1,16 +1,18 @@
 {
-  "checked_at": "2026-12-23T19:06:29.333267+00:00",
-  "attempted": 111,
+  "checked_at": "2026-12-24T18:54:59.172793+00:00",
+  "attempted": 113,
   "new_sources": [],
-  "repaired_sources": [],
+  "repaired_sources": [
+    "The Athletic"
+  ],
   "tier_summary": {
     "1": {
       "attempted": 24,
       "verified": 0
     },
     "2": {
-      "attempted": 46,
-      "verified": 0
+      "attempted": 48,
+      "verified": 2
     },
     "3": {
       "attempted": 41,
@@ -205,6 +207,12 @@
       "pages_checked": 1
     },
     {
+      "name": "Webtoon Entertainment",
+      "status": "verified",
+      "platform": "lever",
+      "board": "wattpad"
+    },
+    {
       "name": "BMG / Concord",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
@@ -347,6 +355,12 @@
       "status": "no_verified_feed",
       "candidate_feeds": 0,
       "pages_checked": 1
+    },
+    {
+      "name": "The Athletic",
+      "status": "verified",
+      "platform": "lever",
+      "board": "theathletic"
     },
     {
       "name": "DAZN",

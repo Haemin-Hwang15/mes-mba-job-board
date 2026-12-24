@@ -103,8 +103,9 @@
     {
       "name": "The Athletic",
       "industry": "Sports Media",
-      "platform": "auto",
-      "board": "theathletic"
+      "platform": "lever",
+      "board": "theathletic",
+      "careers_url": "https://jobs.lever.co/theathletic/"
     },
     {
       "name": "Overtime",
