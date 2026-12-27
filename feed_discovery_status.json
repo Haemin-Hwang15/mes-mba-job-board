@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-26T17:44:39.612922+00:00",
-  "attempted": 112,
+  "checked_at": "2026-12-27T18:07:40.420412+00:00",
+  "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
   "tier_summary": {
@@ -9,8 +9,8 @@
       "verified": 0
     },
     "2": {
-      "attempted": 47,
-      "verified": 1
+      "attempted": 46,
+      "verified": 0
     },
     "3": {
       "attempted": 41,
@@ -205,12 +205,6 @@
       "pages_checked": 1
     },
     {
-      "name": "Webtoon Entertainment",
-      "status": "verified",
-      "platform": "lever",
-      "board": "wattpad"
-    },
-    {
       "name": "BMG / Concord",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
@@ -256,7 +250,7 @@
       "name": "PlayStation",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 0
     },
     {
       "name": "Square Enix",
@@ -388,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "Integral Ad Science",
