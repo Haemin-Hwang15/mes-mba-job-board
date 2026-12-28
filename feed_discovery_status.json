@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T18:07:40.420412+00:00",
+  "checked_at": "2026-12-28T22:39:27.726990+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -250,7 +250,7 @@
       "name": "PlayStation",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 0
+      "pages_checked": 1
     },
     {
       "name": "Square Enix",
@@ -382,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 2
     },
     {
       "name": "Integral Ad Science",
@@ -616,7 +616,7 @@
       "name": "Cirque du Soleil",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 1
+      "pages_checked": 0
     },
     {
       "name": "Topgolf Callaway",
