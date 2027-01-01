@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T19:58:02.989577+00:00",
+  "checked_at": "2027-01-01T19:59:29.255499+00:00",
   "attempted": 111,
   "new_sources": [],
   "repaired_sources": [],
@@ -382,7 +382,7 @@
       "name": "Accenture Song",
       "status": "no_verified_feed",
       "candidate_feeds": 0,
-      "pages_checked": 2
+      "pages_checked": 1
     },
     {
       "name": "Integral Ad Science",
